@@ -30,6 +30,7 @@ PROJECT_KEYWORDS = {
     "striketris": "StrikeTris, Tetris meets Counter-Strike, arena shooter, browser shooter, falling blocks game, team shooter, free browser game",
     "30products30days": "30 Products in 30 Days, product challenge, ship a product a day, build in public, 30 day challenge",
     "adventcalendarcreator": "Advent Calendar Creator, digital advent calendar, photo advent calendar, Christmas countdown, free advent calendar maker, shareable advent calendar",
+    "baublesmash": "Bauble Smash, Christmas game, bauble smashing game, Christmas tap game, mobile tap game, free browser game",
     "malgordon": "malgordon.com, Malcolm Gordon portfolio, personal website, career ledger, static site, GitHub Pages",
     "charttv": "Charttv, technical analysis vlog, finance YouTube channel",
     "sleepcap": "Sleep-cap.com, Joomla e-commerce, early e-commerce build",
