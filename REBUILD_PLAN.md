@@ -19,8 +19,15 @@ _Drafted 14 Dec 2026. Design directions: A — The Ledger Feed, B — Launch Pad
 | `/work-with-me/` | Services and the existing budget-filtered project brief form |
 | `/contact/` | Short general contact form (Turnstile kept) |
 | `/now/` | Optional: what I am building this month |
-| `/malspace/` | Kept as is (easter egg, linked from footer) |
+| `/malspace/` | Kept as is, linked from the header nav (as now) and the footer |
 | `/feed.xml` | RSS for blog posts and launches |
+
+## Page-load animations (match 30products30days.com)
+- Headline words rise in one by one (0.55s each, 110ms stagger); intro line fades in after.
+- Hero stat tiles pop in (0.5s, 150ms stagger); the product counter counts up and bumps when it lands.
+- Feed rows: icon pops and title slides in, staggered 90ms per row (triggered as rows scroll into view).
+- Pill buttons lift on hover.
+- All motion is off when the visitor sets prefers-reduced-motion.
 
 ## Content model
 - One source of truth: `data/products.json` (slug, name, number, launch date, categories, url, image, one-line description, launch-post slug, 30P30D day if any).
