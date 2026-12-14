@@ -269,9 +269,15 @@ STATS = [('100,000+', 'Leads generated', 'leads', 'sky'), ('150', 'Countries wit
 STATS_MONEY = [('$10M+', 'Media spend managed', 'spend', 'peach'), ('$100M+', 'Revenue generated', 'revenue', 'green')]
 
 
-def stat_html(v, l, ic, col):
+def counter(v):
+    m = re.match(r'^(\D*)([\d,]+)(.*)$', v)
+    pre, num, suf = m.groups()
+    return f'<span data-count="{num.replace(",", "")}" data-prefix="{e(pre)}" data-suffix="{e(suf)}">{e(v)}</span>'
+
+
+def stat_html(v, l, ic, col, i=0):
     svg = f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[ic]}</svg>'
-    return f'<div class="stat stat--{col}"><span class="stat__icon">{svg}</span><b>{v}</b><span>{l}</span></div>'
+    return f'<div class="stat stat--{col}" style="--t:{i}"><span class="stat__icon">{svg}</span><b>{counter(v)}</b><span>{l}</span></div>'
 
 
 def build_home():
@@ -289,13 +295,13 @@ def build_home():
     <p class="hero__lead fade-in">Every product I've launched, newest first, each with a launch post. Games, tools and simulators from Perth, WA.</p>
   </div>
   <div class="hero__tiles">
-    <div class="tile tile--lime" style="--t:0"><span class="tile__num" data-count-to="{TOTAL}">{TOTAL}</span><span class="tile__label">Products launched<br>since {first_month}</span></div>
-    <div class="tile" style="--t:1"><span class="tile__num">$10M+</span><span class="tile__label">Media spend managed</span></div>
-    <div class="tile" style="--t:2"><span class="tile__num">$100M+</span><span class="tile__label">Revenue generated</span></div>
+    <div class="tile tile--lime" style="--t:0"><span class="tile__num" data-count="{TOTAL}">{TOTAL}</span><span class="tile__label">Products launched<br>since {first_month}</span></div>
+    <div class="tile" style="--t:1"><span class="tile__num">{counter('$10M+')}</span><span class="tile__label">Media spend managed</span></div>
+    <div class="tile" style="--t:2"><span class="tile__num">{counter('$100M+')}</span><span class="tile__label">Revenue generated</span></div>
   </div>
 </section>
-<section class="stats fade-in" aria-label="Career numbers">
-  {''.join(stat_html(*x) for x in STATS)}
+<section class="stats" aria-label="Career numbers">
+  {''.join(stat_html(*x, i=i + 3) for i, x in enumerate(STATS))}
 </section>
 <section class="banner" aria-label="Now running">
   <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
@@ -500,15 +506,15 @@ def build_about():
     <div class="site-nav" style="margin-top:20px">{socials}</div>
   </div>
   <div class="hero__tiles">
-    <div class="tile tile--lime" style="--t:0"><span class="tile__num tile__num--sm">15+ yrs</span><span class="tile__label">Digital marketing</span></div>
-    <div class="tile" style="--t:1"><span class="tile__num tile__num--sm">12+ yrs</span><span class="tile__label">Startup Weekend mentor</span></div>
-    <div class="tile" style="--t:2"><span class="tile__num tile__num--sm">{TOTAL}</span><span class="tile__label">Products launched</span></div>
+    <div class="tile tile--lime" style="--t:0"><span class="tile__num tile__num--sm">{counter('15+ yrs')}</span><span class="tile__label">Digital marketing</span></div>
+    <div class="tile" style="--t:1"><span class="tile__num tile__num--sm">{counter('12+ yrs')}</span><span class="tile__label">Startup Weekend mentor</span></div>
+    <div class="tile" style="--t:2"><span class="tile__num tile__num--sm" data-count="{TOTAL}">{TOTAL}</span><span class="tile__label">Products launched</span></div>
   </div>
 </section>
 <section class="stats" aria-label="Career numbers">
   <div class="stat"><b>$10M+</b><span>Media spend managed</span></div>
   <div class="stat"><b>$100M+</b><span>Revenue generated</span></div>
-  {''.join(stat_html(*x) for x in STATS)}
+  {''.join(stat_html(*x, i=i + 3) for i, x in enumerate(STATS))}
 </section>
 {ledger}'''
     scripts = f'<script src="/assets/js/tabs.js?v={VERSION}"></script>\n<script src="/assets/js/ledger-filter.js?v={VERSION}"></script>\n<script src="/assets/js/skills-chart.js?v={VERSION}"></script>\n'

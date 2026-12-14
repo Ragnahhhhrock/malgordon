@@ -5,16 +5,19 @@
     if (typeof gtag === 'function') gtag('event', name, params || {});
   }
 
-  // Product counter: count up, then bump
-  document.querySelectorAll('[data-count-to]').forEach(function (el) {
-    var target = parseInt(el.getAttribute('data-count-to'), 10) || 0;
-    if (reduce) { el.textContent = target; return; }
-    el.textContent = '0';
-    var start = null, delay = 500, dur = 1200;
+  // Counters: count up from zero on page load, then bump
+  document.querySelectorAll('[data-count]').forEach(function (el, i) {
+    var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+    var pre = el.getAttribute('data-prefix') || '', suf = el.getAttribute('data-suffix') || '';
+    var fmt = function (n) { return pre + n.toLocaleString('en-AU') + suf; };
+    if (reduce) { el.textContent = fmt(target); return; }
+    el.style.display = 'inline-block';
+    el.textContent = fmt(0);
+    var start = null, delay = 450 + i * 120, dur = 1300;
     function step(now) {
       if (start === null) start = now + delay;
       var p = Math.max(0, Math.min(1, (now - start) / dur));
-      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      el.textContent = fmt(Math.round(target * (1 - Math.pow(1 - p, 3))));
       if (p < 1) requestAnimationFrame(step);
       else el.classList.add('bump');
     }

@@ -104,8 +104,8 @@ main { display: block; padding: 40px 0 0; }
 /* Stats strip */
 .stats { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
 .stat { background: var(--white); border: var(--border); border-radius: 12px; box-shadow: var(--shadow-sm); padding: 16px; }
-.stat__icon { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: var(--border); border-radius: 10px; background: var(--white); margin-bottom: 12px; }
-.stat__icon svg { width: 24px; height: 24px; }
+.stat__icon { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: var(--border); border-radius: 8px; background: var(--white); margin-bottom: 10px; }
+.stat__icon svg { width: 16px; height: 16px; }
 .stat b { display: block; font-family: var(--display); font-size: 30px; line-height: 1; }
 .stat--sky { background: var(--sky); } .stat--mint { background: var(--mint); } .stat--yellow { background: var(--yellow); }
 .stat--lilac { background: var(--lilac); } .stat--pink { background: var(--pink); } .stat--peach { background: #FFD2B8; } .stat--green { background: #C8F0E0; }
@@ -286,6 +286,7 @@ main { display: block; padding: 40px 0 0; }
 @media (prefers-reduced-motion: no-preference) {
   .hw { display: inline-block; opacity: 0; transform: translateY(24px) rotate(-2deg); animation: hw-in .55s cubic-bezier(.2, .9, .3, 1.2) forwards; animation-delay: calc(var(--i, 0) * 110ms + 80ms); }
   .fade-in { opacity: 0; animation: hw-fade .6s ease-out .55s forwards; }
+  .stat { opacity: 0; transform: translateY(20px) scale(.92); animation: tile-in .5s cubic-bezier(.2, .9, .3, 1.2) forwards; animation-delay: calc(var(--t, 0) * 120ms + 350ms); }
   .tile { opacity: 0; transform: translateY(20px) scale(.92); animation: tile-in .5s cubic-bezier(.2, .9, .3, 1.2) forwards; animation-delay: calc(var(--t, 0) * 150ms + 350ms); }
   .bump { animation: dd-bump .35s ease-out; }
   .js .launch .launch__icon, .js .launch .launch__title { opacity: 0; }
