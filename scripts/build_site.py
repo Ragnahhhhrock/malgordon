@@ -166,7 +166,7 @@ def footer(scripts=''):
     return f'''<footer class="site-foot">
   <div class="wrap">
     <div>
-      <div>© {TODAY.year} Malcolm Gordon · Perth, WA</div>
+      <div>© {TODAY.year} Malcolm Gordon · Perth, Western Australia</div>
       <nav class="foot-links" aria-label="Footer">
         <a href="/products/">Products</a><a href="/blog/">Blog</a><a href="/feed.xml">RSS</a><a href="/privacy/">Privacy</a><a href="/malspace/">MalSpace</a>
       </nav>
@@ -303,7 +303,7 @@ def build_home():
   <div class="hero__copy">
     <img class="hero__photo" src="/assets/malcolm-gordon-320.jpg" alt="Mal Gordon" width="112" height="112">
     <h1 class="tagline">{headline}</h1>
-    <p class="hero__lead fade-in">Every product I've launched, newest first, each with a launch post. Games, tools and simulators from Perth, WA.</p>
+    <p class="hero__lead fade-in">Every product I've launched, newest first, each with a launch post. Games, tools and simulators from Perth, Western Australia.</p>
   </div>
   <div class="hero__tiles">
     <div class="tile tile--lime" style="--t:0"><span class="tile__num" data-count="{TOTAL}">{TOTAL}</span><span class="tile__label">Products launched<br>since {first_month}</span></div>
