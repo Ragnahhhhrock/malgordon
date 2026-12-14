@@ -102,17 +102,28 @@ G['dreamanalyser'] = ('blue', f'<path d="M70 26a32 32 0 1 0 24 48 26 26 0 1 1-24
 G['shaperecall'] = ('yellow', f'<rect x="28" y="24" width="64" height="74" rx="8" fill="{W}" {S}/><circle cx="48" cy="50" r="10" fill="none" {S4} stroke-dasharray="4 7"/><path d="M72 40l10 18H62z" fill="none" {S4} stroke-dasharray="4 7"/><rect x="50" y="68" width="20" height="18" fill="none" {S4} stroke-dasharray="4 7"/>')
 # 36 Update Required: download arrow stuck at 99%
 G['updaterequired'] = ('sky', f'<path d="M60 22v34M46 44l14 14 14-14" fill="none" {S}/><rect x="24" y="70" width="72" height="18" rx="9" fill="{W}" {S4}/><rect x="28" y="74" width="58" height="10" rx="5" fill="{PAL["orange"]}"/>')
+# Tareeq: steering wheel with a speech bubble
+G['tareeq'] = ('mint', f'<circle cx="52" cy="68" r="26" fill="{W}" {S}/><circle cx="52" cy="68" r="7" fill="{INK}"/><path d="M28 64h17M59 64h17M52 75v18" {S4}/><path d="M66 24h28a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H82l-8 8v-8h-8a6 6 0 0 1-6-6V30a6 6 0 0 1 6-6z" fill="{PAL["orange"]}" {S4}/>')
+# MalSpace: 2005 profile page window
+G['malspace'] = ('blue', f'<rect x="22" y="26" width="76" height="66" rx="6" fill="{W}" {S}/><path d="M22 40h76" {S4}/><circle cx="30" cy="33" r="2.5" fill="{INK}"/><circle cx="38" cy="33" r="2.5" fill="{INK}"/><rect x="30" y="48" width="24" height="24" rx="3" fill="{PAL["orange"]}" {S4}/><path d="M62 52h26M62 62h20M30 82h58" {S4}/>')
 # 37 Classic Joysticks 3D: joystick
 G['classicjoysticks3d'] = ('orange', f'<path d="M28 76h64l-4 18H32z" fill="{INK}"/><rect x="26" y="70" width="68" height="14" rx="5" fill="{W}" {S4}/><path d="M60 70V40" {S}/><circle cx="60" cy="34" r="11" fill="{PAL["yellow"]}" {S4}/><circle cx="82" cy="66" r="5" fill="{PAL["orange"]}" {S4}/>')
 
 
 def main(out):
     os.makedirs(out, exist_ok=True)
+    try:
+        import cairosvg
+    except ImportError:
+        cairosvg = None
     for slug, (col, body) in G.items():
+        svg = tile(PAL[col], body)
         with open(os.path.join(out, f'{slug}.svg'), 'w') as f:
-            f.write(tile(PAL[col], body))
+            f.write(svg)
+        if cairosvg:
+            cairosvg.svg2png(bytestring=svg.encode(), write_to=os.path.join(out, f'{slug}.png'), output_width=256, output_height=256)
     print(len(G), 'icons written to', out)
 
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else 'svg')
+    main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'icons'))

@@ -1,0 +1,1074 @@
+[
+ {
+  "slug": "wouldpieteat",
+  "name": "WouldPietEat",
+  "date": "2026-07-08",
+  "url": "https://www.wouldpieteat.com",
+  "categories": [
+   "AI",
+   "Health",
+   "Photos"
+  ],
+  "pitch": "AI computer vision judges your food photos against the strictest whole-foods standard on the internet.",
+  "description": "An independent, parody consumer app that puts every meal photo through an AI whole-foods judge — inspired by the strict, publicly posted diet rules of a well-known founder, with no involvement from or endorsement by that person.",
+  "outcomes": [
+   "Shipped an AI computer-vision app that judges food photos against a strict whole-foods standard — snap a photo, get a pass/fail verdict.",
+   "Integrated a frontier vision-language model to reliably handle messy real-world photos: mixed plates, packaging, and drinks.",
+   "Built conservative, explainable judging for ambiguous items (e.g. plain vs. flavoured yogurt), with every ruling accompanied by its reasoning.",
+   "Positioned and launched as a free-to-try consumer app, clearly framed as an independent parody rather than an endorsed product."
+  ],
+  "skills": [
+   "AI / Computer Vision",
+   "Vision-Language Models",
+   "Product Development",
+   "Consumer Apps",
+   "Growth & Virality",
+   "Positioning & Brand Safety",
+   "Google Analytics",
+   "Google Search Console"
+  ],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/wouldpieteat.png",
+  "p30_day": null,
+  "post": null,
+  "number": 1
+ },
+ {
+  "slug": "hornetbay",
+  "name": "Hornet Bay",
+  "date": "2026-07-21",
+  "url": "https://www.hornetbay.com",
+  "categories": [
+   "Games",
+   "Web"
+  ],
+  "pitch": "A browser-based F/A-18 carrier-ops flight simulator — catapult launches, dogfights, and night traps.",
+  "description": "A carrier-ops flight simulator built for the browser — catapult launches, dogfights and night traps across a roster of jets, playable on desktop and mobile.",
+  "outcomes": [
+   "Built a browser-based carrier-ops flight simulator spanning five aircraft: F/A-18 Hornet, F-14 Tomcat, F-16 Falcon, F-15 Eagle and A-10 Warthog.",
+   "Designed dual control schemes: a mouse-stick flight model for desktop, and an automatic thumb-stick-plus-button-deck layout for phones and tablets.",
+   "Modelled carrier-specific mechanics — catapult launches, tailhook traps, and squadron-based aircraft unlocks.",
+   "Shipped the surrounding product ecosystem: flight log, wallpapers & assets, in-game store, analytics, and dedicated social channels."
+  ],
+  "skills": [
+   "Game Development",
+   "Browser / WebGL",
+   "UX Design",
+   "Cross-Platform Controls",
+   "Community Building",
+   "Product Analytics",
+   "Google Analytics",
+   "Google Search Console"
+  ],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/hornetbay.jpg",
+  "p30_day": null,
+  "post": null,
+  "number": 2
+ },
+ {
+  "slug": "propcheq",
+  "name": "Propcheq",
+  "date": "2026-08-05",
+  "url": "https://propcheq.com/",
+  "categories": [
+   "Productivity",
+   "Photos"
+  ],
+  "pitch": "Photo-first property inspection reports owners actually read — capture on site, score every room, share one scrollable link.",
+  "description": "Property inspections, in focus. Propcheq turns routine property inspections into photo-first reports owners actually read — capture photos on site, score every room, and share the finished report as one scrollable link.",
+  "outcomes": [
+   "Shipped a photo-first property inspection app aimed at property managers and owners in the Australian rental market.",
+   "Built an on-site capture flow that scores each room, rolling up into an overall property score.",
+   "Designed the final report as a single scrollable link, rather than a static PDF — built to actually be read, not filed away."
+  ],
+  "skills": [
+   "Proptech",
+   "Product Development",
+   "Mobile-First Design",
+   "Report Automation",
+   "Google Analytics",
+   "Google Search Console"
+  ],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/propcheq.jpg",
+  "p30_day": null,
+  "post": null,
+  "number": 3
+ },
+ {
+  "slug": "malgordon",
+  "name": "malgordon.com",
+  "date": "2026-08-05",
+  "url": "https://malgordon.com/",
+  "categories": [
+   "Web"
+  ],
+  "pitch": "This site — every product I've launched, newest first, with a launch post for each.",
+  "description": "This site. A personal portfolio presented as a trading ledger — career history, current projects, skills, recommendations and contact in one place. Designed and built from scratch as a static site, hosted on GitHub Pages with Cloudflare DNS.",
+  "outcomes": [
+   "Designed a \"ledger\" visual system — trading-terminal typography, gold/teal accent coding and dark/light themes — documented in a reusable style guide.",
+   "Built a tabbed Career Ledger, Skills infographic, Recommendations, Volunteering and Qualifications sections from résumé and LinkedIn data.",
+   "Showcases every current project with its own page, thumbnail and category tags, plus a dedicated Current Projects index.",
+   "Integrated GA4 with custom event tracking, Search Console, a sitemap and per-page Open Graph and Twitter Card metadata.",
+   "Includes MalSpace, a satirical circa-2005 MySpace-style profile page, and a Cloudflare Worker-backed contact form."
+  ],
+  "skills": [
+   "HTML & CSS",
+   "JavaScript",
+   "UI/UX Design",
+   "SEO",
+   "Google Analytics",
+   "GitHub Pages"
+  ],
+  "role": "2026 — Present · Designer & Developer",
+  "screenshot": "assets/projects/malgordon.png",
+  "p30_day": null,
+  "post": null,
+  "number": 4
+ },
+ {
+  "slug": "offsetcheck",
+  "name": "Offsetcheck",
+  "date": "2026-08-21",
+  "url": "https://offsetcheck.com/",
+  "categories": [
+   "Finance"
+  ],
+  "pitch": "Independent auditing tool for Australian homeowners — checks your bank's mortgage offset and interest calculations against what you were actually owed.",
+  "description": "Your bank does the calculating. We do the checking. Offsetcheck is an independent auditing tool for Australian homeowners — upload your mortgage/offset account statements and it recalculates daily interest and offset benefit right in your browser, flagging any gap between what your bank charged and what you should have owed.",
+  "outcomes": [
+   "Built a client-side interest and offset-benefit recalculation engine — statements are processed entirely in the browser, nothing is uploaded or stored on a server.",
+   "Reconstructed daily balance and offset benefit from raw bank statement data to independently verify the bank's own interest charges.",
+   "Designed the audit to flag discrepancies between what was charged and what should have been owed, giving homeowners a concrete number to query with their bank.",
+   "Positioned around a simple promise — \"keeping the bankers honest\" — for a category (mortgage offset accounts) that almost nobody independently checks."
+  ],
+  "skills": [
+   "Client-Side Data Processing",
+   "Financial Calculations",
+   "Privacy-First Product Design",
+   "Product Development",
+   "Consumer Fintech",
+   "Positioning & Brand",
+   "Google Analytics",
+   "Google Search Console"
+  ],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/offsetcheck.png",
+  "p30_day": null,
+  "post": null,
+  "number": 5
+ },
+ {
+  "slug": "outbackrun",
+  "name": "Outback Run",
+  "date": "2026-08-28",
+  "url": "https://outbackrun.com/",
+  "categories": [
+   "Games"
+  ],
+  "pitch": "An Out Run-style arcade racer across the Nullarbor Plain — Perth to the East Coast, 5 legs, 15 stages, 5 endings.",
+  "description": "An Out Run-style arcade racer across the Nullarbor Plain — Perth to the East Coast, 5 legs, 15 stages, 5 endings. Built with Kimi3.",
+  "outcomes": [
+   "Shipped a full arcade racer in the browser, styled after the classic Out Run formula — fork-in-the-road route choices, gear shifting, and a soundtrack toggle.",
+   "Structured the run as 5 legs across 15 stages, with 5 different endings depending on the route taken.",
+   "Built dual control schemes: keyboard (arrow keys/WASD plus shift-to-change-gear) for desktop, and a touch steering wheel with thumb-operated gas/brake for mobile.",
+   "Added a local hi-score table with initials entry, keeping the classic arcade-cabinet feel.",
+   "Built with Kimi3 as an AI coding collaborator."
+  ],
+  "skills": [
+   "Game Development",
+   "Browser Games",
+   "AI-Assisted Development (Kimi3)",
+   "Touch & Keyboard Controls",
+   "UX Design",
+   "Google Analytics",
+   "Google Search Console"
+  ],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/outbackrun.png",
+  "p30_day": null,
+  "post": null,
+  "number": 6
+ },
+ {
+  "slug": "tinselpatrol",
+  "name": "Tinsel Patrol",
+  "date": "2026-09-26",
+  "url": "https://tinselpatrol.com/",
+  "categories": [
+   "Games",
+   "Christmas"
+  ],
+  "pitch": "Defend the Christmas tree from raiding cats in this wave-based browser game — survive each wave and use the Treat to scare them off.",
+  "description": "A browser-based tower-defence game: protect the Christmas tree from raiding cats, wave after wave.",
+  "outcomes": [
+   "Shipped a playable, wave-based tower-defence game in the browser, with no install or sign-up.",
+   "Designed a Treat power-up that charges over play and, when triggered, scares every cat and restores an ornament on each tree.",
+   "Added extra trees that unlock in later waves, with the music tempo increasing as waves progress.",
+   "Built a synthesised soundtrack with a sound on/off toggle, plus a best-score record saved locally."
+  ],
+  "skills": [
+   "Game Development",
+   "Browser Games",
+   "HTML5 Canvas",
+   "Game Design",
+   "Web Audio"
+  ],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/tinselpatrol.png",
+  "p30_day": 28,
+  "post": null,
+  "number": 7
+ },
+ {
+  "slug": "brickifymyhome",
+  "name": "Brickify My Home",
+  "date": "2026-09-28",
+  "url": "https://brickifymyhome.com/",
+  "categories": [
+   "Physical",
+   "Creative tools",
+   "Photos"
+  ],
+  "pitch": "Turn your house plans, CAD files or photos into a custom LEGO-compatible brick model of your own home — 3D preview, instruction book, and gift cards.",
+  "description": "Turn your house plans, CAD files or photos into a custom, LEGO-compatible brick model of your own home — complete with a 3D preview and a step-by-step instruction book. Currently in early access.",
+  "outcomes": [
+   "Building a pipeline that converts house plans, CAD files or reference photos into a buildable, LEGO-compatible brick model of a customer's own home.",
+   "Designed an interactive 3D preview so customers can see and rotate their model before ordering.",
+   "Each order ships with its own printed instruction book, so the model can be built brick by brick at home.",
+   "Extended the concept beyond houses to landmark builds (e.g. the Eiffel Tower) and gift cards, broadening the product beyond a single use case.",
+   "Opened an early-access waitlist ahead of the first customer shipments."
+  ],
+  "skills": [
+   "Product Design",
+   "3D Modelling",
+   "E-commerce",
+   "Web App Development",
+   "Early-Access Launch Strategy",
+   "Google Analytics",
+   "Google Search Console"
+  ],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/brickifymyhome.png",
+  "p30_day": null,
+  "post": null,
+  "number": 8
+ },
+ {
+  "slug": "flykaitak",
+  "name": "Fly Kai Tak",
+  "date": "2026-10-02",
+  "url": "https://flykaitak.com/",
+  "categories": [
+   "Games",
+   "Web"
+  ],
+  "pitch": "A browser flight simulator of the famous Runway 13 IGS approach into Hong Kong's Kai Tak Airport as it was in 1998 — hit the checkerboard, turn right, land before the harbour.",
+  "description": "A browser-based flight simulator recreating the famous Runway 13 IGS approach into Hong Kong's defunct Kai Tak Airport as it existed in 1998 — hit the checkerboard, turn right, land before the harbour.",
+  "outcomes": [
+   "Shipped a browser flight simulator recreating one of aviation's most famous approaches, using real aerial imagery of the actual Kai Tak flight path over Kowloon City.",
+   "Built a multi-aircraft selection, including the 747, flown through the checkerboard turn to Runway 13.",
+   "Added eight camera perspectives — cockpit, exterior, control tower, four spectator viewpoints, and cabin.",
+   "Implemented day/night cycles and weather, including typhoon conditions, plus variable time speeds and a rewind function.",
+   "Built interactive flight controls — yoke, landing gear, flaps, autopilot — with HUD, in-flight guide, and radio options."
+  ],
+  "skills": [
+   "Game Development",
+   "Browser Games",
+   "Flight Simulation",
+   "3D Graphics",
+   "UX Design",
+   "Google Analytics",
+   "Google Search Console"
+  ],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/flykaitak.jpg",
+  "p30_day": null,
+  "post": null,
+  "number": 9
+ },
+ {
+  "slug": "stuckinline",
+  "name": "Stuck in Line",
+  "date": "2026-10-06",
+  "url": "https://stuckinline.com/",
+  "categories": [
+   "Games",
+   "Social"
+  ],
+  "pitch": "A game about waiting — join one global queue, walk the line, and find your place. Nobody knows what's at the front.",
+  "description": "A game about waiting. Every player joins one continuous global queue at the back of the line — and nobody knows what's at the front.",
+  "outcomes": [
+   "Shipped a real-time multiplayer game built around a single, continuous global queue that every player joins at the back.",
+   "Designed a touch-first interface: drag to look around, pinch to zoom, tap to focus on other players, and slide a rail to walk the line.",
+   "Built a \"Find me\" function so each player can locate their own place in the queue, plus a jump to the front.",
+   "Set the scene in a dark, night-time street with a single-file queue leading to a glowing theatre curtain, keeping the mystery of what waits at the front."
+  ],
+  "skills": [
+   "Game Development",
+   "Browser Games",
+   "Multiplayer",
+   "Game Design",
+   "UX Design",
+   "Google Analytics",
+   "Google Search Console"
+  ],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/stuckinline.png",
+  "p30_day": null,
+  "post": null,
+  "number": 10
+ },
+ {
+  "slug": "setsoflove",
+  "name": "SetsOfLove",
+  "date": "2026-10-07",
+  "url": "https://setsoflove.com/",
+  "categories": [
+   "Social",
+   "Health"
+  ],
+  "pitch": "Invitation-only profiles for single gym-goers — training photos first, optional lifts alongside, every profile reviewed before it goes live.",
+  "description": "A profile site for single gym-goers. Members build a profile around their training photos and optional self-reported lifts, every profile is reviewed before it goes live, and each member gets a personal link to share. Invitation-only, for adults of every gender.",
+  "outcomes": [
+   "Shipped a profile builder that puts gym photos first: one to four photos, with a clear face shot as the main image.",
+   "Optional self-reported lifts (bench, squat, deadlift, overhead press) entered in kg or lb and displayed in both units.",
+   "Manual moderation: every profile is approved before going live and re-checked after each edit, with a report link on every profile.",
+   "No comments, likes or messages by design — members share a personal link (e.g. setsoflove.com/sam-t) instead.",
+   "Quick-pick suggestions under each field so a full profile takes about 10 minutes."
+  ],
+  "skills": [
+   "Web App Development",
+   "Content Moderation",
+   "UX Design",
+   "Trust & Safety",
+   "Google Analytics",
+   "Google Search Console"
+  ],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/setsoflove.png",
+  "p30_day": null,
+  "post": null,
+  "number": 11
+ },
+ {
+  "slug": "readmyspread",
+  "name": "Read My Spread",
+  "date": "2026-10-08",
+  "url": "https://readmyspread.com/",
+  "categories": [
+   "AI",
+   "Photos",
+   "Creative tools"
+  ],
+  "pitch": "Photograph your tarot spread and get a clear reading — layout and cards identified automatically, with a plain-language note for each position.",
+  "description": "Photograph your tarot spread and get a clear reading: it identifies the layout and each card, then explains every position in plain language. Free, with no account required.",
+  "outcomes": [
+   "Shipped a photo-to-reading tool: upload a picture of a tarot spread and it identifies the layout and every card, including reversed cards.",
+   "Recognises common spreads — single card, three-card, Celtic Cross and horseshoe — and describes freeform layouts.",
+   "Returns a summary of the whole spread followed by a short reading for each card based on its position, with an optional question to focus the reading.",
+   "Flags cards it cannot identify confidently rather than guessing, and works with most standard 78-card decks.",
+   "Designed for privacy: no account required, and photos, questions and readings are not stored."
+  ],
+  "skills": [
+   "Web App Development",
+   "Computer Vision",
+   "AI Product Design",
+   "UX Design",
+   "Privacy by Design",
+   "Google Analytics",
+   "Google Search Console"
+  ],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/readmyspread.png",
+  "p30_day": 9,
+  "post": null,
+  "number": 12
+ },
+ {
+  "slug": "tarotgoth",
+  "name": "Tarot Goth",
+  "date": "2026-10-08",
+  "url": "https://tarotgoth.com/",
+  "categories": [
+   "AI",
+   "Photos"
+  ],
+  "pitch": "Photograph your tarot spread and get a reading from Vesper, a dark and sarcastic reader. Your cards, her opinion.",
+  "description": "Photograph your tarot spread and get a reading from Vesper, a dark and sarcastic reader with a gothic sense of humour. The site identifies the spread and each card, then delivers the verdict. Your cards, her opinion.",
+  "outcomes": [
+   "Shipped a photo-to-reading tool: take a photo of a tarot spread, or choose one from the camera roll, and it identifies the spread and each card.",
+   "Wrote a distinct reader persona, Vesper, whose sardonic gothic tone sets the product apart from standard tarot apps.",
+   "Guides users to a usable photo: whole spread in frame, good lighting, cards laid flat.",
+   "Designed for privacy: photos and readings are not saved, and the site states it is for entertainment only."
+  ],
+  "skills": [
+   "Web App Development",
+   "Computer Vision",
+   "Prompt Design",
+   "UI/UX Design"
+  ],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/tarotgoth.png",
+  "p30_day": null,
+  "post": null,
+  "number": 13
+ },
+ {
+  "slug": "lanparty1998",
+  "name": "LAN Party '98",
+  "date": "2026-10-10",
+  "url": "https://lanparty1998.com/",
+  "categories": [
+   "Games",
+   "Social"
+  ],
+  "pitch": "A 1998 basement LAN party in 3D, in the browser — sit at a beige PC and join a DOOM deathmatch with other players in the room.",
+  "description": "A browser-based 3D recreation of a 1998 basement LAN party. Players walk the room, sit at any free beige PC, and join DOOM deathmatches against other people in the same room, running on an emulated DOS machine over an IPX-style network lobby. No install required.",
+  "outcomes": [
+   "Built a shared 3D basement with six networked PCs, a 10BASE-T hub, Volt Cola and Nachoz, rendered in the browser.",
+   "Runs DOOM on an emulated DOS machine inside each in-world PC, with multiplayer deathmatch between players in the room.",
+   "IPX-style network game lobby, so sitting at a PC connects you to the room's hub like a real 1998 LAN.",
+   "Windows 98-style LANPARTY.EXE launcher, player handles, proximity chat, and a HUD with caffeine and snack meters.",
+   "Simple controls: WASD and mouse to move, E to sit, drink or eat, T to chat, backtick to stand up and leave a match."
+  ],
+  "skills": [
+   "3D Web Development",
+   "Real-time Multiplayer",
+   "DOS Emulation",
+   "Game Design",
+   "Retro UI Design"
+  ],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/lanparty1998.png",
+  "p30_day": null,
+  "post": null,
+  "number": 14
+ },
+ {
+  "slug": "crossfaderhero",
+  "name": "Crossfader Hero",
+  "date": "2026-10-12",
+  "url": "https://crossfaderhero.com/",
+  "categories": [
+   "Games",
+   "Music"
+  ],
+  "pitch": "A browser DJ game — load your own MP3s onto two decks in a 3D bedroom, learn to beatmatch, and work up to a festival main stage.",
+  "description": "A free browser-based DJ game. Players load their own MP3s onto two virtual decks and a mixer in a 3D bedroom, learn to beatmatch, and progress from bedroom practice to headlining a festival. No install required.",
+  "outcomes": [
+   "Built a 3D bedroom DJ setup with two decks, a mixer and speakers, rendered in the browser.",
+   "Players load their own MP3 files onto the decks, so every mix uses their own music.",
+   "Beatmatching practice teaches the fundamentals of tempo and phrase alignment between two tracks.",
+   "Career progression takes players from bedroom practice through to a festival main stage.",
+   "Free to play, with no install or account required."
+  ],
+  "skills": [
+   "3D Web Development",
+   "Web Audio",
+   "Audio DSP",
+   "Game Design",
+   "UI/UX Design"
+  ],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/crossfaderhero.png",
+  "p30_day": null,
+  "post": null,
+  "number": 15
+ },
+ {
+  "slug": "powerpoint2vid",
+  "name": "PowerPoint2Vid",
+  "date": "2026-10-21",
+  "url": "https://powerpoint2vid.com/",
+  "categories": [
+   "Video",
+   "Productivity",
+   "AI"
+  ],
+  "pitch": "Turns PowerPoint and Google Slides decks into explainer videos — free browser converter, or AI-directed animated scenes on Pro.",
+  "description": "A PowerPoint to video converter that turns .pptx and Google Slides decks into narrated explainer videos. A free Basic tier converts decks in the browser from speaker notes; the Pro tier uses AI to restructure the story and redesign every slide as an animated scene.",
+  "outcomes": [
+   "Operates as a freemium SaaS product with two tiers: a free Basic converter and a Pro subscription at A$29 per month that includes 10 AI-directed videos.",
+   "Pro uses AI to tighten the narrative and redesign each slide as an animated scene, timed to the narration.",
+   "Pro rebuilds slide charts as animated charts synchronised with the voiceover.",
+   "Basic runs in the browser: narration from speaker notes (slide text as fallback) via built-in text-to-speech, six video styles, animated reveals, transitions and burned-in captions, with no slide limit.",
+   "Exports WebM or MP4 video; Basic exports carry a watermark, Pro exports do not.",
+   "Handles accounts and recurring billing through Stripe Checkout, supporting cards, Apple Pay, Link and Klarna.",
+   "Supports organic acquisition with a product showcase, a blog and a pricing page benchmarked against Synthesia, HeyGen and Pictory."
+  ],
+  "skills": [
+   "AI Video Generation",
+   "Web Development",
+   "Web Speech API",
+   "Media Recording",
+   "File Parsing",
+   "Stripe Subscriptions",
+   "SEO & Content Marketing",
+   "UI/UX Design"
+  ],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/powerpoint2vid.png",
+  "p30_day": null,
+  "post": null,
+  "number": 16
+ },
+ {
+  "slug": "tareeq",
+  "name": "Tareeq",
+  "date": "2026-10-22",
+  "url": "https://tareeqapp.com/",
+  "categories": [
+   "Education",
+   "Mobile first"
+  ],
+  "pitch": "A hands-free Arabic teacher for the daily commute — hear the phrase, say it aloud, and review with spaced repetition.",
+  "description": "An audio-first Arabic teacher built for learning during the daily commute. Each phrase is spoken in English, then in Arabic, followed by a pause for the learner to say it aloud, so lessons run hands-free with the screen kept out of the way.",
+  "outcomes": [
+   "Teaches 68 Palestinian (Levantine) Arabic phrases across six lessons: Greetings, Basics, On the road, Food and drink, Shopping, and Numbers 1 to 10.",
+   "Runs a listen, repeat and answer loop with an adjustable pause, introducing new phrases three times and reviewing known phrases by English cue.",
+   "Schedules reviews with expanding intervals (spaced repetition), and stores progress on the device.",
+   "Supports car stereo and steering-wheel media buttons, keeps the screen awake, and includes a dim mode for night driving.",
+   "Uses the phone's built-in text-to-speech voices, with selectable Arabic and English voices and adjustable speech speed."
+  ],
+  "skills": [
+   "Web Development",
+   "Web Speech API",
+   "Media Session API",
+   "Spaced Repetition",
+   "UI/UX Design"
+  ],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/tareeq.png",
+  "p30_day": null,
+  "post": null,
+  "number": 17
+ },
+ {
+  "slug": "malspace",
+  "name": "MalSpace",
+  "date": "2026-10-24",
+  "url": "/malspace/",
+  "categories": [
+   "Web",
+   "Social"
+  ],
+  "pitch": "My profile page rebuilt as a 2005 social network page, with a profile song, Top Friends, comments and a page-view counter.",
+  "description": "A retro version of my profile page, styled as a 2005 social network page. It lives at malgordon.com/malspace and can also be opened from the MalSpace toggle in the site header.",
+  "outcomes": [
+   "Recreates a 2005-style profile page with general info, interests, About Me and a Top Friends grid.",
+   "Plays a profile song, with a built-in audio player and looping playback.",
+   "Includes a scrolling welcome marquee, a comments section and a page-view counter.",
+   "Runs as a static page on malgordon.com, reachable from the MalSpace toggle in the site header."
+  ],
+  "skills": [
+   "Web Development",
+   "HTML & CSS",
+   "JavaScript",
+   "UI/UX Design"
+  ],
+  "role": "2026 — Present · Creator",
+  "screenshot": "assets/projects/malspace.png",
+  "p30_day": null,
+  "post": null,
+  "number": 18
+ },
+ {
+  "slug": "projectx15",
+  "name": "Project X-15",
+  "date": "2026-10-27",
+  "url": "https://projectx15.com/",
+  "categories": [
+   "Games",
+   "Web"
+  ],
+  "pitch": "A browser flight simulator of the North American X-15 — drop from the B-52, light the XLR99 rocket engine, climb to the edge of space and land on Rogers Dry Lake.",
+  "description": "A browser-based flight simulator of the North American X-15 rocket plane, set at Edwards AFB during the 1959–1968 flight programme — drop from the NB-52, light the XLR99, ride it to the edge of space and land on Rogers Dry Lake.",
+  "outcomes": [
+   "Shipped a browser flight simulator covering the full X-15 mission profile: air launch from the NB-52 carrier, XLR99 rocket burn, ballistic climb, re-entry and unpowered landing.",
+   "References the programme's record figures: Mach 6.72 top speed, 354,200 ft peak altitude and an approximately 85-second engine burn.",
+   "Set the landing on Rogers Dry Lake at Edwards AFB, matching the historical recovery site."
+  ],
+  "skills": [
+   "Game Development",
+   "Browser Games",
+   "Flight Simulation",
+   "3D Graphics",
+   "UX Design"
+  ],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/projectx15.png",
+  "p30_day": null,
+  "post": null,
+  "number": 19
+ },
+ {
+  "slug": "pumpkinsmash",
+  "name": "Pumpkin Smash",
+  "date": "2026-10-28",
+  "url": "https://pumpkinsmash.me/",
+  "categories": [
+   "Games",
+   "Mobile first"
+  ],
+  "pitch": "A free, mobile-first Halloween tap game — smash pumpkins before they hide, grab golden pumpkins and ghosts, and leave the black cats alone.",
+  "description": "A free, mobile-first Halloween tap game. Pumpkins pop up and hide again; tap them before they disappear, chase golden pumpkins for bonus points, catch ghosts for extra lives and avoid the black cats.",
+  "outcomes": [
+   "Shipped a free, mobile-first Halloween tap game in time for Halloween 2026.",
+   "Four target types with distinct rules: pumpkin (+1 point), golden pumpkin (+5 points), ghost (+1 life) and black cat (penalty — leave it alone).",
+   "Added a worldwide \"pumpkins smashed\" counter and a high-score table to drive repeat play."
+  ],
+  "skills": [
+   "Game Development",
+   "Browser Games",
+   "Mobile-First Design",
+   "UX Design"
+  ],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/pumpkinsmash.png",
+  "p30_day": null,
+  "post": null,
+  "number": 20
+ },
+ {
+  "slug": "ismercuryretro",
+  "name": "Is Mercury Retrograde",
+  "date": "2026-10-29",
+  "url": "https://ismercuryretro.com/",
+  "categories": [
+   "Web"
+  ],
+  "pitch": "Yes or no: is Mercury in retrograde right now? One clear answer with a live countdown, retrograde and shadow-period dates, and a lookup for any date.",
+  "description": "A one-answer site that tells you whether Mercury is in retrograde right now. It calculates retrograde periods from the orbits of Mercury and Earth and shows the dates of the current or next retrograde.",
+  "outcomes": [
+   "Shipped a single-answer web tool that says whether Mercury is in retrograde today, with the dates of the current or next retrograde and a live countdown.",
+   "Calculates retrograde periods from the orbits of Mercury and Earth, with start and end dates in the visitor's local time and the surrounding shadow periods.",
+   "Added a date lookup, an apparent-speed chart, and short sections on the astronomy, the astrology and practical tips for retrograde periods."
+  ],
+  "skills": [
+   "Web Development",
+   "Data Visualisation",
+   "Astronomical Calculation",
+   "UX Design"
+  ],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/ismercuryretro.png",
+  "p30_day": null,
+  "post": null,
+  "number": 21
+ },
+ {
+  "slug": "breakdancehero",
+  "name": "Breakdance Hero",
+  "date": "2026-10-31",
+  "url": "https://breakdancehero.com/",
+  "categories": [
+   "Games",
+   "Music",
+   "Mobile first"
+  ],
+  "pitch": "A free, mobile-friendly breakdancing rhythm game — tap the arrows in time with 80s electro beats and watch your b-boy hit windmills, headspins and freezes.",
+  "description": "A free, mobile-friendly breakdancing rhythm game. Tap the arrows in time with 80s electro beats to guide a b-boy through windmills, headspins and freezes.",
+  "outcomes": [
+   "Shipped a free, browser-based breakdancing rhythm game that plays on desktop and mobile.",
+   "Built arrow-tap gameplay synced to 80s electro beats, with b-boy moves including windmills, headspins and freezes."
+  ],
+  "skills": [
+   "Game Development",
+   "Browser Games",
+   "Mobile-First Design",
+   "Rhythm Game Design"
+  ],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/breakdancehero.png",
+  "p30_day": 12,
+  "post": null,
+  "number": 22
+ },
+ {
+  "slug": "striketris",
+  "name": "StrikeTris",
+  "date": "2026-11-05",
+  "url": "https://striketris.com/",
+  "categories": [
+   "Games",
+   "Web"
+  ],
+  "pitch": "A free, browser-based arena shooter where Tetris meets Counter-Strike — fast team combat while giant falling blocks crush players and rebuild cover mid-round.",
+  "description": "A free, browser-based arena shooter. Fast team combat, attackers versus defenders, while giant Tetris-style blocks fall into the map to crush players and rebuild cover.",
+  "outcomes": [
+   "Shipped a free, browser-based team arena shooter that plays on desktop (keyboard and mouse) and mobile (touch controls).",
+   "Built a hybrid of shooter and puzzle mechanics: falling blocks crush players and reshape cover mid-round, and dead players can steer the blocks while spectating."
+  ],
+  "skills": [
+   "Game Development",
+   "Browser Games",
+   "Cross-Platform Controls",
+   "Multiplayer Game Design"
+  ],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/striketris.png",
+  "p30_day": null,
+  "post": null,
+  "number": 23
+ },
+ {
+  "slug": "ranairwing",
+  "name": "Ran Air Wing",
+  "date": "2026-11-11",
+  "url": "https://ranairwing.com/",
+  "categories": [
+   "Games",
+   "Web"
+  ],
+  "pitch": "A browser flight simulator built around the Royal Australian Navy carrier HMAS Melbourne, c. 1980 — launch an A-4G Skyhawk from the catapult and land back on deck.",
+  "description": "A browser-based flight simulator built around HMAS Melbourne (R21), the Royal Australian Navy aircraft carrier, as she operated around 1980 — a flyable A-4G Skyhawk, a task group at sea, and a deck to land back on.",
+  "outcomes": [
+   "Shipped a browser flight simulator centred on HMAS Melbourne at sea, with a flyable A-4G Skyhawk and a task group, set around 1980.",
+   "Built catapult launch and approach modes, with a guided tutorial covering launch and landing.",
+   "Added seven camera views — orbit, deck, island, approach, flyby, cockpit and chase.",
+   "Modelled operating conditions, including wind over deck, sea state, ship speed and time of day, with a live HUD tracking traps and aircraft lost."
+  ],
+  "skills": [
+   "Game Development",
+   "Browser Games",
+   "Flight Simulation",
+   "3D Graphics"
+  ],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/ranairwing.png",
+  "p30_day": 22,
+  "post": null,
+  "number": 24
+ },
+ {
+  "slug": "30products30days",
+  "name": "30 Products in 30 Days",
+  "date": "2026-11-14",
+  "url": "https://30products30days.com/",
+  "categories": [
+   "Community",
+   "Web"
+  ],
+  "pitch": "A public challenge to ship 30 products in 30 days — digital, physical or service — starting 28 November 2026.",
+  "description": "A public challenge: ship one new product every day for 30 days. Digital, physical or service. Starts 28 November 2026.",
+  "outcomes": [
+   "Launched a public challenge site for shipping one new product every day for 30 days, starting 28 November 2026."
+  ],
+  "skills": [
+   "Product Development",
+   "Rapid Prototyping",
+   "Building in Public"
+  ],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/30products30days.png",
+  "p30_day": 7,
+  "post": null,
+  "number": 25
+ },
+ {
+  "slug": "baublesmash",
+  "name": "Bauble Smash",
+  "date": "2026-11-24",
+  "url": "https://baublesmash.com/",
+  "categories": [
+   "Games",
+   "Christmas",
+   "Mobile first"
+  ],
+  "pitch": "A free Christmas tap-smash game — smash red and golden baubles on the tree, hunt rare Grinch baubles, and leave the coal alone.",
+  "description": "A free, mobile-first Christmas tap game. Tap the baubles hanging on the tree to score: red baubles earn +1, golden baubles +5 and rare green Grinch baubles +10. Snowmen add a life; leave the coal and dark baubles alone.",
+  "outcomes": [
+   "Shipped a free, mobile-first Christmas tap game in time for the 2026 festive season.",
+   "Multiple target types with distinct rules: red bauble (+1 point), golden bauble (+5), Grinch bauble (+10), snowman (+1 life) and coal or dark baubles (penalty — leave them alone).",
+   "Added a world high-score list so players can save their score and compete for repeat play."
+  ],
+  "skills": [
+   "Game Development",
+   "Browser Games",
+   "Mobile-First Design",
+   "UX Design"
+  ],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/baublesmash.png",
+  "p30_day": 2,
+  "post": null,
+  "number": 26
+ },
+ {
+  "slug": "adventcalendarcreator",
+  "name": "Advent Calendar Creator",
+  "date": "2026-11-27",
+  "url": "https://adventcalendarcreator.com/",
+  "categories": [
+   "Photos",
+   "Christmas",
+   "Creative tools"
+  ],
+  "pitch": "Turn your photos into a digital Christmas advent calendar — 24 doors, one surprise a day. Free, no sign-up.",
+  "description": "Upload your photos and get a digital Christmas advent calendar with 24 doors. Each door unlocks on its date in December, starting 1 December. Free, no sign-up.",
+  "outcomes": [
+   "Launched a free, no-sign-up web app that turns photos into a 24-door digital advent calendar.",
+   "Added auto-decoration (filter, frame and stickers per photo), falling snow on door open, editable stickers and personal messages, and three themes: Midnight, Hearth and Pop Print.",
+   "Photos stay in the visitor's browser and are not uploaded to a server."
+  ],
+  "skills": [
+   "Product Development",
+   "Front-End Development",
+   "Mobile-First Design"
+  ],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/adventcalendarcreator.png",
+  "p30_day": 1,
+  "post": null,
+  "number": 27
+ },
+ {
+  "slug": "mybirthdayvideo",
+  "name": "My Birthday Video",
+  "date": "2026-11-29",
+  "url": "https://mybirthdayvideo.com/",
+  "categories": [
+   "Video",
+   "Photos",
+   "Creative tools"
+  ],
+  "pitch": "A free, browser-based tool that turns 3 to 40 photos into a short animated birthday video, with a name, age and music, ready for Stories, group chats or the big screen.",
+  "description": "A free, private, browser-based tool that turns photos into a short animated birthday video. Add 3 to 40 photos, reorder and caption them, add a name, an age and a closing message, then export for Stories, group chats or the big screen. Photos stay on the device and no sign-up is required.",
+  "outcomes": [
+   "Shipped a free, no-sign-up birthday video maker that runs entirely in the browser, so photos stay on the user's device.",
+   "Supports 3 to 40 photos with sorting, shuffling, manual reordering and per-photo captions.",
+   "Exports in vertical, square and landscape formats, with a Confetti Pop style featuring an animated age counter.",
+   "Offers Happy Birthday music, a user-supplied track or no audio, with a paid Plus plan planned to remove the badge on free videos."
+  ],
+  "skills": [
+   "Web App Development",
+   "Browser-Based Video",
+   "Mobile-First Design",
+   "UX Design"
+  ],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/mybirthdayvideo.png",
+  "p30_day": 3,
+  "post": null,
+  "number": 28
+ },
+ {
+  "slug": "jingleflip",
+  "name": "Jingle Flip",
+  "date": "2026-12-01",
+  "url": "https://jingleflip.com/",
+  "categories": [
+   "Games",
+   "Christmas"
+  ],
+  "pitch": "A festive pinball game set in Santa’s workshop, playable in your browser.",
+  "description": "A festive pinball game set in Santa’s workshop, playable in your browser.",
+  "outcomes": [],
+  "skills": [],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/jingleflip.jpg",
+  "p30_day": 4,
+  "post": "Day 4 is **Jingle Flip**: a Christmas pinball game set in Santa's workshop. It is for anyone who wants a quick, festive game on their phone or computer.\n\n## How it plays\n- Three balls per game, with a score multiplier to chase.\n- Complete the mission, \"Wrap the Presents\", by wrapping ten presents.\n- Hold to pull the plunger and release to launch.\n- Tap left and right for the flippers.\n\n## Good to know\nIt plays in your browser. No download needed.\n\nLaunch the ball. Wrap the presents. Beat your best score.\n\n[Play Jingle Flip](https://jingleflip.com/)",
+  "number": 29
+ },
+ {
+  "slug": "autocue",
+  "name": "Autocue",
+  "date": "2026-12-02",
+  "url": "https://autocue.me",
+  "categories": [
+   "Video",
+   "Productivity"
+  ],
+  "pitch": "A teleprompter for your phone. Paste a script, set the speed, read it while you record.",
+  "description": "A teleprompter for your phone. Paste a script, set the speed, read it while you record.",
+  "outcomes": [],
+  "skills": [],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/autocue.jpg",
+  "p30_day": 5,
+  "post": "Autocue is a mobile-first teleprompter for anyone who records video and wants to look at the lens, not their notes.\n\nPaste your script, pick a speed and text size, and hit start. After a three-second count-in your words scroll past a yellow reading line. Tap the text to pause.\n\n- Big, high-contrast text built for arm's length in a dim room\n- Mirror mode for glass teleprompter rigs\n- Optional camera preview so you can see yourself while you read\n- Your script is saved in your browser only. Nothing is uploaded\n\nIt runs in the browser on your phone or laptop, with no sign-up. It does not record video, so use your normal camera app alongside it.\n\nTry it at https://autocue.me",
+  "number": 30
+ },
+ {
+  "slug": "bubblebauble",
+  "name": "Bubble Bauble",
+  "date": "2026-12-03",
+  "url": "https://bubblebauble.com/",
+  "categories": [
+   "Games",
+   "Christmas",
+   "Puzzles",
+   "Mobile first"
+  ],
+  "pitch": "A festive bubble shooter puzzle game for your phone browser.",
+  "description": "A festive bubble shooter puzzle game for your phone browser.",
+  "outcomes": [],
+  "skills": [],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/bubblebauble.jpg",
+  "p30_day": 6,
+  "post": "Day 6 is **Bubble Bauble**: a Christmas bubble shooter where you match baubles before they reach the mantel. It is for anyone who wants a quick, festive puzzle on their phone.\n\n## How it plays\n- Drag to aim, release to fire.\n- Match three or more baubles to pop them for points.\n- Drop floating baubles for a bonus.\n- Tap the sack to swap baubles.\n- Keep them from crossing the mantel.\n- Two elf helpers, a cheerful soundtrack and a global high score table.\n\n## Good to know\nIt plays in your browser. No download needed.\n\nAim. Match. Pop the baubles.\n\n[Play Bubble Bauble](https://bubblebauble.com/)",
+  "number": 31
+ },
+ {
+  "slug": "santaputt",
+  "name": "Santa Putt",
+  "date": "2026-12-05",
+  "url": "https://santaputt.com/",
+  "categories": [
+   "Games",
+   "Christmas"
+  ],
+  "pitch": "A Christmas mini golf game with nine festive holes, playable in your browser.",
+  "description": "A Christmas mini golf game with nine festive holes, playable in your browser.",
+  "outcomes": [],
+  "skills": [],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/santaputt.jpg",
+  "p30_day": 8,
+  "post": "Day 8 is **Santa Putt**: nine holes of Christmas mini golf, played right in your browser. It is for anyone who wants a quick, festive game on their phone or computer.\n\n## How it plays\n- Nine holes, each with its own par, from Candy Cane Spin to Santa's Sleigh and the Present Maze.\n- Watch out for snowmen, penguins, spinning candy canes and a sleigh that slides across the fairway.\n- Your shots and time are tracked on every hole, so you can chase par.\n- Switch the camera view and sound to suit you.\n\n## Good to know\nIt plays in your browser. No download needed.\n\nLine up the shot. Mind the penguins. Sink it for Santa.\n\n[Play Santa Putt](https://santaputt.com/)",
+  "number": 32
+ },
+ {
+  "slug": "freoport",
+  "name": "Freoport",
+  "date": "2026-12-07",
+  "url": "https://freoport.com/",
+  "categories": [
+   "Creative tools",
+   "Web",
+   "Games"
+  ],
+  "pitch": "A tiny simulated 3D model of Fremantle Port, with ships, cranes, trucks and lighthouses.",
+  "description": "A tiny simulated 3D model of Fremantle Port, with ships, cranes, trucks and lighthouses.",
+  "outcomes": [],
+  "skills": [],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/freoport.jpg",
+  "p30_day": 10,
+  "post": "Freoport is a small, simulated 3D model of Fremantle's Inner Harbour, for anyone who likes watching a working port.\n\n- Ships move to sample daily data from the Fremantle Ports Voyager page\n- Simulated cranes, container stacks and trucks keep the quays busy\n- Jump to landmarks like the North and South Mole lighthouses, Victoria Quay, the WA Maritime Museum and HMAS Ovens\n- Change the time of day, the weather and the playback speed\n- Buildings and quays are drawn to scale from OpenStreetMap data\n\nIt's a proof of concept, so treat it as illustrative and not for navigation. It isn't affiliated with Fremantle Ports.\n\nExplore it at [freoport.com](https://freoport.com/).",
+  "number": 33
+ },
+ {
+  "slug": "kickflipcity",
+  "name": "Kickflip City",
+  "date": "2026-12-08",
+  "url": "https://www.kickflipcity.com",
+  "categories": [
+   "Games",
+   "Web",
+   "Mobile first"
+  ],
+  "pitch": "A 3D skateboarding game in your phone’s browser. Land tricks, grind rails and win comps.",
+  "description": "A 3D skateboarding game in your phone’s browser. Land tricks, grind rails and win comps.",
+  "outcomes": [],
+  "skills": [],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/kickflipcity.jpg",
+  "p30_day": 11,
+  "post": "Kickflip City is a 3D skateboarding game that runs in your phone's browser, made for skate fans and quick-session mobile gamers.\n\n- Land tricks with on-screen Grab, Flip, Man and Ollie buttons\n- Grind rails around the city\n- Enter competitions and win prizes\n- Spend your in-game cash on boards, clothing and helmets\n\nNo download, just open the link and roll. Made for Day 11 of 30 Products 30 Days.\n\nPlay it at https://www.kickflipcity.com",
+  "number": 34
+ },
+ {
+  "slug": "shaperush",
+  "name": "Shape Rush",
+  "date": "2026-12-10",
+  "url": "https://shaperush.me/",
+  "categories": [
+   "Games",
+   "Puzzles",
+   "Mobile first"
+  ],
+  "pitch": "Shape cards fall toward the line. Draw each one before it lands, in your phone’s browser.",
+  "description": "Shape cards fall toward the line. Draw each one before it lands, in your phone’s browser.",
+  "outcomes": [],
+  "skills": [],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/shaperush.jpg",
+  "p30_day": 13,
+  "post": "Shape Rush is a browser game for your phone: draw the shape before it lands.\n\nShape cards slide down the lanes toward a hit line. Draw the matching shape anywhere on the screen and the lowest matching card clears. Miss one and you lose a heart. Three hearts and it's over.\n\n- Daily challenge: 90 seconds, same shapes for everyone\n- Zen mode for playing with no pressure\n- Goals, boards and stats for cleared cards, accuracy and best combo\n- Unlock trophies, ink trails and card skins\n\nNo download, no sign-up. Open it on your phone and start drawing.\n\nPlay it at https://shaperush.me/",
+  "number": 35
+ },
+ {
+  "slug": "dreamanalyser",
+  "name": "Dream Analyser",
+  "date": "2026-12-11",
+  "url": "https://dreamanalyser.com/",
+  "categories": [
+   "AI",
+   "Health",
+   "Writing"
+  ],
+  "pitch": "Wake up. Write it down. Work it out. Speak or type your dream and see what it might mean.",
+  "description": "Wake up. Write it down. Work it out. Speak or type your dream and see what it might mean.",
+  "outcomes": [],
+  "skills": [],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/dreamanalyser.jpg",
+  "p30_day": 14,
+  "post": "A web tool for anyone who wakes up wondering what that dream was about.\n\nSpeak or type your dream and get an interpretation covering the symbols, the feelings and possible links to your waking life.\n\n- Text or voice input, with a red record button to start and stop\n- Read aloud playback of your interpretation\n- Common themes to explore: falling, flying, being chased, teeth falling out, water, exams and more\n- Your dream is used to write the interpretation and is not saved\n\nIt is for reflection and entertainment only, not medical or psychological advice.\n\nTry it at https://dreamanalyser.com/",
+  "number": 36
+ },
+ {
+  "slug": "shaperecall",
+  "name": "Shape Recall",
+  "date": "2026-12-12",
+  "url": "https://shaperush.me/recall/",
+  "categories": [
+   "Games",
+   "Puzzles",
+   "Creative tools",
+   "Mobile first"
+  ],
+  "pitch": "Memorise the shape, then draw it from memory before the timer runs out.",
+  "description": "Memorise the shape, then draw it from memory before the timer runs out.",
+  "outcomes": [],
+  "skills": [],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/shaperecall.jpg",
+  "p30_day": 15,
+  "post": "Shape Recall is a memory game for your phone browser: study a card of shapes, then draw them from memory.\n\n- A card shows one or more shapes for a few seconds.\n- The card flips blank and the timer starts.\n- Redraw the shapes before time runs out. If one doesn't look roughly right, you lose a heart. Three hearts per game.\n\nYour round count, passes and average match percentage show at the end, so you can beat your own score. It's the memory twin of Shape Rush, where you draw the falling shapes as fast as you can.\n\nNo download, no sign-up. Plays on your phone.\n\nPlay it: https://shaperush.me/recall/",
+  "number": 37
+ },
+ {
+  "slug": "updaterequired",
+  "name": "Update Required",
+  "date": "2026-12-13",
+  "url": "https://update.malgordon.com/",
+  "categories": [
+   "Games",
+   "Web"
+  ],
+  "pitch": "You just want to check your bank balance. Your PC, phone, console and bank app have other plans.",
+  "description": "You just want to check your bank balance. Your PC, phone, console and bank app have other plans.",
+  "outcomes": [],
+  "skills": [],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/updaterequired.jpg",
+  "p30_day": 16,
+  "post": "Update Required is a browser game about update culture, for anyone who has ever just wanted to check their bank balance.\n\nYour PC, browser, phone, console and bank app each demand an update and a restart before you can do one simple thing. Your goal each day is to get through them all and see your balance.\n\nIt plays on your phone or in a desktop browser. Made as a satire of the endless update prompt, and it is stuck at 99 percent so you don't have to be.\n\nPlay it at https://update.malgordon.com/",
+  "number": 38
+ },
+ {
+  "slug": "classicjoysticks3d",
+  "name": "Classic Joysticks 3D",
+  "date": "2026-12-14",
+  "url": "https://joystick.malgordon.com/",
+  "categories": [
+   "Games",
+   "Creative tools"
+  ],
+  "pitch": "Five classic 1980s home-computer joysticks in 3D. Waggle the stick, mash fire, flick on autofire.",
+  "description": "Five classic 1980s home-computer joysticks in 3D. Waggle the stick, mash fire, flick on autofire.",
+  "outcomes": [],
+  "skills": [],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/classicjoysticks3d.jpg",
+  "p30_day": 17,
+  "post": "Classic Joysticks 3D is a browser toy for anyone who wore out a joystick on a C64, Atari or Amiga.\n\nPick from five classics: the Atari CX40, Competition Pro 5000, Wico Command Control, QuickShot II and Konix Speedking. Drag the stick in eight directions, press fire and switch on autofire. A port monitor lights up each pin as you move, and a test screen counts your shots.\n\nSpin each one around to see it from every side. It works with touch, mouse or keyboard (arrow keys, space to fire, F for autofire, 1 to 5 to switch sticks).\n\nHave a waggle at https://joystick.malgordon.com/",
+  "number": 39
+ }
+]

@@ -1,5 +1,7 @@
 # malgordon.com rebuild plan
 
+**Status (14 Dec 2026):** built and live in the Launch Pad direction. Rebuild with `python3 scripts/build_brand_assets.py && python3 scripts/build_site.py` after editing `data/products.json`.
+
 _Drafted 14 Dec 2026. Design directions: A — The Ledger Feed, B — Launch Pad, C — The Index (design canvas)._
 
 ## Goals

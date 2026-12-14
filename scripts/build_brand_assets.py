@@ -1,248 +1,177 @@
-from PIL import Image, ImageDraw, ImageFont
+"""Launch Pad brand assets: favicons, app icons and Open Graph images.
+
+Usage: python3 scripts/build_brand_assets.py
+Needs Pillow and cairosvg. Fonts live in scripts/fonts/.
+"""
+import io
+import json
 import os
+import textwrap
 
-BG = (15, 20, 27)
-BG_ALT = (20, 27, 36)
-RULE = (42, 52, 65)
-INK = (236, 231, 216)
-INK_DIM = (183, 188, 196)
-MUTED = (124, 132, 148)
-GOLD = (201, 162, 39)
-GOLD_DIM = (138, 114, 32)
-TEAL = (62, 140, 124)
+import cairosvg
+from PIL import Image, ImageDraw, ImageFont
 
-SERIF = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
-MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
-MONO_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
-SANS = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FONTS = os.path.join(ROOT, 'scripts', 'fonts')
+INK, PAPER, WHITE = '#111111', '#F4F1EA', '#FFFFFF'
+ORANGE, BLUE, LIME = '#FF5B2E', '#2B4CFF', '#C9F24A'
+P30_YELLOW, P30_NAVY = '#FFD21F', '#0F1B3D'
+TAG = {'Games': '#FFB8E0', 'Christmas': '#FFD2B8', 'Creative tools': LIME, 'Puzzles': '#BFD7FF', 'Productivity': '#BFD7FF', 'Web': '#EDE8DD',
+       'Video': '#FFE27A', 'Photos': '#FFE27A', 'Writing': '#FFE27A', 'AI': '#D9C8FF', 'Education': '#D9C8FF', 'Health': '#BFF0D8',
+       'Community': '#BFF0D8', 'Social': '#BFF0D8', 'Music': '#FFC7A8', 'Finance': '#C8F0E0'}
 
-os.makedirs("assets", exist_ok=True)
 
-# ---------------------------------------------------------------
-# 1. Social share image (Open Graph + Twitter Card), 1200x630
-# ---------------------------------------------------------------
-W, H = 1200, 630
-img = Image.new("RGB", (W, H), BG)
-d = ImageDraw.Draw(img)
+def grotesk(size):
+    f = ImageFont.truetype(os.path.join(FONTS, 'SpaceGrotesk-Variable.ttf'), size)
+    try:
+        f.set_variation_by_name('Bold')
+    except Exception:
+        pass
+    return f
 
-# subtle radial-ish glow top-left using concentric translucent circles
-glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-gd = ImageDraw.Draw(glow)
-cx, cy = 160, -80
-for r, a in [(700, 10), (550, 14), (400, 18), (250, 20)]:
-    gd.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(GOLD[0], GOLD[1], GOLD[2], a))
-img = Image.alpha_composite(img.convert("RGBA"), glow).convert("RGB")
-d = ImageDraw.Draw(img)
 
-# ledger tick rule down the left margin
-margin_x = 90
-d.line([(margin_x - 34, 120), (margin_x - 34, 470)], fill=RULE, width=1)
+def inter(size, weight='SemiBold'):
+    return ImageFont.truetype(os.path.join(FONTS, f'Inter-{weight}.ttf'), size)
 
-# tick dots along the rule (gold / teal / muted), evenly spaced
-dot_ys = [150, 210, 270, 330, 390, 450]
-dot_colors = [GOLD, TEAL, GOLD, TEAL, MUTED, GOLD]
-for y, c in zip(dot_ys, dot_colors):
-    d.ellipse([margin_x - 39, y - 5, margin_x - 29, y + 5], fill=BG, outline=c, width=2)
-    if c != MUTED:
-        d.ellipse([margin_x - 37, y - 3, margin_x - 31, y + 3], fill=c)
 
-# eyebrow
-eyebrow_font = ImageFont.truetype(MONO_BOLD, 22)
-d.text((margin_x, 128), "PERTH, WESTERN AUSTRALIA", font=eyebrow_font, fill=GOLD)
+MONOGRAM = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+            '<circle cx="32" cy="32" r="29" fill="#FF5B2E" stroke="#111111" stroke-width="4"/>'
+            '<text x="32" y="40.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="25" fill="#111111" letter-spacing="-1">mg</text></svg>')
 
-# name / headline
-name_font = ImageFont.truetype(SERIF, 76)
-d.text((margin_x, 172), "Malcolm Gordon", font=name_font, fill=INK)
 
-tagline_font = ImageFont.truetype(SERIF, 40)
-d.text((margin_x, 268), "Builder of startups,", font=tagline_font, fill=INK_DIM)
-d.text((margin_x, 316), "marketing systems &", font=tagline_font, fill=INK_DIM)
-d.text((margin_x, 364), "the occasional viral idea.", font=tagline_font, fill=INK_DIM)
-
-# ticker strip stats
-stat_font = ImageFont.truetype(MONO, 19)
-stat_font_b = ImageFont.truetype(MONO_BOLD, 19)
-stats = [("15+ YRS", " marketing"), ("12+ YRS", " mentoring"), ("9", " ventures built")]
-sx = margin_x
-sy = 447
-max_x = W - 90 - 300 - 40
-for bold_part, rest in stats:
-    bw = d.textlength(bold_part, font=stat_font_b)
-    rw = d.textlength(rest, font=stat_font)
-    if sx + bw + rw > max_x:
-        break
-    d.text((sx, sy), bold_part, font=stat_font_b, fill=INK)
-    d.text((sx + bw, sy), rest, font=stat_font, fill=MUTED)
-    sx += bw + rw + 32
-
-# bottom rule + url
-d.line([(margin_x, 512), (W - 90, 512)], fill=RULE, width=1)
-url_font = ImageFont.truetype(MONO_BOLD, 26)
-d.text((margin_x, 540), "malgordon.com", font=url_font, fill=GOLD)
-
-sub_font = ImageFont.truetype(MONO, 20)
-d.text((margin_x, 576), "Startup community builder · Growth marketer", font=sub_font, fill=MUTED)
-
-# --- profile photo, circular, right side ---
-photo_path = "assets/malcolm-gordon.jpg"
-if os.path.exists(photo_path):
-    photo_d = 280
-    photo = Image.open(photo_path).convert("RGB")
-    side = min(photo.size)
-    left = (photo.width - side) // 2
-    top = (photo.height - side) // 2
-    photo = photo.crop((left, top, left + side, top + side)).resize((photo_d, photo_d), Image.LANCZOS)
-
-    mask = Image.new("L", (photo_d, photo_d), 0)
-    mdraw = ImageDraw.Draw(mask)
-    mdraw.ellipse([0, 0, photo_d, photo_d], fill=255)
-
-    px = W - 90 - photo_d
-    py = (H - photo_d) // 2
-
-    # ring behind photo matching --bg-alt, plus thin rule border
-    ring_pad = 8
-    img_rgba = img.convert("RGBA")
-    ring_layer = ImageDraw.Draw(img_rgba)
-    ring_layer.ellipse(
-        [px - ring_pad, py - ring_pad, px + photo_d + ring_pad, py + photo_d + ring_pad],
-        fill=BG_ALT,
-    )
-    ring_layer.ellipse(
-        [px - ring_pad, py - ring_pad, px + photo_d + ring_pad, py + photo_d + ring_pad],
-        outline=RULE, width=2,
-    )
-    img_rgba.paste(photo, (px, py), mask)
-    img = img_rgba.convert("RGB")
-    d = ImageDraw.Draw(img)
-
-img.save("assets/social-share.png", "PNG", optimize=True)
-print("wrote assets/social-share.png", img.size)
-
-# ---------------------------------------------------------------
-# 2. Favicon set — gold "M" monogram + ticker dot, dark ledger bg
-# ---------------------------------------------------------------
-def make_icon(size, corner_radius_ratio=0.22):
-    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+def app_icon(size):
+    """Square app icon: orange field, ink ring, mg monogram."""
+    im = Image.new('RGB', (size, size), ORANGE)
     dr = ImageDraw.Draw(im)
-    r = int(size * corner_radius_ratio)
-    dr.rounded_rectangle([0, 0, size - 1, size - 1], radius=r, fill=BG)
-    dr.rounded_rectangle([0, 0, size - 1, size - 1], radius=r, outline=RULE, width=max(1, size // 64))
-
-    font_size = int(size * 0.56)
-    font = ImageFont.truetype(SERIF, font_size)
-    bbox = dr.textbbox((0, 0), "M", font=font)
-    tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
-    tx = (size - tw) / 2 - bbox[0]
-    ty = (size - th) / 2 - bbox[1] - size * 0.03
-    dr.text((tx, ty), "M", font=font, fill=GOLD)
-
-    # ticker dot accent, top-right
-    dot_r = max(2, int(size * 0.075))
-    dcx, dcy = size - dot_r - int(size * 0.12), dot_r + int(size * 0.12)
-    dr.ellipse([dcx - dot_r, dcy - dot_r, dcx + dot_r, dcy + dot_r], fill=GOLD)
+    f = grotesk(int(size * 0.44))
+    dr.text((size / 2, size / 2), 'mg', font=f, fill=INK, anchor='mm')
     return im
 
-icon_512 = make_icon(512)
-icon_512.save("assets/favicon-512.png")
 
-icon_32 = make_icon(32)
-icon_32.save("favicon-32.png")
+def rounded(dr, box, r, fill, outline=INK, width=4):
+    dr.rounded_rectangle(box, r, fill=fill, outline=outline, width=width)
 
-icon_16 = make_icon(16, corner_radius_ratio=0.18)
-icon_16.save("favicon-16.png")
 
-apple = make_icon(180, corner_radius_ratio=0.22)
-apple.save("apple-touch-icon.png")
+def card(dr, box, r, fill, shadow=10, width=4):
+    x0, y0, x1, y1 = box
+    dr.rounded_rectangle((x0 + shadow, y0 + shadow, x1 + shadow, y1 + shadow), r, fill=INK)
+    rounded(dr, box, r, fill, width=width)
 
-# multi-res favicon.ico
-icon_512.resize((256, 256), Image.LANCZOS).save(
-    "favicon.ico",
-    sizes=[(16, 16), (32, 32), (48, 48), (64, 64), (256, 256)],
-)
 
-print("wrote favicon-32.png, favicon-16.png, apple-touch-icon.png, favicon.ico")
+def pill(dr, xy, text, font, fill, pad=(16, 8), outline=INK, width=3, color=INK):
+    x, y = xy
+    w = dr.textlength(text, font=font)
+    h = font.size
+    box = (x, y, x + w + pad[0] * 2, y + h + pad[1] * 2)
+    dr.rounded_rectangle(box, (box[3] - box[1]) / 2, fill=fill, outline=outline, width=width)
+    dr.text((x + pad[0], y + pad[1] + h * 0.42), text, font=font, fill=color, anchor='lm')
+    return box[2]
 
-# favicon.svg — simple vector version for modern browsers
-svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<rect x="0.5" y="0.5" width="63" height="63" rx="14" fill="rgb{BG}" stroke="rgb{RULE}"/>
-<text x="32" y="45" font-family="Georgia, 'DejaVu Serif', serif" font-weight="700"
- font-size="34" fill="rgb{GOLD}" text-anchor="middle">M</text>
-<circle cx="49" cy="15" r="4.5" fill="rgb{GOLD}"/>
-</svg>'''
-with open("favicon.svg", "w") as f:
-    f.write(svg)
-print("wrote favicon.svg")
 
-# ---------------------------------------------------------------
-# 3. YouTube channel art — banner (2560x1440, safe area 1546x423
-#    centered) + square avatar (800x800)
-# ---------------------------------------------------------------
-os.makedirs("assets/youtube", exist_ok=True)
+def wrap(dr, text, font, max_w):
+    words, lines, cur = text.split(), [], ''
+    for w in words:
+        t = (cur + ' ' + w).strip()
+        if dr.textlength(t, font=font) <= max_w:
+            cur = t
+        else:
+            lines.append(cur); cur = w
+    if cur:
+        lines.append(cur)
+    return lines
 
-BW, BH = 2560, 1440
-banner = Image.new("RGB", (BW, BH), BG)
-bd = ImageDraw.Draw(banner)
 
-glow2 = Image.new("RGBA", (BW, BH), (0, 0, 0, 0))
-g2d = ImageDraw.Draw(glow2)
-gcx, gcy = 420, 250
-for r, a in [(1300, 8), (1000, 11), (700, 15), (450, 18)]:
-    g2d.ellipse([gcx - r, gcy - r, gcx + r, gcy + r], fill=(GOLD[0], GOLD[1], GOLD[2], a))
-banner = Image.alpha_composite(banner.convert("RGBA"), glow2).convert("RGB")
-bd = ImageDraw.Draw(banner)
+def badge(im, dr, x, y):
+    badge_svg = open(os.path.join(ROOT, 'assets', 'logos', '30p30d-launch-badge.svg')).read()
+    b = Image.open(io.BytesIO(cairosvg.svg2png(bytestring=badge_svg.encode(), output_width=40, output_height=40))).convert('RGBA')
+    f = grotesk(20)
+    text = 'Part of 30 Products 30 Days'
+    w = dr.textlength(text, font=f) + 76
+    dr.rounded_rectangle((x + 5, y + 5, x + w + 5, y + 58), 28, fill=P30_NAVY)
+    dr.rounded_rectangle((x, y, x + w, y + 53), 27, fill=P30_YELLOW, outline=P30_NAVY, width=4)
+    im.paste(b, (int(x + 10), int(y + 7)), b)
+    dr.text((x + 58, y + 27), text, font=f, fill=P30_NAVY, anchor='lm')
 
-# safe area for text/logo: centered 1546 x 423 box (YouTube's minimum safe zone)
-safe_w, safe_h = 1546, 423
-safe_x0 = (BW - safe_w) // 2
-safe_y0 = (BH - safe_h) // 2
 
-# ledger rule + dots, left edge of safe area
-rule_x = safe_x0 + 4
-bd.line([(rule_x, safe_y0 + 10), (rule_x, safe_y0 + safe_h - 10)], fill=RULE, width=2)
-dot_ys2 = [safe_y0 + 40, safe_y0 + 110, safe_y0 + 180, safe_y0 + 250, safe_y0 + 320, safe_y0 + 390]
-dot_colors2 = [GOLD, TEAL, GOLD, TEAL, MUTED, GOLD]
-for y, c in zip(dot_ys2, dot_colors2):
-    bd.ellipse([rule_x - 9, y - 9, rule_x + 9, y + 9], fill=BG, outline=c, width=3)
-    if c != MUTED:
-        bd.ellipse([rule_x - 5, y - 5, rule_x + 5, y + 5], fill=c)
+def og_home(total, first_month):
+    im = Image.new('RGB', (1200, 630), PAPER)
+    dr = ImageDraw.Draw(im)
+    card(dr, (48, 48, 1142, 572), 26, ORANGE, shadow=12)
+    photo = Image.open(os.path.join(ROOT, 'assets', 'malcolm-gordon.jpg')).convert('RGB').resize((96, 96), Image.LANCZOS)
+    mask = Image.new('L', (96, 96), 0); ImageDraw.Draw(mask).ellipse((0, 0, 95, 95), fill=255)
+    dr.ellipse((92, 92, 196, 196), fill=WHITE, outline=INK, width=4)
+    im.paste(photo, (96, 96), mask)
+    dr.ellipse((92, 92, 196, 196), outline=INK, width=4)
+    dr.text((216, 144), 'Mal Gordon', font=grotesk(36), fill=INK, anchor='lm')
+    f = grotesk(68)
+    dr.text((96, 236), 'I build things.', font=f, fill=INK)
+    dr.text((96, 310), "Here's all of them.", font=f, fill=INK)
+    dr.text((96, 420), 'malgordon.com', font=inter(26, 'Bold'), fill=INK)
+    badge(im, dr, 96, 470)
+    card(dr, (800, 150, 1080, 300), 18, LIME, shadow=6)
+    dr.text((830, 168), str(total), font=grotesk(80), fill=INK)
+    dr.text((830, 262), f'PRODUCTS SINCE {first_month.upper()}', font=inter(15, 'Bold'), fill=INK)
+    card(dr, (800, 330, 1080, 460), 18, WHITE, shadow=6)
+    dr.text((830, 352), 'Games, tools', font=grotesk(32), fill=INK)
+    dr.text((830, 390), '& simulators', font=grotesk(32), fill=INK)
+    dr.text((830, 432), 'PERTH, WA', font=inter(15, 'Bold'), fill=INK)
+    return im
 
-text_x = rule_x + 60
 
-eyebrow_f = ImageFont.truetype(MONO_BOLD, 30)
-bd.text((text_x, safe_y0 + 26), "PERTH, WESTERN AUSTRALIA", font=eyebrow_f, fill=GOLD)
+def og_product(p, total):
+    im = Image.new('RGB', (1200, 630), BLUE)
+    dr = ImageDraw.Draw(im)
+    mono = Image.open(io.BytesIO(cairosvg.svg2png(bytestring=MONOGRAM.encode(), output_width=48, output_height=48))).convert('RGBA')
+    im.paste(mono, (48, 40), mono)
+    dr.text((110, 64), 'Mal Gordon · Launch', font=grotesk(26), fill=WHITE, anchor='lm')
+    from datetime import date
+    dd = date.fromisoformat(p['date'])
+    dr.text((1152, 64), f'{dd.day} {dd.strftime("%b %Y")}', font=inter(22), fill=WHITE, anchor='rm')
+    card(dr, (48, 118, 1140, 570), 26, WHITE, shadow=12)
+    ic = Image.open(os.path.join(ROOT, 'assets', 'icons', f'{p["slug"]}.png')).convert('RGBA').resize((300, 300), Image.LANCZOS)
+    im.paste(ic, (84, 174), ic)
+    x = 430
+    dr.text((x, 160), f'#{p["number"]}', font=grotesk(64), fill=INK)
+    size = 58
+    f = grotesk(size)
+    while dr.textlength(p['name'], font=f) > 670 and size > 36:
+        size -= 2; f = grotesk(size)
+    dr.text((x, 240), p['name'], font=f, fill=INK)
+    fp = inter(23, 'Regular')
+    lines = wrap(dr, p['pitch'], fp, 660)[:3]
+    if len(wrap(dr, p['pitch'], fp, 660)) > 3:
+        lines[-1] = lines[-1].rstrip('.,') + '…'
+    y = 250 + size + 20
+    for ln in lines:
+        dr.text((x, y), ln, font=fp, fill='#3A3A3A'); y += 32
+    tx, ty = x, max(y + 18, 440)
+    ft = inter(18, 'SemiBold')
+    for c in p['categories'][:4]:
+        nx = pill(dr, (tx, ty), c, ft, TAG.get(c, WHITE), pad=(14, 7))
+        tx = nx + 10
+    return im
 
-name_f = ImageFont.truetype(SERIF, 96)
-bd.text((text_x, safe_y0 + 72), "Malcolm Gordon", font=name_f, fill=INK)
 
-tag_f = ImageFont.truetype(SANS, 34)
-bd.text((text_x, safe_y0 + 200), "Startups · Growth marketing · Perth's founder community",
-         font=tag_f, fill=INK_DIM)
+def main():
+    products = json.load(open(os.path.join(ROOT, 'data', 'products.json'), encoding='utf-8'))
+    products.sort(key=lambda p: p['number'])
+    from datetime import date
+    first_month = date.fromisoformat(products[0]['date']).strftime('%B %Y')
+    brand = os.path.join(ROOT, 'assets', 'brand'); os.makedirs(brand, exist_ok=True)
+    open(os.path.join(ROOT, 'favicon.svg'), 'w').write(MONOGRAM)
+    fav = Image.open(io.BytesIO(cairosvg.svg2png(bytestring=MONOGRAM.encode(), output_width=256, output_height=256))).convert('RGBA')
+    fav.save(os.path.join(ROOT, 'favicon.ico'), sizes=[(16, 16), (32, 32), (48, 48)])
+    for s in (16, 32):
+        fav.resize((s, s), Image.LANCZOS).save(os.path.join(ROOT, f'favicon-{s}.png'))
+    app_icon(180).save(os.path.join(ROOT, 'apple-touch-icon.png'))
+    app_icon(192).save(os.path.join(brand, 'icon-192.png'))
+    app_icon(512).save(os.path.join(brand, 'icon-512.png'))
+    og = os.path.join(ROOT, 'assets', 'og'); os.makedirs(os.path.join(og, 'products'), exist_ok=True)
+    og_home(len(products), first_month).save(os.path.join(og, 'home.png'), optimize=True)
+    for p in products:
+        og_product(p, len(products)).save(os.path.join(og, 'products', f'{p["slug"]}.png'), optimize=True)
+    print('brand assets and', len(products) + 1, 'OG images written')
 
-url_f = ImageFont.truetype(MONO_BOLD, 30)
-bd.text((text_x, safe_y0 + 260), "malgordon.com", font=url_f, fill=GOLD)
-handle_f = ImageFont.truetype(MONO, 26)
-bd.text((text_x, safe_y0 + 305), "@Malgordonliveshere", font=handle_f, fill=MUTED)
 
-banner.save("assets/youtube/banner.png", "PNG", optimize=True)
-print("wrote assets/youtube/banner.png", banner.size)
-
-# square avatar, using the real headshot cropped to a clean square
-# (YouTube applies its own circular mask on top of a square upload)
-photo_path = "assets/malcolm-gordon.jpg"
-if os.path.exists(photo_path):
-    av = Image.open(photo_path).convert("RGB")
-    side = min(av.size)
-    left = (av.width - side) // 2
-    top = (av.height - side) // 2
-    av = av.crop((left, top, left + side, top + side)).resize((800, 800), Image.LANCZOS)
-    # thin ledger-toned ring frame to tie back to the site's avatar treatment
-    framed = Image.new("RGB", (800, 800), BG_ALT)
-    fd = ImageDraw.Draw(framed)
-    fd.ellipse([0, 0, 799, 799], fill=BG_ALT)
-    mask2 = Image.new("L", (800, 800), 0)
-    ImageDraw.Draw(mask2).ellipse([14, 14, 785, 785], fill=255)
-    framed.paste(av, (0, 0), mask2)
-    fd.ellipse([2, 2, 797, 797], outline=RULE, width=4)
-    framed.save("assets/youtube/avatar.png", "PNG", optimize=True)
-    print("wrote assets/youtube/avatar.png", framed.size)
+if __name__ == '__main__':
+    main()

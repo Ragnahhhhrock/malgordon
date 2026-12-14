@@ -1,0 +1,667 @@
+"""Build malgordon.com (Launch Pad) from data/products.json.
+
+Usage: python3 scripts/build_site.py
+Writes static pages into the repo root (GitHub Pages serves main as-is).
+"""
+import datetime as dt
+import html
+import json
+import math
+import os
+import re
+import shutil
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = 'https://malgordon.com'
+GA_ID = 'G-63TCCBKFQD'
+PER_PAGE = 10
+VERSION = dt.date.today().strftime('%Y%m%d')
+
+products = json.load(open(os.path.join(ROOT, 'data', 'products.json'), encoding='utf-8'))
+products.sort(key=lambda p: p['number'])
+newest = list(reversed(products))
+ventures = json.load(open(os.path.join(ROOT, 'data', 'ventures.json'), encoding='utf-8'))
+TOTAL = len(products)
+TODAY = dt.date.today()
+
+e = lambda s: html.escape(str(s), quote=True)
+
+
+def d(iso):
+    return dt.date.fromisoformat(iso)
+
+
+def fmt_long(iso):
+    x = d(iso)
+    return f'{x.day} {x.strftime("%b %Y")}'
+
+
+def fmt_day(iso):
+    x = d(iso)
+    return f'{x.strftime("%a").upper()} {x.day} {x.strftime("%b").upper()}'
+
+
+def slugify_cat(c):
+    return re.sub(r'[^a-z0-9]+', '-', c.lower()).strip('-')
+
+
+def post_slug(p):
+    return f'launching-{p["slug"]}'
+
+
+def tags_html(cats):
+    return '<div class="tags">' + ''.join(f'<span class="tag tag--{slugify_cat(c)}">{e(c)}</span>' for c in cats) + '</div>'
+
+
+# ---------- minimal markdown ----------
+
+def inline_md(s):
+    s = e(s)
+    s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
+    s = re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+)\)', lambda m: f'<a href="{m.group(2)}" rel="noopener">{m.group(1)}</a>', s)
+    s = re.sub(r'(?<!["=>])(https?://[^\s<)]+[^\s<).,])', lambda m: f'<a href="{m.group(1)}" rel="noopener">{m.group(1).split("://", 1)[1].rstrip("/")}</a>', s)
+    return s
+
+
+def md(text):
+    out, para, lst = [], [], []
+
+    def flush():
+        if para:
+            out.append('<p>' + inline_md(' '.join(para)) + '</p>')
+            para.clear()
+        if lst:
+            out.append('<ul>' + ''.join(f'<li>{inline_md(x)}</li>' for x in lst) + '</ul>')
+            lst.clear()
+
+    for line in text.split('\n'):
+        t = line.strip()
+        if not t:
+            flush()
+        elif t.startswith('## '):
+            flush(); out.append(f'<h2>{inline_md(t[3:])}</h2>')
+        elif t.startswith('- '):
+            if para:
+                out.append('<p>' + inline_md(' '.join(para)) + '</p>'); para.clear()
+            lst.append(t[2:])
+        else:
+            if lst:
+                flush()
+            para.append(t)
+    flush()
+    return '\n'.join(out)
+
+
+# ---------- layout ----------
+
+NAV = [('/', 'Home'), ('/products/', 'Products'), ('/blog/', 'Blog'), ('/about/', 'About'), ('/work-with-me/', 'Work with me'), ('/contact/', 'Contact')]
+SOCIALS = [('https://x.com/malgordon/', 'X'), ('https://www.linkedin.com/in/malcolmgordon/', 'LinkedIn'), ('https://www.facebook.com/malcolm.gordon', 'Facebook'),
+           ('https://www.instagram.com/malgordon/', 'Instagram'), ('https://www.tiktok.com/@mal_gordon', 'TikTok'), ('https://www.youtube.com/@MalcolmGordonliveshere', 'YouTube')]
+
+
+def head(title, desc, path, og='/assets/og/home.png', jsonld=None, extra='', noindex=False):
+    url = SITE + path
+    ld = ''
+    for block in (jsonld or []):
+        ld += f'<script type="application/ld+json">{json.dumps(block, ensure_ascii=False)}</script>\n'
+    return f'''<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+{'<meta name="robots" content="noindex">' if noindex else ''}
+<meta name="theme-color" content="#FF5B2E">
+<meta name="author" content="Malcolm Gordon">
+<meta property="og:type" content="{'article' if path.startswith('/blog/') and path != '/blog/' else 'website'}">
+<meta property="og:site_name" content="Mal Gordon">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}{og}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@malgordon">
+<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="{SITE}{og}">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Mal Gordon — launches and posts" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/site.css?v={VERSION}">
+<script>document.documentElement.classList.add('js')</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>
+{ld}{extra}</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+'''
+
+
+def header(active):
+    links = ''.join(
+        f'<a class="pill" href="{href}"{" aria-current=\"page\"" if href == active else ""}>{label}</a>' for href, label in NAV)
+    return f'''<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/malcolm-gordon-160.jpg" alt="" width="38" height="38">Mal Gordon</a>
+    <nav class="site-nav" aria-label="Main">
+      {links}
+      <a class="pill pill--malspace" href="/malspace/" title="MalSpace">MalSpace</a>
+    </nav>
+  </div>
+</header>
+'''
+
+
+def footer(scripts=''):
+    socials = ''.join(f'<a href="{u}" rel="noopener">{n}</a>' for u, n in SOCIALS)
+    return f'''<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <div>© {TODAY.year} Malcolm Gordon · Perth, WA</div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/products/">Products</a><a href="/blog/">Blog</a><a href="/feed.xml">RSS</a><a href="/privacy/">Privacy</a><a href="/malspace/">MalSpace</a>
+      </nav>
+    </div>
+    <a class="p30-badge" href="https://30products30days.com/?ref=badge" rel="noopener"><img src="/assets/logos/30p30d-launch-badge.svg" alt="" width="30" height="30">Part of 30 Products 30 Days</a>
+    <nav class="social-row" aria-label="Social">{socials}</nav>
+  </div>
+</footer>
+<script src="/assets/js/site.js?v={VERSION}" defer></script>
+{scripts}</body>
+</html>
+'''
+
+
+def page(path, title, desc, body, active=None, og='/assets/og/home.png', jsonld=None, scripts='', extra_head='', noindex=False):
+    doc = head(title, desc, path, og, jsonld, extra_head, noindex) + header(active) + f'<main id="main">\n<div class="wrap">\n{body}\n</div>\n</main>\n' + footer(scripts)
+    out = os.path.join(ROOT, path.lstrip('/'))
+    if path.endswith('/'):
+        out = os.path.join(out, 'index.html')
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, 'w', encoding='utf-8') as f:
+        f.write(re.sub(r'\n{3,}', '\n\n', doc))
+    SITEMAP.append(path)
+
+
+SITEMAP = []
+
+
+def icon(p, size=96, cls='launch__icon'):
+    return f'<img class="{cls}" src="/assets/icons/{p["slug"]}.png" alt="" width="{size}" height="{size}" loading="lazy">'
+
+
+def launch_row(p):
+    cats = ' '.join(slugify_cat(c) for c in p['categories'])
+    return f'''<a class="launch" href="/products/{p["slug"]}/" data-cats="{cats}">
+  {icon(p)}
+  <div class="launch__body">
+    <div class="launch__title">{e(p["name"])}</div>
+    <div class="launch__pitch">{e(p["pitch"])}</div>
+    {tags_html(p["categories"])}
+  </div>
+  <div class="launch__no"><b>#{p["number"]}</b><span>PRODUCT</span></div>
+</a>'''
+
+
+def feed(items):
+    out, last = [], None
+    for p in items:
+        if p['date'] != last:
+            if last is not None:
+                out.append('</div>')
+            out.append(f'<div class="eyebrow">{fmt_day(p["date"])}</div>\n<div class="feed">')
+            last = p['date']
+        out.append(launch_row(p))
+    out.append('</div>')
+    return '\n'.join(out)
+
+
+def pager(n, pages):
+    def href(i):
+        return '/' if i == 1 else f'/page/{i}/'
+    first = (n - 1) * PER_PAGE
+    hi = newest[first]['number']
+    lo = newest[min(first + PER_PAGE, TOTAL) - 1]['number']
+    links = []
+    if n > 1:
+        links.append(f'<a href="{href(n - 1)}" rel="prev">← Newer</a>')
+    for i in range(1, pages + 1):
+        links.append(f'<a href="{href(i)}"{" aria-current=\"page\"" if i == n else ""}>{i}</a>')
+    if n < pages:
+        links.append(f'<a class="pager__next" href="{href(n + 1)}" rel="next">Older →</a>')
+    return f'''<nav class="pager" aria-label="Product pages">
+  <span class="pager__info">Showing #{hi}–#{lo} of {TOTAL} products</span>
+  <div class="pager__links">{''.join(links)}</div>
+</nav>'''
+
+
+def post_card(p):
+    return f'''<a class="card post-card" href="/blog/{post_slug(p)}/">
+  <div class="post-card__meta"><span class="kicker">LAUNCH</span><span>{fmt_long(p["date"])}</span></div>
+  <h3>Launching {e(p["name"])}</h3>
+  <p>{e(p["pitch"])}</p>
+</a>'''
+
+
+# ---------- home + pagination ----------
+
+STATS = [('100,000+', 'Leads generated'), ('150', 'Countries with sales generated'), ('1,000+', 'Campaigns launched'),
+         ('1,000+', 'Founders mentored'), ('1,000+', 'Meetup attendees')]
+
+
+def build_home():
+    pages = math.ceil(TOTAL / PER_PAGE)
+    first_month = d(products[0]['date']).strftime('%B %Y')
+    words = "I build things. Here's all of them.".split(' ')
+    headline = ''.join(f'<span class="hw" style="--i:{i}">{e(w)}</span>{" " if i != 2 else "<br>"}' for i, w in enumerate(words)).rstrip()
+    for n in range(1, pages + 1):
+        items = newest[(n - 1) * PER_PAGE: n * PER_PAGE]
+        if n == 1:
+            top = f'''<section class="hero">
+  <div class="hero__copy">
+    <img class="hero__photo" src="/assets/malcolm-gordon-320.jpg" alt="Mal Gordon" width="112" height="112">
+    <h1>{headline}</h1>
+    <p class="hero__lead fade-in">Every product I've launched, newest first, each with a launch post. Games, tools and simulators from Perth, WA.</p>
+  </div>
+  <div class="hero__tiles">
+    <div class="tile tile--lime" style="--t:0"><span class="tile__num" data-count-to="{TOTAL}">{TOTAL}</span><span class="tile__label">Products launched<br>since {first_month}</span></div>
+    <div class="tile" style="--t:1"><span class="tile__num">$10M+</span><span class="tile__label">Media spend managed</span></div>
+    <div class="tile" style="--t:2"><span class="tile__num">$100M+</span><span class="tile__label">Revenue generated</span></div>
+  </div>
+</section>
+<section class="stats fade-in" aria-label="Career numbers">
+  {''.join(f'<div class="stat"><b>{v}</b><span>{l}</span></div>' for v, l in STATS)}
+</section>
+<section class="banner" aria-label="Now running">
+  <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+    <span class="banner__label">NOW RUNNING</span>
+    <span class="banner__title">30 Products 30 Days</span>
+    <span class="banner__text">A public challenge to ship 30 products in 30 days.</span>
+  </div>
+  <a href="https://30products30days.com/u/malgordon/" rel="noopener">Follow along →</a>
+</section>
+<h2 class="sr-only">Latest launches</h2>'''
+            tail = f'''
+<section class="section">
+  <div class="section-head"><h2>Latest on the blog</h2><a class="pill" href="/blog/">All posts →</a></div>
+  <div class="grid">{''.join(post_card(p) for p in newest[:3])}</div>
+</section>
+<section class="cta">
+  <div class="cta__copy"><h2>Want one of these for your business?</h2><p>Tools, dashboards and microsites, built fast.</p></div>
+  <a class="btn btn--white" href="/work-with-me/">Brief me →</a>
+</section>'''
+            path, title = '/', 'Mal Gordon — every product I\'ve launched'
+            desc = f'Mal Gordon is a Perth growth marketer and builder. {TOTAL} products launched since {first_month}, newest first, each with a launch post.'
+            ld = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Mal Gordon', 'url': SITE + '/'},
+                  {'@context': 'https://schema.org', '@type': 'Person', 'name': 'Malcolm Gordon', 'alternateName': 'Mal Gordon', 'url': SITE + '/',
+                   'image': SITE + '/assets/malcolm-gordon-320.jpg', 'jobTitle': 'Growth marketer and product builder', 'address': {'@type': 'PostalAddress', 'addressLocality': 'Perth', 'addressRegion': 'WA', 'addressCountry': 'AU'},
+                   'sameAs': [u for u, _ in SOCIALS]}]
+        else:
+            top = f'''<section class="page-hero page-hero--orange">
+  <h1>Launches, page {n}</h1>
+  <p>Products #{items[0]["number"]} to #{items[-1]["number"]}, newest first.</p>
+</section>'''
+            tail = ''
+            path, title = f'/page/{n}/', f'Launches, page {n} — Mal Gordon'
+            desc = f'Products #{items[0]["number"]} to #{items[-1]["number"]} by Mal Gordon, newest first.'
+            ld = None
+        body = top + '\n' + feed(items) + '\n' + pager(n, pages) + tail
+        page(path, title, desc, body, active='/' if n == 1 else None, jsonld=ld)
+
+
+# ---------- products ----------
+
+ALL_CATS = ['Games', 'Puzzles', 'Christmas', 'Video', 'Photos', 'Creative tools', 'Productivity', 'Education', 'Health', 'Finance',
+            'Writing', 'Music', 'Social', 'Community', 'AI', 'Web', 'Physical', 'Service', 'Mobile first']
+
+
+def build_products_index():
+    used = [c for c in ALL_CATS if any(c in p['categories'] for p in products)]
+    btns = '<button type="button" class="pill" data-filter="all" aria-pressed="true">All</button>' + ''.join(
+        f'<button type="button" class="pill" data-filter="{slugify_cat(c)}" aria-pressed="false">{e(c)}</button>' for c in used)
+    body = f'''<section class="page-hero page-hero--lime">
+  <h1>Products</h1>
+  <p><span data-filter-count>{TOTAL}</span> products, newest first. Filter by category using the same categories as 30 Products 30 Days.</p>
+</section>
+<div class="section">
+  <div class="filters" data-filters role="group" aria-label="Filter by category">{btns}</div>
+  <div class="feed">{''.join(launch_row(p) for p in newest)}</div>
+</div>'''
+    page('/products/', 'Products — Mal Gordon', f'All {TOTAL} products launched by Mal Gordon, newest first, filterable by category.', body, active='/products/')
+
+
+def app_category(p):
+    if 'Games' in p['categories']:
+        return 'GameApplication'
+    if 'Education' in p['categories']:
+        return 'EducationalApplication'
+    if 'Finance' in p['categories']:
+        return 'FinanceApplication'
+    return 'WebApplication'
+
+
+def build_product_pages():
+    for i, p in enumerate(products):
+        prev_p = products[i - 1] if i > 0 else None
+        next_p = products[i + 1] if i + 1 < len(products) else None
+        url = p['url']
+        visit_label = url.replace('https://', '').replace('http://', '').rstrip('/') if url.startswith('http') else 'malgordon.com' + url
+        p30 = ''
+        if p.get('p30_day'):
+            p30 = f'<dt>Challenge</dt><dd><a href="https://30products30days.com/u/malgordon/day-{p["p30_day"]:02d}/" rel="noopener">30P30D day {p["p30_day"]}</a></dd>'
+        skills = ''
+        if p['skills']:
+            skills = f'<dt>Built with</dt><dd>{e(", ".join(p["skills"]))}</dd>'
+        what = ''
+        if p['outcomes']:
+            what = '<h2>What it does</h2><ul class="ticks">' + ''.join(f'<li>{e(o)}</li>' for o in p['outcomes']) + '</ul>'
+        desc_html = f'<p>{e(p["description"])}</p>' if p['description'] != p['pitch'] else ''
+        if not p['outcomes'] and p.get('post'):
+            desc_html = md(p['post'])
+        pn = ''
+        if prev_p or next_p:
+            pn = '<nav class="prevnext" aria-label="More products">'
+            if prev_p:
+                pn += f'<a class="card" href="/products/{prev_p["slug"]}/">{icon(prev_p, 56, "")}<span><small>← #{prev_p["number"]}</small><strong>{e(prev_p["name"])}</strong></span></a>'
+            if next_p:
+                pn += f'<a class="card prevnext__next" href="/products/{next_p["slug"]}/"><span><small>#{next_p["number"]} →</small><strong>{e(next_p["name"])}</strong></span>{icon(next_p, 56, "")}</a>'
+            pn += '</nav>'
+        body = f'''<section class="page-hero">
+  <div class="product-hero">
+    {icon(p, 140, "product-hero__icon")}
+    <div class="product-hero__copy">
+      <div class="product-hero__meta"><span>#{p["number"]}</span><span>Launched {fmt_long(p["date"])}</span>{f'<span>30P30D day {p["p30_day"]}</span>' if p.get('p30_day') else ''}</div>
+      <h1>{e(p["name"])}</h1>
+      <p>{e(p["pitch"])}</p>
+      <div style="margin-top:14px">{tags_html(p["categories"])}</div>
+      <div class="product-hero__actions">
+        <a class="btn btn--orange" href="{e(url)}" data-outbound="{e(p["name"])}" rel="noopener">Visit {e(visit_label)} →</a>
+        <a class="btn btn--white" href="/blog/{post_slug(p)}/">Read the launch post</a>
+      </div>
+    </div>
+  </div>
+</section>
+<figure class="card shot"><img src="/{p["screenshot"]}" alt="{e(p["name"])} screenshot" width="1200" height="630"></figure>
+<div class="two-col">
+  <div class="card panel prose">
+    <h2>About {e(p["name"])}</h2>
+    {desc_html}
+    {what}
+  </div>
+  <aside class="card panel">
+    <h2>Details</h2>
+    <dl>
+      <dt>Product</dt><dd>#{p["number"]} of {TOTAL}</dd>
+      <dt>Launched</dt><dd>{fmt_long(p["date"])}</dd>
+      <dt>Link</dt><dd><a href="{e(url)}" data-outbound="{e(p["name"])}" rel="noopener">{e(visit_label)}</a></dd>
+      {p30}
+      {skills}
+    </dl>
+  </aside>
+</div>
+{pn}'''
+        abs_url = url if url.startswith('http') else SITE + url
+        ld = [{'@context': 'https://schema.org', '@type': 'SoftwareApplication', 'name': p['name'], 'url': abs_url,
+               'applicationCategory': app_category(p), 'operatingSystem': 'Web browser', 'description': p['pitch'],
+               'datePublished': p['date'], 'image': f'{SITE}/assets/og/products/{p["slug"]}.png',
+               'author': {'@type': 'Person', 'name': 'Malcolm Gordon', 'url': SITE + '/'}}]
+        page(f'/products/{p["slug"]}/', f'{p["name"]} — #{p["number"]} by Mal Gordon', p['pitch'], body, active='/products/',
+             og=f'/assets/og/products/{p["slug"]}.png', jsonld=ld)
+
+
+# ---------- blog ----------
+
+def post_body(p):
+    if p.get('post'):
+        return md(p['post'])
+    parts = [f'<p>{e(p["description"])}</p>']
+    if p['outcomes']:
+        parts.append('<h2>What it does</h2><ul>' + ''.join(f'<li>{e(o)}</li>' for o in p['outcomes']) + '</ul>')
+    if p['skills']:
+        parts.append(f'<h2>Built with</h2><p>{e(", ".join(p["skills"]))}.</p>')
+    url = p['url'] if p['url'].startswith('http') else SITE + p['url']
+    parts.append(f'<p>Try it at <a href="{e(url)}" rel="noopener">{e(url.split("://", 1)[1].rstrip("/"))}</a>.</p>')
+    return '\n'.join(parts)
+
+
+def build_blog():
+    body = f'''<section class="page-hero page-hero--orange">
+  <h1>Blog</h1>
+  <p>A launch post for every product, plus notes on building and marketing. Subscribe with <a href="/feed.xml">RSS</a>.</p>
+</section>
+<div class="section"><div class="grid">{''.join(post_card(p) for p in newest)}</div></div>'''
+    page('/blog/', 'Blog — Mal Gordon', 'Launch posts for every product Mal Gordon has shipped, plus notes on building and marketing.', body, active='/blog/')
+    for p in newest:
+        title = f'Launching {p["name"]}'
+        body = f'''<article class="card article">
+  <div class="article__meta"><span class="kicker">LAUNCH</span><time datetime="{p["date"]}">{fmt_long(p["date"])}</time><span>· Product #{p["number"]}</span></div>
+  <div class="product-hero" style="margin-bottom:24px">
+    {icon(p, 96, "product-hero__icon")}
+    <div class="product-hero__copy"><h1 style="font-size:clamp(32px,5vw,46px)">{e(title)}</h1><p style="font-size:18px;margin:8px 0 0">{e(p["pitch"])}</p></div>
+  </div>
+  <div class="prose">{post_body(p)}</div>
+  <div class="product-hero__actions">
+    <a class="btn btn--orange" href="{e(p["url"])}" data-outbound="{e(p["name"])}" rel="noopener">Try {e(p["name"])} →</a>
+    <a class="btn btn--white" href="/products/{p["slug"]}/">Product page</a>
+  </div>
+  <div class="byline"><img src="/assets/malcolm-gordon-160.jpg" alt="" width="52" height="52"><div><strong>Mal Gordon</strong><br><span style="font-size:14px">Growth marketer and builder, Perth WA</span></div></div>
+</article>'''
+        ld = [{'@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': title, 'datePublished': p['date'],
+               'description': p['pitch'], 'image': f'{SITE}/assets/og/products/{p["slug"]}.png', 'url': f'{SITE}/blog/{post_slug(p)}/',
+               'author': {'@type': 'Person', 'name': 'Malcolm Gordon', 'url': SITE + '/'}}]
+        page(f'/blog/{post_slug(p)}/', f'{title} — Mal Gordon', p['pitch'], body, active='/blog/', og=f'/assets/og/products/{p["slug"]}.png', jsonld=ld)
+
+
+# ---------- about, ventures ----------
+
+def build_about():
+    ledger = open(os.path.join(ROOT, 'data', 'career-ledger.html'), encoding='utf-8').read()
+    venture_slugs = {v['slug'] for v in ventures}
+
+    def relink(m):
+        slug = m.group(1)
+        if slug in venture_slugs:
+            return f'href="/ventures/{slug}/"'
+        return f'href="/products/{slug}/"'
+    ledger = re.sub(r'href="projects/([a-z0-9]+)\.html"', relink, ledger)
+    ledger = re.sub(r'<h3>(<a href="/products/[^<]+</a>(?: · )?)+</h3>\s*<p class="role-name">Founder</p>\s*<p class="desc">[^<]*</p>',
+                    f'<h3><a href="/products/">{TOTAL} products and counting</a></h3>\n        <p class="role-name">Founder</p>\n        <p class="desc">Every product I\'ve launched since {d(products[0]["date"]).strftime("%B %Y")} is on the <a href="/products/">products page</a>, with a launch post for each on the <a href="/blog/">blog</a>.</p>', ledger, count=1)
+    socials = ''.join(f'<a class="pill" href="{u}" rel="noopener">{n}</a>' for u, n in SOCIALS)
+    body = f'''<section class="hero">
+  <div class="hero__copy">
+    <img class="hero__photo" src="/assets/malcolm-gordon-320.jpg" alt="Mal Gordon" width="112" height="112">
+    <h1>About Mal</h1>
+    <p class="hero__lead">I'm a decade-plus growth marketer and startup community builder in Perth, Western Australia. I mentor founders through Startup Weekend and Plus Eight, run digital marketing for Edith Cowan University, and have shipped ventures on the side since 2005.</p>
+    <div class="site-nav" style="margin-top:20px">{socials}</div>
+  </div>
+  <div class="hero__tiles">
+    <div class="tile tile--lime" style="--t:0"><span class="tile__num tile__num--sm">15+ yrs</span><span class="tile__label">Digital marketing</span></div>
+    <div class="tile" style="--t:1"><span class="tile__num tile__num--sm">12+ yrs</span><span class="tile__label">Startup Weekend mentor</span></div>
+    <div class="tile" style="--t:2"><span class="tile__num tile__num--sm">{TOTAL}</span><span class="tile__label">Products launched</span></div>
+  </div>
+</section>
+<section class="stats" aria-label="Career numbers">
+  <div class="stat"><b>$10M+</b><span>Media spend managed</span></div>
+  <div class="stat"><b>$100M+</b><span>Revenue generated</span></div>
+  {''.join(f'<div class="stat"><b>{v}</b><span>{l}</span></div>' for v, l in STATS)}
+</section>
+{ledger}'''
+    scripts = f'<script src="/assets/js/tabs.js?v={VERSION}"></script>\n<script src="/assets/js/ledger-filter.js?v={VERSION}"></script>\n<script src="/assets/js/skills-chart.js?v={VERSION}"></script>\n'
+    ld = [{'@context': 'https://schema.org', '@type': 'ProfilePage', 'mainEntity': {'@type': 'Person', 'name': 'Malcolm Gordon', 'url': SITE + '/', 'sameAs': [u for u, _ in SOCIALS]}}]
+    page('/about/', 'About Mal Gordon — growth marketer and builder', 'Career ledger, skills, recommendations and qualifications for Malcolm Gordon, growth marketer and startup community builder in Perth.',
+         body, active='/about/', scripts=scripts, jsonld=ld)
+
+
+def build_ventures():
+    for v in ventures:
+        outcomes = ''.join(f'<li>{e(o)}</li>' for o in v['outcomes'])
+        link = f'<div class="product-hero__actions"><a class="btn btn--white" href="{e(v["url"])}" rel="noopener">{e(v["link_label"])}</a></div>' if v.get('url') else ''
+        body = f'''<section class="page-hero">
+  <div class="product-hero__meta"><span>Past venture</span><span>{e(v["meta"])}</span></div>
+  <h1>{e(v["name"])}</h1>
+  <p>{e(v["description"])}</p>
+  {link}
+</section>
+<div class="two-col">
+  <div class="card panel prose"><h2>Outcomes</h2><ul class="ticks">{outcomes}</ul></div>
+  <aside class="card panel"><h2>Skills</h2>{'<div class="tags">' + ''.join(f'<span class="tag tag--plain">{e(s)}</span>' for s in v["skills"]) + '</div>'}
+  <p style="margin:18px 0 0"><a href="/about/">← Back to the career ledger</a></p></aside>
+</div>'''
+        page(f'/ventures/{v["slug"]}/', f'{v["name"]} — past venture of Mal Gordon', v['description'][:155], body, active='/about/')
+
+
+# ---------- forms ----------
+
+def build_forms():
+    forms = open(os.path.join(ROOT, 'data', 'forms.html'), encoding='utf-8').read()
+    contact = re.search(r'<!-- CONTACT -->(.*?)<!-- /CONTACT -->', forms, re.S).group(1)
+    brief = re.search(r'<!-- BRIEF -->(.*?)<!-- /BRIEF -->', forms, re.S).group(1)
+    contact_js = re.search(r'<!-- CONTACT_JS -->(.*?)<!-- /CONTACT_JS -->', forms, re.S).group(1)
+    brief_js = re.search(r'<!-- BRIEF_JS -->(.*?)<!-- /BRIEF_JS -->', forms, re.S).group(1)
+    ts = '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>\n'
+    body = f'''<section class="page-hero page-hero--lime">
+  <h1>Contact</h1>
+  <p>Got a project, or just want to talk shop? Drop a note below and it goes straight to my inbox. Looking to hire me? Use the <a href="/work-with-me/">project briefing form</a>.</p>
+</section>
+<div class="section" style="max-width:640px">
+  <div class="card panel">{contact}</div>
+</div>'''
+    page('/contact/', 'Contact Mal Gordon', 'Send Mal Gordon a message. For paid marketing, analytics or build work, use the project briefing form.', body, active='/contact/', scripts=contact_js + ts)
+    body = f'''<section class="page-hero page-hero--blue">
+  <h1>Work with me</h1>
+  <p>Paid search, analytics and tracking, marketing automation, growth strategy and fast builds: tools, dashboards and microsites like the {TOTAL} products on this site.</p>
+</section>
+<div class="two-col">
+  <div class="card panel">
+    <h2>Project briefing</h2>
+    <span class="min-note">Minimum engagement: $2,000 AUD / month</span>
+    <p>Complete this form so I can assess fit and respond with availability and rates. Budgets are per month, in AUD.</p>
+    {brief}
+  </div>
+  <aside class="card panel">
+    <h2>What I do</h2>
+    <ul class="ticks">
+      <li>Paid search (Google Ads), with $10M+ in media spend managed</li>
+      <li>Analytics and tracking</li>
+      <li>Marketing automation</li>
+      <li>Growth strategy</li>
+      <li>Website and product builds</li>
+      <li>Startup mentoring</li>
+    </ul>
+    <p style="margin:18px 0 0">Just want to say hello? <a href="/contact/">Send a message</a>.</p>
+  </aside>
+</div>'''
+    page('/work-with-me/', 'Work with Mal Gordon — marketing, growth and builds', 'Hire Mal Gordon for paid search, analytics, marketing automation, growth strategy and fast product builds. Minimum engagement $2,000 AUD per month.',
+         body, active='/work-with-me/', scripts=brief_js + ts)
+
+
+def build_misc():
+    page('/privacy/', 'Privacy — Mal Gordon', 'How malgordon.com handles analytics and the information you send through its forms.', '''<section class="page-hero"><h1>Privacy</h1><p>Short version: I count visits, and I read what you send me.</p></section>
+<div class="section card panel prose" style="max-width:760px">
+  <h2>Analytics</h2>
+  <p>This site uses Google Analytics 4 to count page views and clicks, such as which products people open. It sets cookies in your browser for that purpose. I don't use it to identify you.</p>
+  <h2>Forms</h2>
+  <p>The contact and project briefing forms send what you enter to my email inbox, through a small Cloudflare Worker. Cloudflare Turnstile checks that a person, not a bot, sent the form. I use the details only to reply to you.</p>
+  <h2>Product sites</h2>
+  <p>Each product links to its own site, which has its own privacy terms.</p>
+  <h2>Questions</h2>
+  <p>Ask me anything about this through the <a href="/contact/">contact page</a>.</p>
+</div>''')
+    # 404 (GitHub Pages serves /404.html)
+    doc = head('Page not found — Mal Gordon', 'This page has moved or never existed.', '/404.html', noindex=True) + header(None) + f'''<main id="main"><div class="wrap">
+<section class="page-hero page-hero--orange notfound"><h1>404</h1><p style="margin:12px auto 0">That page didn't launch. Try the latest products instead.</p>
+<div class="product-hero__actions" style="justify-content:center"><a class="btn btn--white" href="/">Home</a><a class="btn btn--lime" href="/products/">All products</a></div></section>
+</div></main>
+''' + footer()
+    open(os.path.join(ROOT, '404.html'), 'w', encoding='utf-8').write(doc)
+
+
+# ---------- redirects, feeds ----------
+
+def redirect(old_path, new_path, hash_map=None):
+    js = ''
+    if hash_map:
+        js = '<script>var m=' + json.dumps(hash_map) + ';if(m[location.hash])location.replace(m[location.hash]);else location.replace("' + new_path + '");</script>'
+    else:
+        js = f'<script>location.replace("{new_path}"+location.hash)</script>'
+    doc = f'''<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><title>Moved</title>
+<link rel="canonical" href="{SITE}{new_path}"><meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={new_path}">{js}</head>
+<body><p>This page has moved to <a href="{new_path}">{SITE}{new_path}</a>.</p></body></html>
+'''
+    out = os.path.join(ROOT, old_path.lstrip('/'))
+    if old_path.endswith('/'):
+        out = os.path.join(out, 'index.html')
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, 'w', encoding='utf-8').write(doc)
+
+
+def build_redirects():
+    for p in products:
+        redirect(f'/projects/{p["slug"]}.html', f'/products/{p["slug"]}/')
+    for v in ventures:
+        redirect(f'/projects/{v["slug"]}.html', f'/ventures/{v["slug"]}/')
+    redirect('/current-projects/', '/products/')
+    redirect('/contact.html', '/contact/', {'#briefing': '/work-with-me/'})
+
+
+def build_feeds():
+    urls = ''.join(f'  <url><loc>{SITE}{p}</loc></url>\n' for p in SITEMAP + ['/malspace/'])
+    open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
+    open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+    items = ''
+    for p in newest:
+        pub = dt.datetime.combine(d(p['date']), dt.time(18, 0), tzinfo=dt.timezone(dt.timedelta(hours=8))).strftime('%a, %d %b %Y %H:%M:%S %z')
+        link = f'{SITE}/blog/{post_slug(p)}/'
+        items += f'''  <item>
+    <title>{e("Launching " + p["name"])}</title>
+    <link>{link}</link>
+    <guid>{link}</guid>
+    <pubDate>{pub}</pubDate>
+    <description>{e(p["pitch"])}</description>
+  </item>
+'''
+    open(os.path.join(ROOT, 'feed.xml'), 'w', encoding='utf-8').write(f'''<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Mal Gordon — launches and posts</title>
+  <link>{SITE}/</link>
+  <atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Every product Mal Gordon launches, with a launch post for each.</description>
+  <language>en-au</language>
+{items}</channel>
+</rss>
+''')
+    json.dump({'name': 'Mal Gordon', 'short_name': 'Mal Gordon', 'start_url': '/', 'display': 'browser', 'background_color': '#F4F1EA', 'theme_color': '#FF5B2E',
+               'icons': [{'src': '/assets/brand/icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/assets/brand/icon-512.png', 'sizes': '512x512', 'type': 'image/png'}]},
+              open(os.path.join(ROOT, 'site.webmanifest'), 'w'), indent=1)
+
+
+def clean_generated():
+    for d_ in ['page', 'products', 'blog', 'ventures', 'about', 'contact', 'work-with-me', 'privacy']:
+        shutil.rmtree(os.path.join(ROOT, d_), ignore_errors=True)
+
+
+if __name__ == '__main__':
+    clean_generated()
+    build_home()
+    build_products_index()
+    build_product_pages()
+    build_blog()
+    build_about()
+    build_ventures()
+    build_forms()
+    build_misc()
+    build_redirects()
+    build_feeds()
+    print(f'Built {len(SITEMAP)} pages for {TOTAL} products')

@@ -1,102 +1,63 @@
-# Malcolm Gordon — Site Style Guide
-_Reference this document for all future pages, collateral, and brand assets on malgordon.com._
+# malgordon.com — Launch Pad style guide
+
+_Reference for every page and asset on malgordon.com. Build only to this guide; if something isn't covered, extend the guide first._
 
 ## Concept
-**"The Ledger."** Malcolm's career reads like a trading register — a former derivatives
-trader and corporate actions officer turned growth marketer and startup builder. The
-site's visual language borrows from trading terminals and financial ledgers: monospace
-numerals, tick-mark dots, dark ink backgrounds, and a restrained gold/teal accent pair
-standing in for "up" and "operating" signals.
+**"Launch Pad."** A bright, hard-edged launch log. Every product gets a numbered slot, newest first. Thick ink outlines, hard offset shadows and flat colour, the same family as 30products30days.com but with its own palette.
 
-Every asset — page, image, icon — should feel like it belongs in the same ledger.
-
----
-
-## Color palette
+## Colour
 
 | Token | Hex | Use |
 |---|---|---|
-| `--bg` | `#0F141B` | Primary background (dark mode) |
-| `--bg-alt` | `#141B24` | Secondary background / rings |
-| `--card` | `#19212B` | Card surfaces |
-| `--card-hi` | `#1F2833` | Card hover state |
-| `--rule` | `#2A3441` | Borders, dividers |
-| `--ink` | `#ECE7D8` | Primary text (dark mode) |
-| `--ink-dim` | `#B7BCC4` | Secondary text |
-| `--muted` | `#7C8494` | Tertiary / meta text |
-| `--gold` | `#C9A227` | Primary accent — ventures, links, CTAs |
-| `--gold-dim` | `#8A7220` | Gold borders / low-emphasis gold |
-| `--teal` | `#3E8C7C` | Secondary accent — roles, operating positions |
-| `--teal-dim` | `#2A5F54` | Teal borders |
-| `--rust` | `#B5502F` | Reserved — warnings / rare emphasis only |
+| `--paper` | `#F4F1EA` | Page background |
+| `--white` | `#FFFFFF` | Cards, header, footer |
+| `--ink` | `#111111` | Text, borders, shadows |
+| `--muted` | `#3A3A3A` | Secondary text |
+| `--orange` | `#FF5B2E` | Primary accent: hero, active pill, current page |
+| `--blue` | `#2B4CFF` | Secondary accent: CTA panel, links in prose, focus ring, MalSpace |
+| `--lime` | `#C9F24A` | Highlight: lead stat, "next" buttons, list ticks |
+| `--pink`, `--sky`, `--yellow`, `--lilac`, `--mint`, `--sand` | | Category tags and icon tiles only |
 
-**Light mode** swaps to a parchment palette (`--bg:#F4F0E4`, `--ink:#211F19`, `--gold:#9C7811`,
-`--teal:#2B6D5E`) — never pure white/black. See `style.css` `[data-theme="light"]`.
+The 30 Products 30 Days badge keeps its own colours (`#FFD21F` on `#0F1B3D`).
 
-Gold = something built (ventures). Teal = a role held. Muted grey = mentoring/facilitation.
-Keep this mapping consistent everywhere a tick or tag appears.
+Category tag colours: Games pink, Christmas peach, Creative tools lime, Puzzles and Productivity sky, Web sand, Video/Photos/Writing yellow, AI and Education lilac, Health/Community/Social mint.
 
----
-
-## Typography
-
+## Type
 | Role | Font | Notes |
 |---|---|---|
-| Display / headlines | **Fraunces** (serif, wght 400–600) | Headlines, names, section titles |
-| Body | **IBM Plex Sans** | Paragraphs, nav, UI copy |
-| Numerals / meta / ticker | **IBM Plex Mono** | Dates, tags, labels, eyebrows — always uppercase + letter-spaced for labels |
+| Display | **Space Grotesk** 700 | Headings, numbers, product names. Letter-spacing −0.02em |
+| Body | **Inter** 400–700 | Copy, UI, labels |
 
-Loaded via Google Fonts in `style.css`. For raster assets where webfonts aren't available
-(OG images, favicons), the closest system fallback is **DejaVu Serif Bold** for display
-and **DejaVu Sans Mono** for meta text — used in `/assets` generation scripts.
+Labels: 11–13px, 600–700, uppercase, letter-spacing 0.08–0.12em. Body 16px / 1.6; prose 17px / 1.7.
 
-Headline sizing uses `clamp()` for fluid scaling; body stays 16px base, 1.6 line-height.
+## Shape
+- Border: `2px solid #111` on everything interactive or carded.
+- Radius: 14px cards, 16px heroes, 12px tiles, 999px pills.
+- Shadow: hard offset, no blur — 3px (small), 5px (cards), 8px (heroes).
+- Hover on pills/buttons: lift `translate(-2px,-2px)` and grow the shadow.
 
----
+## Components
+- **Header:** white bar, photo badge + "Mal Gordon", pill nav (Home, Products, Blog, About, Work with me, Contact) and the blue **MalSpace** pill.
+- **Hero:** orange card, photo, word-by-word headline, stat tiles on the right (lead tile lime).
+- **Launch row:** white card, product icon (96px), name, one-liner, category tags, `#N` product number.
+- **Pager:** pill buttons, current page orange, "Older →" lime.
+- **CTA panel:** blue card, white text, white button.
+- **Footer:** white bar, links, the "Part of 30 Products 30 Days" badge.
 
-## The ledger motif (signature element)
-- Vertical rule + tick-dot per entry, exactly as used in the homepage timeline.
-- Dot color = gold (venture) / teal (role) / outline-only muted (mentor).
-- Dates in monospace, small caps labels (`VENTURE`, `ROLE`, `MENTOR`) in a bordered pill.
-- Reuse this dot-and-rule idea in any future timeline, roadmap, or changelog content.
+## Product icons
+Every product has an icon in `assets/icons/<slug>.svg|png`, generated by `scripts/make_icons.py`: rounded square tile, 4px ink border, 6px hard ink shadow (orange on ink tiles), flat palette fill, bold ink glyph with 6px round strokes. Never use screenshots or third-party app icons as product icons. Add a glyph to the script for every new product.
 
-## Tags / buttons
-- Pill-shaped, monospace, 13px, border + text in one accent color, transparent-ish fill.
-- Skills → teal. Outcomes/highlights → gold. Neutral/status → muted grey.
-- Never mix more than the three tag colors above.
-
-## Cards
-- `--card` background, 1px `--rule` border, 3px radius (not fully rounded — this is a
-  ledger, not a bubbly consumer app).
-- Hover: border shifts to `--gold-dim`, background lifts to `--card-hi`, `translateY(-2px)`.
-
-## Buttons / links
-- Primary CTA: outlined in gold, gold text, fills solid gold with dark text on hover.
-- Never use filled gold as a resting state — gold is an accent, not a background color.
-
-## Spacing & shape
-- Base radius: **3px** for cards/buttons, **50%** only for avatars/dots — no in-between
-  "rounded corners" softness. Sharp ledger, soft only where it's literally a human face.
-- Section rhythm: 60px vertical padding, 1px `--rule` dividers between sections.
-- Max content width: 880px, centered.
-
-## Imagery
-- Headshots: circular, full head with clear headroom, neutral background, minimal color
-  grading (avoid heavy filters — the DejaVu/Fraunces pairing already carries the tone).
-- No stock photography, no gradients-as-hero-images. If a section needs a visual and
-  there's no real photo, use the ledger/tick motif instead of decorative imagery.
+## Motion
+Mirrors 30products30days.com:
+- Headline words rise in (0.55s, 110ms stagger); lead line fades in at 0.55s.
+- Hero tiles pop in (0.5s, 150ms stagger from 350ms); product counter counts up and bumps.
+- Feed rows: icon pops (0.5s) and title slides in (0.5s), 90ms stagger, when the row scrolls into view.
+- All motion is disabled under `prefers-reduced-motion: reduce`.
 
 ## Voice
-- Direct, factual, outcome-first. Bullet points over paragraphs where possible.
-- No superlatives without a number backing them up ("grew to ~100k views", not "huge growth").
+Sentence case, plain and concrete, upbeat and short. One exclamation mark per page at most. Don't mention the tools used to build products unless asked.
 
----
-
-## Asset inventory (generated from this guide)
-- `/favicon.svg`, `/favicon-32.png`, `/favicon-16.png`, `/apple-touch-icon.png`, `/favicon.ico`
-- `/assets/social-share.png` — 1200×630, used for both Open Graph and Twitter Card
-- Meta title / description / keywords — set per-page in each HTML `<head>`, homepage is
-  the canonical version others should match in tone
-
-**Any new page, image, or social asset should pull its colors, type, and motif straight
-from this document — don't introduce new accent colors, fonts, or corner-radius values.**
+## Files
+- Styles: `assets/css/site.css`. Behaviour: `assets/js/site.js`.
+- Content: `data/products.json` (one entry per product), generated by `scripts/build_site.py` into static pages.
+- MalSpace (`/malspace/`) keeps its own 2005 styling.
