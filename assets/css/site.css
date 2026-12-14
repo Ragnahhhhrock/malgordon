@@ -298,6 +298,25 @@ figure.shot { margin: 0 0 24px; }
 .notfound { text-align: center; padding: 48px 24px; }
 .notfound h1 { font-size: clamp(56px, 12vw, 120px); line-height: 1; }
 
+/* Home tagline: verb chips + drawn underline */
+.tagline .hv { position: relative; display: inline-block; padding: 0 .14em; margin: 0 .1em 0 .04em; z-index: 0; }
+.tagline .hv::before { content: ""; position: absolute; inset: .06em -.02em -.02em; z-index: -1; background: var(--hv-bg); border: var(--border); border-radius: 12px; box-shadow: 4px 4px 0 var(--ink); transform: rotate(var(--hv-rot)); }
+.tagline .hv--lime { --hv-bg: var(--lime); --hv-rot: -2deg; }
+.tagline .hv--blue { --hv-bg: var(--blue); --hv-rot: 1.5deg; color: var(--white); }
+.tagline .hv--pink { --hv-bg: var(--pink); --hv-rot: -1.5deg; }
+.tagline .hu { position: relative; display: inline-block; }
+.tagline .hu::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.14em; height: .22em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6 Q10 1 20 5 T39 4' fill='none' stroke='%23111' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") left center / 100% 100% no-repeat; }
+@media (prefers-reduced-motion: no-preference) {
+  .tagline .hv::before { transform: rotate(var(--hv-rot)) scaleX(0); transform-origin: left center; animation: hv-swipe .5s cubic-bezier(.3, 1.5, .5, 1) forwards; animation-delay: calc(var(--v) * 260ms + 750ms); }
+  .tagline .hv { animation: hv-bounce 4.5s ease-in-out infinite; animation-delay: calc(var(--v) * 180ms + 2.2s); }
+  .tagline .hv--blue { color: var(--ink); animation: hv-ink .2s linear 1.16s forwards, hv-bounce 4.5s ease-in-out calc(180ms + 2.2s) infinite; }
+  .tagline .hu::after { clip-path: inset(0 100% 0 0); animation: hu-draw .6s cubic-bezier(.6, 0, .2, 1) 1.55s forwards; }
+  @keyframes hv-swipe { to { transform: rotate(var(--hv-rot)) scaleX(1); } }
+  @keyframes hv-ink { to { color: var(--white); } }
+  @keyframes hv-bounce { 0%, 14%, 100% { transform: none; } 4% { transform: translateY(-10px) rotate(-4deg) scale(1.08); } 8% { transform: translateY(2px) rotate(2deg); } 11% { transform: translateY(-2px); } }
+  @keyframes hu-draw { to { clip-path: inset(0 0 0 0); } }
+}
+
 /* Page-load animations (mirrors 30products30days.com) */
 @media (prefers-reduced-motion: no-preference) {
   .hw { display: inline-block; opacity: 0; transform: translateY(24px) rotate(-2deg); animation: hw-in .55s cubic-bezier(.2, .9, .3, 1.2) forwards; animation-delay: calc(var(--i, 0) * 110ms + 80ms); }

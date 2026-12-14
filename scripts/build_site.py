@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://malgordon.com'
 GA_ID = 'G-63TCCBKFQD'
 PER_PAGE = 10
-VERSION = dt.date.today().strftime('%Y%m%d')
+VERSION = dt.datetime.now().strftime('%Y%m%d%H%M')
 
 products = json.load(open(os.path.join(ROOT, 'data', 'products.json'), encoding='utf-8'))
 products.sort(key=lambda p: p['number'])
@@ -283,15 +283,26 @@ def stat_html(v, l, ic, col, i=0):
 def build_home():
     pages = math.ceil(TOTAL / PER_PAGE)
     first_month = d(products[0]['date']).strftime('%B %Y')
-    words = "I build, launch and sell products.".split(' ')
-    headline = ''.join(f'<span class="hw" style="--i:{i}">{e(w)}</span>{" " if i != 2 else "<br>"}' for i, w in enumerate(words)).rstrip()
+    # Tagline: the three verbs get animated highlight chips, "products." gets a drawn underline
+    hl = [('I', ''), ('build', 'lime,0'), ('launch', 'blue,1'), ('and', ''), ('sell', 'pink,2'), ('products', 'end')]
+    parts = []
+    for i, (w, kind) in enumerate(hl):
+        if kind == 'end':
+            inner = f'<span class="hu">{e(w)}</span>.'
+        elif kind:
+            col, v = kind.split(',')
+            inner = f'<span class="hv hv--{col}" style="--v:{v}">{e(w)}</span>' + (',' if w == 'build' else '')
+        else:
+            inner = e(w)
+        parts.append(f'<span class="hw" style="--i:{i}">{inner}</span>')
+    headline = parts[0] + ' ' + parts[1] + ' ' + parts[2] + '<br>' + ' '.join(parts[3:])
     for n in range(1, pages + 1):
         items = newest[(n - 1) * PER_PAGE: n * PER_PAGE]
         if n == 1:
             top = f'''<section class="hero">
   <div class="hero__copy">
     <img class="hero__photo" src="/assets/malcolm-gordon-320.jpg" alt="Mal Gordon" width="112" height="112">
-    <h1>{headline}</h1>
+    <h1 class="tagline">{headline}</h1>
     <p class="hero__lead fade-in">Every product I've launched, newest first, each with a launch post. Games, tools and simulators from Perth, WA.</p>
   </div>
   <div class="hero__tiles">
