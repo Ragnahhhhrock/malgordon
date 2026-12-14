@@ -10,7 +10,7 @@ _Drafted 14 Dec 2026. Design directions: A — The Ledger Feed, B — Launch Pad
 ## Site map
 | Path | Purpose |
 |---|---|
-| `/` | Hero + stats, now-running banner, product feed (grouped by month or day), latest posts, work-with-me CTA |
+| `/` | Hero + stats, now-running banner, product feed (newest first, 10 per page, paginated at `/page/2/` etc.), latest posts, work-with-me CTA |
 | `/products/` | Full product archive with category filters (Game, Tool, Simulator, Website…) and status (live / building / retired) |
 | `/products/<slug>/` | Product page: screenshot, what it is, stack, launch date, link to the launch post, link to the live site |
 | `/blog/` | All posts, filterable by tag: Launch, Build notes, Marketing |
