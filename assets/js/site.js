@@ -159,4 +159,24 @@
       ga('p30_badge_click', {});
     }
   });
+
+  // Launch OG images: reveal once loaded (and once scrolled into view)
+  document.querySelectorAll('.og-frame').forEach(function (frame) {
+    var img = frame.querySelector('img');
+    if (!img) return;
+    var show = function () {
+      var go = function () { frame.classList.add('is-loaded'); };
+      if (img.decode) img.decode().then(go, go); else go();
+    };
+    var ready = function () {
+      img.loading = 'eager'; // clipped images don't trigger native lazy loading
+      if (img.complete && img.naturalWidth) show();
+      else { img.addEventListener('load', show, { once: true }); img.addEventListener('error', function () { frame.classList.add('is-loaded', 'is-error'); }, { once: true }); }
+    };
+    if (reduce || !('IntersectionObserver' in window)) return ready();
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { io.disconnect(); setTimeout(ready, 120); } });
+    }, { threshold: 0.2 });
+    io.observe(frame);
+  });
 })();

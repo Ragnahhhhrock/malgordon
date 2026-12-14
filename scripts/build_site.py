@@ -505,7 +505,7 @@ def blog_entry(p):
       <h2 class="entry__title"><a href="{url}">{typed("Launching " + p["name"])}</a></h2>
     </div>
   </div>
-  <a class="shot" href="{url}" tabindex="-1"><img src="{launch_img(p)}" alt="" width="1200" height="630" loading="lazy"></a>
+  <a class="shot" href="{url}" tabindex="-1"><span class="og-frame"><img class="og-img" src="{launch_img(p)}" alt="" width="1200" height="630" loading="lazy" decoding="async"></span></a>
   <p class="entry__text">{e(excerpt(p))}</p>
   <a class="btn btn--orange" href="{url}">Read the launch post →</a>
 </article>'''
@@ -545,7 +545,7 @@ def build_blog():
     {icon(p, 96, "product-hero__icon")}
     <div class="product-hero__copy"><h1 style="font-size:clamp(32px,5vw,46px)">{e(title)}</h1><p style="font-size:18px;margin:8px 0 0">{e(p["pitch"])}</p></div>
   </div>
-  <figure class="shot"><img src="{launch_img(p)}" alt="{e(p["name"])}" width="1200" height="630"></figure>
+  <figure class="shot"><span class="og-frame"><img class="og-img" src="{launch_img(p)}" alt="{e(p["name"])}" width="1200" height="630" decoding="async"></span></figure>
   <div class="prose post">{post_body(p)}</div>
   <div class="product-hero__actions">
     <a class="btn btn--orange" href="{e(p["url"])}" data-outbound="{e(p["name"])}" rel="noopener">Try {e(p["name"])} →</a>
