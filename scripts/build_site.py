@@ -277,7 +277,7 @@ def counter(v):
 
 def stat_html(v, l, ic, col, i=0):
     svg = f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[ic]}</svg>'
-    return f'<div class="stat stat--{col}" style="--t:{i}"><span class="stat__icon">{svg}</span><b>{counter(v)}</b><span>{l}</span></div>'
+    return f'<div class="stat stat--{col}" style="--t:{i}"><span class="stat__icon">{svg}</span><b>{counter(v)}</b><span class="stat__label">{l}</span></div>'
 
 
 def build_home():
@@ -570,9 +570,7 @@ def build_about():
   </div>
 </section>
 <section class="stats" aria-label="Career numbers">
-  <div class="stat"><b>$10M+</b><span>Media spend managed</span></div>
-  <div class="stat"><b>$100M+</b><span>Revenue generated</span></div>
-  {''.join(stat_html(*x, i=i + 3) for i, x in enumerate(STATS))}
+  {''.join(stat_html(*x, i=i + 3) for i, x in enumerate(STATS_MONEY + STATS))}
 </section>
 {ledger}'''
     scripts = f'<script src="/assets/js/tabs.js?v={VERSION}"></script>\n<script src="/assets/js/ledger-filter.js?v={VERSION}"></script>\n<script src="/assets/js/skills-chart.js?v={VERSION}"></script>\n'
