@@ -29,6 +29,9 @@ _Drafted 14 Dec 2026. Design directions: A — The Ledger Feed, B — Launch Pad
 - Blog posts as Markdown files in `content/blog/` with front matter (title, date, tags, product slug if a launch post).
 - A Python build script (extends the existing `scripts/`) generates the homepage feed, product pages, blog pages, `sitemap.xml` and `feed.xml`. Hosting stays as is (static).
 
+## Launch
+- The rebuild launches on 30 Products 30 Days: add the "Part of 30 Products 30 Days" badge (`assets/logos/30p30d-launch-badge.svg`, linking to https://30products30days.com) to the site footer and the homepage OG image, and publish one launch post on the challenge site.
+
 ## Migration
 1. Export the 26 homepage cards and the 34 `projects/*.html` pages into `products.json`; decide on the 8 pages not on the homepage (adshirts, blingvaders, buildcloud, charttv, sleepcap, threadster, malspace, tareeq).
 2. Write or backfill a launch post for each product (short format: what, why, how, link).
