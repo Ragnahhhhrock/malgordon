@@ -254,8 +254,24 @@ def post_card(p):
 
 # ---------- home + pagination ----------
 
-STATS = [('100,000+', 'Leads generated'), ('150', 'Countries with sales generated'), ('1,000+', 'Campaigns launched'),
-         ('1,000+', 'Founders mentored'), ('1,000+', 'Meetup attendees')]
+ICONS = {
+    'spend': '<path d="M12 3v18M16.5 7.5c0-1.7-2-3-4.5-3s-4.5 1.3-4.5 3 1.6 2.6 4.5 3.2 4.5 1.6 4.5 3.3-2 3-4.5 3-4.5-1.3-4.5-3"/>',
+    'revenue': '<path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/>',
+    'leads': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>',
+    'countries': '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+    'campaigns': '<path d="M3 10v4h4l7 5V5L7 10H3z"/><path d="M18 8.5a5 5 0 0 1 0 7"/>',
+    'founders': '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.6 2.5-6 5.5-6s5.5 2.4 5.5 6"/><circle cx="17" cy="8.5" r="2.4"/><path d="M15.5 14.2c2.4.3 4.5 2.4 4.5 5.8"/>',
+    'meetups': '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15h2M14 15h2"/>',
+}
+STATS = [('100,000+', 'Leads generated', 'leads', 'sky'), ('150', 'Countries with sales generated', 'countries', 'mint'),
+         ('1,000+', 'Campaigns launched', 'campaigns', 'yellow'), ('1,000+', 'Founders mentored', 'founders', 'lilac'),
+         ('1,000+', 'Meetup attendees', 'meetups', 'pink')]
+STATS_MONEY = [('$10M+', 'Media spend managed', 'spend', 'peach'), ('$100M+', 'Revenue generated', 'revenue', 'green')]
+
+
+def stat_html(v, l, ic, col):
+    svg = f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[ic]}</svg>'
+    return f'<div class="stat stat--{col}"><span class="stat__icon">{svg}</span><b>{v}</b><span>{l}</span></div>'
 
 
 def build_home():
@@ -279,7 +295,7 @@ def build_home():
   </div>
 </section>
 <section class="stats fade-in" aria-label="Career numbers">
-  {''.join(f'<div class="stat"><b>{v}</b><span>{l}</span></div>' for v, l in STATS)}
+  {''.join(stat_html(*x) for x in STATS)}
 </section>
 <section class="banner" aria-label="Now running">
   <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
@@ -492,7 +508,7 @@ def build_about():
 <section class="stats" aria-label="Career numbers">
   <div class="stat"><b>$10M+</b><span>Media spend managed</span></div>
   <div class="stat"><b>$100M+</b><span>Revenue generated</span></div>
-  {''.join(f'<div class="stat"><b>{v}</b><span>{l}</span></div>' for v, l in STATS)}
+  {''.join(stat_html(*x) for x in STATS)}
 </section>
 {ledger}'''
     scripts = f'<script src="/assets/js/tabs.js?v={VERSION}"></script>\n<script src="/assets/js/ledger-filter.js?v={VERSION}"></script>\n<script src="/assets/js/skills-chart.js?v={VERSION}"></script>\n'

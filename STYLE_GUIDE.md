@@ -39,6 +39,7 @@ Labels: 11–13px, 600–700, uppercase, letter-spacing 0.08–0.12em. Body 16px
 ## Components
 - **Header:** white bar, photo badge + "Mal Gordon", pill nav (Home, Products, Blog, About, Work with me, Contact) and the blue **MalSpace** pill.
 - **Hero:** orange card, photo, word-by-word headline, stat tiles on the right (lead tile lime).
+- **Stat cards:** each counter has its own pastel fill (sky, mint, yellow, lilac, pink; peach and green for the money stats on About) and a 24px stroke icon in a white rounded square.
 - **Launch row:** white card, product icon (96px), name, one-liner, category tags, `#N` product number.
 - **Pager:** pill buttons, current page orange, "Older →" lime.
 - **CTA panel:** blue card, white text, white button.
