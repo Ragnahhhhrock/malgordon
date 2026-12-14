@@ -42,6 +42,22 @@
     rows.forEach(function (r) { r.classList.add('in'); });
   }
 
+  // Blog entries and post paragraphs reveal as they scroll into view
+  var reveals = document.querySelectorAll('.entry.reveal, .post > *');
+  if ('IntersectionObserver' in window && !reduce) {
+    var ro = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add(en.target.classList.contains('entry') ? 'is-in' : 'rv-in');
+          ro.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -60px 0px', threshold: 0.08 });
+    reveals.forEach(function (r) { ro.observe(r); });
+  } else {
+    reveals.forEach(function (r) { r.classList.add(r.classList.contains('entry') ? 'is-in' : 'rv-in'); });
+  }
+
   // Category filter on /products/
   var filters = document.querySelector('[data-filters]');
   if (filters) {

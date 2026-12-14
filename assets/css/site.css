@@ -160,6 +160,22 @@ main { display: block; padding: 40px 0 0; }
 .post-card__meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; font-weight: 600; }
 .kicker { font-size: 11px; font-weight: 700; letter-spacing: .1em; padding: 4px 10px; border: var(--border); border-radius: 999px; background: var(--orange); }
 
+/* Blog list (mirrors 30products30days.com/blog) */
+.list-info { font-size: 14px; color: var(--muted); margin: 32px 0 16px; }
+.entries { display: flex; flex-direction: column; gap: 28px; max-width: 760px; }
+.entry { padding: 24px; }
+.entry__head { display: flex; gap: 16px; align-items: flex-start; }
+.entry__badge { width: 64px; height: 64px; flex: none; }
+.entry__meta { min-width: 0; }
+.entry__date { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--muted); margin: 10px 0 4px; }
+.entry__title { font-size: clamp(24px, 3.4vw, 32px); line-height: 1.15; }
+.entry__title a:hover { color: var(--blue); }
+.entry__title .w { white-space: nowrap; }
+.entry .shot { display: block; margin: 20px 0 16px; }
+.shot img { border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); width: 100%; height: auto; }
+.entry__text { color: var(--muted); font-size: 16px; }
+figure.shot { margin: 0 0 24px; }
+
 /* CTA */
 .cta { margin-top: 56px; background: var(--blue); color: var(--white); border: var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: 32px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
 .cta h2 { font-size: 32px; margin-bottom: 8px; }
@@ -300,6 +316,16 @@ main { display: block; padding: 40px 0 0; }
   @keyframes dd-bump { 50% { transform: scale(1.18); } }
   @keyframes icon-pop { to { opacity: 1; transform: none; } }
   @keyframes title-in { to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .entry.reveal { opacity: 0; transform: translateY(40px); transition: opacity .5s ease-out, transform .5s cubic-bezier(.2, .8, .2, 1); }
+  .js .entry.reveal.is-in { opacity: 1; transform: none; }
+  .js .entry.reveal .entry__badge { opacity: 0; transform: scale(.4) rotate(-30deg); transition: opacity .35s ease-out .1s, transform .6s cubic-bezier(.34, 1.56, .64, 1) .1s; }
+  .js .entry.reveal.is-in .entry__badge { opacity: 1; transform: none; }
+  .js .entry.typed .ch { opacity: 0; }
+  .js .entry.typed.is-in .ch { opacity: 1; transition: opacity .01s linear; }
+  .js .post > * { opacity: 0; transform: translateY(22px); transition: opacity .6s ease-out, transform .6s cubic-bezier(.2, .8, .2, 1); }
+  .js .post > .rv-in { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pill, .btn, .filter-btn, .launch__icon { transition: none; }

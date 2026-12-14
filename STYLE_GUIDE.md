@@ -53,6 +53,7 @@ Mirrors 30products30days.com:
 - Headline words rise in (0.55s, 110ms stagger); lead line fades in at 0.55s.
 - Hero tiles pop in (0.5s, 150ms stagger from 350ms); product counter counts up and bumps.
 - Feed rows: icon pops (0.5s) and title slides in (0.5s), 90ms stagger, when the row scrolls into view.
+- Blog list (10 per page): each post card fades up 40px as it scrolls in, its product icon pops in with a spring, and the title types out letter by letter (33ms per character). On a post, the OG image leads and each paragraph fades up as it scrolls in.
 - All motion is disabled under `prefers-reduced-motion: reduce`.
 
 ## Voice

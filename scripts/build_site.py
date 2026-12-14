@@ -455,13 +455,70 @@ def post_body(p):
     return '\n'.join(parts)
 
 
+def typed(text, start=150, step=33):
+    out, k = [], 0
+    for w_i, word in enumerate(text.split(' ')):
+        chars = ''
+        for ch in word:
+            chars += f'<span class="ch" style="transition-delay:{start + k * step}ms">{e(ch)}</span>'
+            k += 1
+        k += 1
+        out.append(f'<span class="w">{chars}</span>')
+    return f'<span class="sr-only">{e(text)}</span><span aria-hidden="true">' + ' '.join(out) + '</span>'
+
+
+def excerpt(p):
+    src = p.get('post') or p['description']
+    first = next((ln.strip() for ln in src.split('\n') if ln.strip() and not ln.strip().startswith(('#', '-'))), p['pitch'])
+    first = re.sub(r'\*\*(.+?)\*\*', r'\1', first)
+    first = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', first)
+    return first if len(first) <= 260 else first[:257].rsplit(' ', 1)[0] + '…'
+
+
+def blog_entry(p):
+    url = f'/blog/{post_slug(p)}/'
+    meta = ''.join(f'<span class="tag tag--{slugify_cat(c)}">{e(c)}</span>' for c in p['categories'])
+    return f'''<article class="card entry reveal typed">
+  <div class="entry__head">
+    <img class="entry__badge" src="/assets/icons/{p["slug"]}.png" alt="" width="64" height="64" loading="lazy">
+    <div class="entry__meta">
+      <div class="tags"><span class="tag tag--plain">Launch</span><span class="tag tag--plain">Product #{p["number"]}</span>{meta}</div>
+      <time class="entry__date" datetime="{p["date"]}">{fmt_long(p["date"]).upper()}</time>
+      <h2 class="entry__title"><a href="{url}">{typed("Launching " + p["name"])}</a></h2>
+    </div>
+  </div>
+  <a class="shot" href="{url}" tabindex="-1"><img src="/assets/og/products/{p["slug"]}.png" alt="" width="1200" height="630" loading="lazy"></a>
+  <p class="entry__text">{e(excerpt(p))}</p>
+  <a class="btn btn--orange" href="{url}">Read the launch post →</a>
+</article>'''
+
+
 def build_blog():
-    body = f'''<section class="page-hero page-hero--orange">
-  <h1>Blog</h1>
+    pages = math.ceil(TOTAL / PER_PAGE)
+
+    def href(i):
+        return '/blog/' if i == 1 else f'/blog/page/{i}/'
+    for n in range(1, pages + 1):
+        items = newest[(n - 1) * PER_PAGE: n * PER_PAGE]
+        links = []
+        if n > 1:
+            links.append(f'<a href="{href(n - 1)}" rel="prev">← Newer</a>')
+        for k in range(1, pages + 1):
+            links.append(f'<a href="{href(k)}"{" aria-current=\"page\"" if k == n else ""}>{k}</a>')
+        if n < pages:
+            links.append(f'<a class="pager__next" href="{href(n + 1)}" rel="next">Older →</a>')
+        pg = f'<nav class="pager" aria-label="Blog pages"><span class="pager__info">Page {n} of {pages}</span><div class="pager__links">{"".join(links)}</div></nav>'
+        hero = f'''<section class="page-hero page-hero--orange">
+  <h1>{"Blog" if n == 1 else f"Blog, page {n}"}</h1>
   <p>A launch post for every product, plus notes on building and marketing. Subscribe with <a href="/feed.xml">RSS</a>.</p>
-</section>
-<div class="section"><div class="grid">{''.join(post_card(p) for p in newest)}</div></div>'''
-    page('/blog/', 'Blog — Mal Gordon', 'Launch posts for every product Mal Gordon has shipped, plus notes on building and marketing.', body, active='/blog/')
+</section>'''
+        body = f'''{hero}
+<p class="list-info">Showing {len(items)} of {TOTAL} posts, newest first. Page {n} of {pages}.</p>
+<div class="entries">{"".join(blog_entry(p) for p in items)}</div>
+{pg}'''
+        page(href(n), 'Blog — Mal Gordon' if n == 1 else f'Blog, page {n} — Mal Gordon',
+             'Launch posts for every product Mal Gordon has shipped, plus notes on building and marketing.' if n == 1 else f'Blog posts by Mal Gordon, page {n} of {pages}.',
+             body, active='/blog/')
     for p in newest:
         title = f'Launching {p["name"]}'
         body = f'''<article class="card article">
@@ -470,7 +527,8 @@ def build_blog():
     {icon(p, 96, "product-hero__icon")}
     <div class="product-hero__copy"><h1 style="font-size:clamp(32px,5vw,46px)">{e(title)}</h1><p style="font-size:18px;margin:8px 0 0">{e(p["pitch"])}</p></div>
   </div>
-  <div class="prose">{post_body(p)}</div>
+  <figure class="shot"><img src="/assets/og/products/{p["slug"]}.png" alt="{e(p["name"])} launch card" width="1200" height="630"></figure>
+  <div class="prose post">{post_body(p)}</div>
   <div class="product-hero__actions">
     <a class="btn btn--orange" href="{e(p["url"])}" data-outbound="{e(p["name"])}" rel="noopener">Try {e(p["name"])} →</a>
     <a class="btn btn--white" href="/products/{p["slug"]}/">Product page</a>
