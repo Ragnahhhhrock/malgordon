@@ -536,7 +536,7 @@ def build_blog():
              body, active='/blog/')
     for p in newest:
         title = f'Launching {p["name"]}'
-        body = f'''<article class="card article">
+        body = f'''<article class="card article" data-launch-icon="/assets/icons/{p["slug"]}.png">
   <div class="article__meta"><span class="kicker">LAUNCH</span><time datetime="{p["date"]}">{fmt_long(p["date"])}</time><span>· Product #{p["number"]}</span></div>
   <div class="product-hero" style="margin-bottom:24px">
     {icon(p, 96, "product-hero__icon")}

@@ -75,6 +75,49 @@
     });
   }
 
+  // Launch posts: on open, tiny copies of the product's icon tile burst out from the post's icon
+  function launchTile(origin, src, i) {
+    var r = origin.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > window.innerHeight) return;
+    var size = 20 + Math.random() * 18;
+    var t = document.createElement('img');
+    t.src = src;
+    t.alt = '';
+    t.setAttribute('aria-hidden', 'true');
+    t.style.cssText = 'position:fixed;left:' + (r.left + r.width / 2) + 'px;top:' + (r.top + r.height / 2) +
+      'px;width:' + size + 'px;height:' + size + 'px;pointer-events:none;z-index:9999;will-change:transform,opacity;';
+    document.body.appendChild(t);
+    // spread evenly around the circle with jitter, so the first wave reads as a ring
+    var ang = (i / 14) * Math.PI * 2 + (Math.random() - 0.5) * 0.6;
+    var dist = 120 + Math.random() * 220;
+    var dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist;
+    var spin = (Math.random() - 0.5) * 540;
+    var a = t.animate([
+      { transform: 'translate(-50%,-50%) scale(.2) rotate(0deg)', opacity: 0 },
+      { transform: 'translate(calc(-50% + ' + dx * 0.3 + 'px),calc(-50% + ' + dy * 0.3 + 'px)) scale(1) rotate(' + spin * 0.3 + 'deg)', opacity: 1, offset: 0.18 },
+      { transform: 'translate(calc(-50% + ' + dx * 0.85 + 'px),calc(-50% + ' + (dy * 0.85 + 40) + 'px)) scale(.9) rotate(' + spin * 0.8 + 'deg)', opacity: 1, offset: 0.7 },
+      { transform: 'translate(calc(-50% + ' + dx + 'px),calc(-50% + ' + (dy + 90) + 'px)) scale(.6) rotate(' + spin + 'deg)', opacity: 0 }
+    ], { duration: 1300 + Math.random() * 700, easing: 'cubic-bezier(.15,.7,.35,1)' });
+    a.onfinish = function () { t.remove(); };
+  }
+  var launchPost = document.querySelector('[data-launch-icon]');
+  if (launchPost && !reduce && document.body.animate) {
+    var src = launchPost.getAttribute('data-launch-icon');
+    var origin = launchPost.querySelector('.product-hero__icon') || launchPost;
+    var pre = new Image();
+    pre.onload = function () {
+      setTimeout(function () {
+        var n = 0;
+        for (; n < 14; n++) launchTile(origin, src, n);
+        var trickle = setInterval(function () {
+          launchTile(origin, src, Math.random() * 14);
+          if (++n >= 26) clearInterval(trickle);
+        }, 90);
+      }, 350);
+    };
+    pre.src = src;
+  }
+
   // Counters: count up from zero on page load, then bump
   document.querySelectorAll('[data-count]').forEach(function (el, i) {
     var target = parseInt(el.getAttribute('data-count'), 10) || 0;
