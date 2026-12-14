@@ -5,6 +5,31 @@
     if (typeof gtag === 'function') gtag('event', name, params || {});
   }
 
+  // Dollar signs fly out of $ counters in all directions
+  var dollarColors = ['#1f9d55', '#2bb36a', '#f2b705', '#16803f'];
+  function spawnDollar(el, big) {
+    if (!el.animate) return;
+    var r = el.getBoundingClientRect();
+    var d = document.createElement('span');
+    d.textContent = '$';
+    d.setAttribute('aria-hidden', 'true');
+    var size = big ? 18 + Math.random() * 16 : 12 + Math.random() * 10;
+    d.style.cssText = 'position:fixed;left:' + (r.left + r.width / 2) + 'px;top:' + (r.top + r.height / 2) +
+      'px;font-weight:800;pointer-events:none;z-index:9999;will-change:transform,opacity;line-height:1;' +
+      'font-size:' + size + 'px;color:' + dollarColors[Math.floor(Math.random() * dollarColors.length)];
+    document.body.appendChild(d);
+    var ang = Math.random() * Math.PI * 2;
+    var dist = (big ? 90 : 50) + Math.random() * (big ? 110 : 60);
+    var dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist;
+    var rot = (Math.random() - 0.5) * 120;
+    var a = d.animate([
+      { transform: 'translate(-50%,-50%) scale(.4) rotate(0deg)', opacity: 0 },
+      { transform: 'translate(calc(-50% + ' + dx * 0.3 + 'px),calc(-50% + ' + dy * 0.3 + 'px)) scale(1)', opacity: 1, offset: 0.2 },
+      { transform: 'translate(calc(-50% + ' + dx + 'px),calc(-50% + ' + (dy + 30) + 'px)) scale(.8) rotate(' + rot + 'deg)', opacity: 0 }
+    ], { duration: 900 + Math.random() * 600, easing: 'cubic-bezier(.2,.7,.3,1)' });
+    a.onfinish = function () { d.remove(); };
+  }
+
   // Counters: count up from zero on page load, then bump
   document.querySelectorAll('[data-count]').forEach(function (el, i) {
     var target = parseInt(el.getAttribute('data-count'), 10) || 0;
@@ -13,13 +38,18 @@
     if (reduce) { el.textContent = fmt(target); return; }
     el.style.display = 'inline-block';
     el.textContent = fmt(0);
-    var start = null, delay = 450 + i * 120, dur = 1300;
+    var money = pre === '$';
+    var start = null, delay = 450 + i * 120, dur = 1300, lastSpawn = 0;
     function step(now) {
       if (start === null) start = now + delay;
       var p = Math.max(0, Math.min(1, (now - start) / dur));
       el.textContent = fmt(Math.round(target * (1 - Math.pow(1 - p, 3))));
+      if (money && p > 0 && p < 1 && now - lastSpawn > 70) { lastSpawn = now; spawnDollar(el, false); }
       if (p < 1) requestAnimationFrame(step);
-      else el.classList.add('bump');
+      else {
+        el.classList.add('bump');
+        if (money) for (var k = 0; k < 16; k++) spawnDollar(el, true);
+      }
     }
     requestAnimationFrame(step);
   });
