@@ -1,0 +1,153 @@
+[
+ {
+  "day": 4,
+  "slug": "jingleflip",
+  "name": "Jingle Flip",
+  "date": "2026-12-01",
+  "url": "https://jingleflip.com/",
+  "categories": [
+   "Games",
+   "Christmas"
+  ],
+  "pitch": "A festive pinball game set in Santa’s workshop, playable in your browser.",
+  "body": "Day 4 is **Jingle Flip**: a Christmas pinball game set in Santa's workshop. It is for anyone who wants a quick, festive game on their phone or computer.\n\n## How it plays\n- Three balls per game, with a score multiplier to chase.\n- Complete the mission, \"Wrap the Presents\", by wrapping ten presents.\n- Hold to pull the plunger and release to launch.\n- Tap left and right for the flippers.\n\n## Good to know\nIt plays in your browser. No download needed.\n\nLaunch the ball. Wrap the presents. Beat your best score.\n\n[Play Jingle Flip](https://jingleflip.com/)"
+ },
+ {
+  "day": 5,
+  "slug": "autocue",
+  "name": "Autocue",
+  "date": "2026-12-02",
+  "url": "https://autocue.me",
+  "categories": [
+   "Video",
+   "Productivity"
+  ],
+  "pitch": "A teleprompter for your phone. Paste a script, set the speed, read it while you record.",
+  "body": "Autocue is a mobile-first teleprompter for anyone who records video and wants to look at the lens, not their notes.\n\nPaste your script, pick a speed and text size, and hit start. After a three-second count-in your words scroll past a yellow reading line. Tap the text to pause.\n\n- Big, high-contrast text built for arm's length in a dim room\n- Mirror mode for glass teleprompter rigs\n- Optional camera preview so you can see yourself while you read\n- Your script is saved in your browser only. Nothing is uploaded\n\nIt runs in the browser on your phone or laptop, with no sign-up. It does not record video, so use your normal camera app alongside it.\n\nTry it at https://autocue.me"
+ },
+ {
+  "day": 6,
+  "slug": "bubblebauble",
+  "name": "Bubble Bauble",
+  "date": "2026-12-03",
+  "url": "https://bubblebauble.com/",
+  "categories": [
+   "Games",
+   "Christmas",
+   "Puzzles",
+   "Mobile first"
+  ],
+  "pitch": "A festive bubble shooter puzzle game for your phone browser.",
+  "body": "Day 6 is **Bubble Bauble**: a Christmas bubble shooter where you match baubles before they reach the mantel. It is for anyone who wants a quick, festive puzzle on their phone.\n\n## How it plays\n- Drag to aim, release to fire.\n- Match three or more baubles to pop them for points.\n- Drop floating baubles for a bonus.\n- Tap the sack to swap baubles.\n- Keep them from crossing the mantel.\n- Two elf helpers, a cheerful soundtrack and a global high score table.\n\n## Good to know\nIt plays in your browser. No download needed.\n\nAim. Match. Pop the baubles.\n\n[Play Bubble Bauble](https://bubblebauble.com/)"
+ },
+ {
+  "day": 8,
+  "slug": "santaputt",
+  "name": "Santa Putt",
+  "date": "2026-12-05",
+  "url": "https://santaputt.com/",
+  "categories": [
+   "Games",
+   "Christmas"
+  ],
+  "pitch": "A Christmas mini golf game with nine festive holes, playable in your browser.",
+  "body": "Day 8 is **Santa Putt**: nine holes of Christmas mini golf, played right in your browser. It is for anyone who wants a quick, festive game on their phone or computer.\n\n## How it plays\n- Nine holes, each with its own par, from Candy Cane Spin to Santa's Sleigh and the Present Maze.\n- Watch out for snowmen, penguins, spinning candy canes and a sleigh that slides across the fairway.\n- Your shots and time are tracked on every hole, so you can chase par.\n- Switch the camera view and sound to suit you.\n\n## Good to know\nIt plays in your browser. No download needed.\n\nLine up the shot. Mind the penguins. Sink it for Santa.\n\n[Play Santa Putt](https://santaputt.com/)"
+ },
+ {
+  "day": 10,
+  "slug": "freoport",
+  "name": "Freoport",
+  "date": "2026-12-07",
+  "url": "https://freoport.com/",
+  "categories": [
+   "Creative tools",
+   "Web",
+   "Games"
+  ],
+  "pitch": "A tiny simulated 3D model of Fremantle Port, with ships, cranes, trucks and lighthouses.",
+  "body": "Freoport is a small, simulated 3D model of Fremantle's Inner Harbour, for anyone who likes watching a working port.\n\n- Ships move to sample daily data from the Fremantle Ports Voyager page\n- Simulated cranes, container stacks and trucks keep the quays busy\n- Jump to landmarks like the North and South Mole lighthouses, Victoria Quay, the WA Maritime Museum and HMAS Ovens\n- Change the time of day, the weather and the playback speed\n- Buildings and quays are drawn to scale from OpenStreetMap data\n\nIt's a proof of concept, so treat it as illustrative and not for navigation. It isn't affiliated with Fremantle Ports.\n\nExplore it at [freoport.com](https://freoport.com/)."
+ },
+ {
+  "day": 11,
+  "slug": "kickflipcity",
+  "name": "Kickflip City",
+  "date": "2026-12-08",
+  "url": "https://www.kickflipcity.com",
+  "categories": [
+   "Games",
+   "Web",
+   "Mobile first"
+  ],
+  "pitch": "A 3D skateboarding game in your phone’s browser. Land tricks, grind rails and win comps.",
+  "body": "Kickflip City is a 3D skateboarding game that runs in your phone's browser, made for skate fans and quick-session mobile gamers.\n\n- Land tricks with on-screen Grab, Flip, Man and Ollie buttons\n- Grind rails around the city\n- Enter competitions and win prizes\n- Spend your in-game cash on boards, clothing and helmets\n\nNo download, just open the link and roll. Made for Day 11 of 30 Products 30 Days.\n\nPlay it at https://www.kickflipcity.com"
+ },
+ {
+  "day": 13,
+  "slug": "shaperush",
+  "name": "Shape Rush",
+  "date": "2026-12-10",
+  "url": "https://shaperush.me/",
+  "categories": [
+   "Games",
+   "Puzzles",
+   "Mobile first"
+  ],
+  "pitch": "Shape cards fall toward the line. Draw each one before it lands, in your phone’s browser.",
+  "body": "Shape Rush is a browser game for your phone: draw the shape before it lands.\n\nShape cards slide down the lanes toward a hit line. Draw the matching shape anywhere on the screen and the lowest matching card clears. Miss one and you lose a heart. Three hearts and it's over.\n\n- Daily challenge: 90 seconds, same shapes for everyone\n- Zen mode for playing with no pressure\n- Goals, boards and stats for cleared cards, accuracy and best combo\n- Unlock trophies, ink trails and card skins\n\nNo download, no sign-up. Open it on your phone and start drawing.\n\nPlay it at https://shaperush.me/"
+ },
+ {
+  "day": 14,
+  "slug": "dreamanalyser",
+  "name": "Dream Analyser",
+  "date": "2026-12-11",
+  "url": "https://dreamanalyser.com/",
+  "categories": [
+   "AI",
+   "Health",
+   "Writing"
+  ],
+  "pitch": "Wake up. Write it down. Work it out. Speak or type your dream and see what it might mean.",
+  "body": "A web tool for anyone who wakes up wondering what that dream was about.\n\nSpeak or type your dream and get an interpretation covering the symbols, the feelings and possible links to your waking life.\n\n- Text or voice input, with a red record button to start and stop\n- Read aloud playback of your interpretation\n- Common themes to explore: falling, flying, being chased, teeth falling out, water, exams and more\n- Your dream is used to write the interpretation and is not saved\n\nIt is for reflection and entertainment only, not medical or psychological advice.\n\nTry it at https://dreamanalyser.com/"
+ },
+ {
+  "day": 15,
+  "slug": "shaperecall",
+  "name": "Shape Recall",
+  "date": "2026-12-12",
+  "url": "https://shaperush.me/recall/",
+  "categories": [
+   "Games",
+   "Puzzles",
+   "Creative tools",
+   "Mobile first"
+  ],
+  "pitch": "Memorise the shape, then draw it from memory before the timer runs out.",
+  "body": "Shape Recall is a memory game for your phone browser: study a card of shapes, then draw them from memory.\n\n- A card shows one or more shapes for a few seconds.\n- The card flips blank and the timer starts.\n- Redraw the shapes before time runs out. If one doesn't look roughly right, you lose a heart. Three hearts per game.\n\nYour round count, passes and average match percentage show at the end, so you can beat your own score. It's the memory twin of Shape Rush, where you draw the falling shapes as fast as you can.\n\nNo download, no sign-up. Plays on your phone.\n\nPlay it: https://shaperush.me/recall/"
+ },
+ {
+  "day": 16,
+  "slug": "updaterequired",
+  "name": "Update Required",
+  "date": "2026-12-13",
+  "url": "https://update.malgordon.com/",
+  "categories": [
+   "Games",
+   "Web"
+  ],
+  "pitch": "You just want to check your bank balance. Your PC, phone, console and bank app have other plans.",
+  "body": "Update Required is a browser game about update culture, for anyone who has ever just wanted to check their bank balance.\n\nYour PC, browser, phone, console and bank app each demand an update and a restart before you can do one simple thing. Your goal each day is to get through them all and see your balance.\n\nIt plays on your phone or in a desktop browser. Made as a satire of the endless update prompt, and it is stuck at 99 percent so you don't have to be.\n\nPlay it at https://update.malgordon.com/"
+ },
+ {
+  "day": 17,
+  "slug": "classicjoysticks3d",
+  "name": "Classic Joysticks 3D",
+  "date": "2026-12-14",
+  "url": "https://joystick.malgordon.com/",
+  "categories": [
+   "Games",
+   "Creative tools"
+  ],
+  "pitch": "Five classic 1980s home-computer joysticks in 3D. Waggle the stick, mash fire, flick on autofire.",
+  "body": "Classic Joysticks 3D is a browser toy for anyone who wore out a joystick on a C64, Atari or Amiga.\n\nPick from five classics: the Atari CX40, Competition Pro 5000, Wico Command Control, QuickShot II and Konix Speedking. Drag the stick in eight directions, press fire and switch on autofire. A port monitor lights up each pin as you move, and a test screen counts your shots.\n\nSpin each one around to see it from every side. It works with touch, mouse or keyboard (arrow keys, space to fire, F for autofire, 1 to 5 to switch sticks).\n\nHave a waggle at https://joystick.malgordon.com/"
+ }
+]

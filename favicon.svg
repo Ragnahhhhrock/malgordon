@@ -1,8 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<defs>
-<clipPath id="c"><circle cx="32" cy="32" r="31"/></clipPath>
-</defs>
-<circle cx="32" cy="32" r="31" fill="rgb(15, 20, 27)"/>
-<image href="assets/favicon-512.png" x="2" y="2" width="60" height="60" clip-path="url(#c)"/>
-<circle cx="32" cy="32" r="30" fill="none" stroke="rgb(201, 162, 39)" stroke-width="2"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#FF5B2E" stroke="#111111" stroke-width="4"/><text x="32" y="40.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="25" fill="#111111" letter-spacing="-1">mg</text></svg>

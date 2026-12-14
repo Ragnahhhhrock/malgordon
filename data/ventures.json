@@ -1,0 +1,137 @@
+[
+ {
+  "slug": "charttv",
+  "name": "Charttv",
+  "meta": "Oct 2005 — Apr 2006 · Founder & Vlogger",
+  "description": "A technical-analysis finance blog and vlog — the first of its kind on YouTube — built as a lead-generation platform for prospective financial planning clients.",
+  "url": "",
+  "link_label": "",
+  "outcomes": [
+   "Launched the first-ever finance vlog on YouTube, and the first technical-analysis vlog on the platform.",
+   "Grew the channel to nearly 100,000 views with zero spend on paid promotion.",
+   "Used the channel as a lead-generation platform for prospective financial planning clients."
+  ],
+  "skills": [
+   "YouTube",
+   "Video Production",
+   "Technical Analysis",
+   "Content Marketing",
+   "Personal Branding",
+   "Financial Markets"
+  ]
+ },
+ {
+  "slug": "sleepcap",
+  "name": "The Sleep Cap",
+  "meta": "Feb 2005 — Jan 2008 · Founder",
+  "description": "The digital transformation of a mail-order operation into a fully-fledged e-commerce business — my first e-commerce operation.",
+  "url": "https://web.archive.org/web/20111219063954/http://sleep-cap.com/",
+  "link_label": "View archived site (Wayback Machine) →",
+  "outcomes": [
+   "I digitally transformed a paper-based mail-order operation into a functioning e-commerce business.",
+   "I built the site on Mambo with the Php-Shop e-commerce module.",
+   "I set up and implemented the PayPal payment gateway.",
+   "I populated the e-commerce module with product images and descriptions, and SEO-optimised site content.",
+   "I set up, implemented and optimised a Google AdWords PPC campaign."
+  ],
+  "skills": [
+   "Mambo",
+   "Php-Shop",
+   "E-commerce",
+   "PayPal Integration",
+   "SEO",
+   "Google AdWords / PPC",
+   "Web Development",
+   "Digital Transformation"
+  ]
+ },
+ {
+  "slug": "blingvaders",
+  "name": "Blingvaders",
+  "meta": "May 2009 — May 2010 · Founder",
+  "description": "A retro video-game-inspired jewellery company — Malcolm's first genuinely viral product, complete with international media coverage.",
+  "url": "https://web.archive.org/web/20120104051744/http://blingvaders.com/",
+  "link_label": "View archived site (Wayback Machine) →",
+  "outcomes": [
+   "Designed the product line and sourced a manufacturer in China, managing import and warehousing of stock.",
+   "Built the e-commerce storefront on a customised WordPress theme and ran on-site SEO.",
+   "Ran the full social media marketing strategy across Facebook and Twitter.",
+   "Secured product placement on Australia's most popular and fastest-growing YouTube channel.",
+   "Landed earned media in Missy (German fashion magazine), X-Press Magazine, and the Sunday Times \"Going Up\" section.",
+   "Explored a partnership venture with Joystick Junkies, a UK retro-gaming fashion label."
+  ],
+  "skills": [
+   "WordPress",
+   "Product Design",
+   "Manufacturing & Sourcing",
+   "SEO",
+   "Social Media Marketing",
+   "PR & Media Outreach",
+   "E-commerce"
+  ]
+ },
+ {
+  "slug": "buildcloud",
+  "name": "Buildcloud",
+  "meta": "Mar 2012 — Sep 2012 · Co-Founder",
+  "description": "A construction-industry project management and workflow platform, built to digitise frontline worksites and cut the double-handling and errors of paper-based processes.",
+  "url": "",
+  "link_label": "",
+  "outcomes": [
+   "Built a Lean Canvas and ran structured assumption testing in pursuit of product-market fit.",
+   "Set out to digitise the frontline construction worksite to reduce double-handling and error rates versus paper-based processes.",
+   "Wound the project down when a co-founder's capacity shifted to another venture — a clear lesson in resourcing before scaling."
+  ],
+  "skills": [
+   "Lean Startup",
+   "Lean Canvas",
+   "Product Strategy",
+   "Construction Tech",
+   "Co-Founding"
+  ]
+ },
+ {
+  "slug": "threadster",
+  "name": "Threadster",
+  "meta": "Sep 2012 — Dec 2012 · Co-Founder",
+  "description": "Threadster.co was a crowdfunding platform for indie fashion designers, born out of the inaugural Startup Weekend Perth hackathon in September 2012.",
+  "url": "",
+  "link_label": "",
+  "outcomes": [
+   "Co-founded the team at the inaugural Startup Weekend Perth, September 2012.",
+   "Created and ran an online advertising campaign targeting fashion-forward consumers in the US and Australia across Google AdWords, Facebook Ads and Bing Ads.",
+   "Drove over 1,000 site visitors and the first sales within hours of launch.",
+   "Secured local and national earned media through publicity outreach, including news.com.au and PerthNow.",
+   "Built and launched the social media presence and branding from scratch.",
+   "All of the above achieved within the hackathon's 54-hour time-frame."
+  ],
+  "skills": [
+   "Startup Weekend",
+   "PPC",
+   "Google AdWords",
+   "Bing Ads",
+   "Facebook Ads",
+   "PR & Media Outreach",
+   "Rapid Prototyping"
+  ]
+ },
+ {
+  "slug": "adshirts",
+  "name": "AdShirts",
+  "meta": "Jun 2013 — Nov 2013 · Founder",
+  "description": "A digital rich-media banner advertising platform that served ads on t-shirts fitted with embedded digital displays.",
+  "url": "",
+  "link_label": "",
+  "outcomes": [
+   "Built and launched a working rich-media ad platform embedded in wearable displays.",
+   "Gained early traction, then identified that the concept was a solution looking for a problem nobody had.",
+   "Applied Lean Startup discipline to kill the project quickly rather than over-invest in a venture without product-market fit."
+  ],
+  "skills": [
+   "Lean Startup",
+   "Product-Market Fit Validation",
+   "Hardware / Ad-tech",
+   "Rapid Validation"
+  ]
+ }
+]
