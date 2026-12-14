@@ -30,6 +30,51 @@
     a.onfinish = function () { d.remove(); };
   }
 
+  // About stats: on hover, the block's icon bursts out in all directions like confetti
+  function iconConfetti(block, svg, bg) {
+    var r = block.getBoundingClientRect();
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    var ang = Math.random() * Math.PI * 2;
+    // start on the block's edge in the direction of travel
+    var ex = Math.cos(ang), ey = Math.sin(ang);
+    var t = Math.min(Math.abs((r.width / 2) / (ex || 1e-6)), Math.abs((r.height / 2) / (ey || 1e-6)));
+    var sx = cx + ex * t * 0.85, sy = cy + ey * t * 0.85;
+    var size = 18 + Math.random() * 12;
+    var c = document.createElement('span');
+    c.setAttribute('aria-hidden', 'true');
+    c.style.cssText = 'position:fixed;left:' + sx + 'px;top:' + sy + 'px;width:' + size + 'px;height:' + size +
+      'px;display:flex;align-items:center;justify-content:center;border:1.5px solid #111;border-radius:6px;' +
+      'pointer-events:none;z-index:9999;will-change:transform,opacity;color:#111;background:' + bg;
+    var icon = svg.cloneNode(true);
+    icon.style.width = icon.style.height = (size * 0.6) + 'px';
+    c.appendChild(icon);
+    document.body.appendChild(c);
+    var dist = 60 + Math.random() * 110;
+    var dx = ex * dist, dy = ey * dist;
+    var spin = (Math.random() - 0.5) * 720;
+    var a = c.animate([
+      { transform: 'translate(-50%,-50%) scale(.3) rotate(0deg)', opacity: 0 },
+      { transform: 'translate(calc(-50% + ' + dx * 0.35 + 'px),calc(-50% + ' + dy * 0.35 + 'px)) scale(1) rotate(' + spin * 0.3 + 'deg)', opacity: 1, offset: 0.2 },
+      { transform: 'translate(calc(-50% + ' + dx * 0.8 + 'px),calc(-50% + ' + (dy * 0.8 + 30) + 'px)) scale(.9) rotate(' + spin * 0.75 + 'deg)', opacity: 1, offset: 0.7 },
+      { transform: 'translate(calc(-50% + ' + dx + 'px),calc(-50% + ' + (dy + 60) + 'px)) scale(.7) rotate(' + spin + 'deg)', opacity: 0 }
+    ], { duration: 1000 + Math.random() * 600, easing: 'cubic-bezier(.15,.7,.35,1)' });
+    a.onfinish = function () { c.remove(); };
+  }
+  if (!reduce && document.body.animate && window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.stat').forEach(function (block) {
+      var svg = block.querySelector('.stat__icon svg');
+      if (!svg) return;
+      var timer = null;
+      block.addEventListener('mouseenter', function () {
+        var bg = getComputedStyle(block).backgroundColor;
+        for (var k = 0; k < 14; k++) iconConfetti(block, svg, bg);
+        clearInterval(timer);
+        timer = setInterval(function () { iconConfetti(block, svg, bg); }, 140);
+      });
+      block.addEventListener('mouseleave', function () { clearInterval(timer); timer = null; });
+    });
+  }
+
   // Counters: count up from zero on page load, then bump
   document.querySelectorAll('[data-count]').forEach(function (el, i) {
     var target = parseInt(el.getAttribute('data-count'), 10) || 0;
