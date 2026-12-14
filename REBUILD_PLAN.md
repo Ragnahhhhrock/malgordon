@@ -23,7 +23,9 @@ _Drafted 14 Dec 2026. Design directions: A — The Ledger Feed, B — Launch Pad
 | `/feed.xml` | RSS for blog posts and launches |
 
 ## Content model
-- One source of truth: `data/products.json` (slug, name, number, launch date, categories, status, url, image, one-line description, launch-post slug).
+- One source of truth: `data/products.json` (slug, name, number, launch date, categories, url, image, one-line description, launch-post slug, 30P30D day if any).
+- Categories match 30products30days.com exactly: Games, Puzzles, Christmas, Video, Photos, Creative tools, Productivity, Education, Health, Finance, Writing, Music, Social, Community, AI, Web, Physical, Service, Mobile first. A product can have several. Products launched on 30P30D use their 30P30D tags.
+- A product listed on both sites appears once, under its earliest launch date.
 - Blog posts as Markdown files in `content/blog/` with front matter (title, date, tags, product slug if a launch post).
 - A Python build script (extends the existing `scripts/`) generates the homepage feed, product pages, blog pages, `sitemap.xml` and `feed.xml`. Hosting stays as is (static).
 
@@ -36,4 +38,4 @@ _Drafted 14 Dec 2026. Design directions: A — The Ledger Feed, B — Launch Pad
 ## Open decisions
 - Design direction (A, B or C).
 - Feed grouping: by month (A, C) or by day (B).
-- Which unlisted products to include, and whether "building" products appear in the feed.
+- Which unlisted products to include (all listed products are live).
