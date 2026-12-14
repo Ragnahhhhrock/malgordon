@@ -486,6 +486,13 @@ def excerpt(p):
     return first if len(first) <= 260 else first[:257].rsplit(' ', 1)[0] + '…'
 
 
+def launch_img(p):
+    """The product's own og:image if fetched (scripts/fetch_launch_og.py), else the generated card."""
+    if os.path.exists(os.path.join(ROOT, 'assets', 'og', 'launch', f'{p["slug"]}.webp')):
+        return f'/assets/og/launch/{p["slug"]}.webp'
+    return f'/assets/og/products/{p["slug"]}.png'
+
+
 def blog_entry(p):
     url = f'/blog/{post_slug(p)}/'
     meta = ''.join(f'<span class="tag tag--{slugify_cat(c)}">{e(c)}</span>' for c in p['categories'])
@@ -498,7 +505,7 @@ def blog_entry(p):
       <h2 class="entry__title"><a href="{url}">{typed("Launching " + p["name"])}</a></h2>
     </div>
   </div>
-  <a class="shot" href="{url}" tabindex="-1"><img src="/assets/og/products/{p["slug"]}.png" alt="" width="1200" height="630" loading="lazy"></a>
+  <a class="shot" href="{url}" tabindex="-1"><img src="{launch_img(p)}" alt="" width="1200" height="630" loading="lazy"></a>
   <p class="entry__text">{e(excerpt(p))}</p>
   <a class="btn btn--orange" href="{url}">Read the launch post →</a>
 </article>'''
@@ -538,7 +545,7 @@ def build_blog():
     {icon(p, 96, "product-hero__icon")}
     <div class="product-hero__copy"><h1 style="font-size:clamp(32px,5vw,46px)">{e(title)}</h1><p style="font-size:18px;margin:8px 0 0">{e(p["pitch"])}</p></div>
   </div>
-  <figure class="shot"><img src="/assets/og/products/{p["slug"]}.png" alt="{e(p["name"])} launch card" width="1200" height="630"></figure>
+  <figure class="shot"><img src="{launch_img(p)}" alt="{e(p["name"])}" width="1200" height="630"></figure>
   <div class="prose post">{post_body(p)}</div>
   <div class="product-hero__actions">
     <a class="btn btn--orange" href="{e(p["url"])}" data-outbound="{e(p["name"])}" rel="noopener">Try {e(p["name"])} →</a>
