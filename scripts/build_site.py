@@ -283,7 +283,7 @@ def stat_html(v, l, ic, col, i=0):
 def build_home():
     pages = math.ceil(TOTAL / PER_PAGE)
     first_month = d(products[0]['date']).strftime('%B %Y')
-    words = "I build things. Here's all of them.".split(' ')
+    words = "I build, launch and sell products.".split(' ')
     headline = ''.join(f'<span class="hw" style="--i:{i}">{e(w)}</span>{" " if i != 2 else "<br>"}' for i, w in enumerate(words)).rstrip()
     for n in range(1, pages + 1):
         items = newest[(n - 1) * PER_PAGE: n * PER_PAGE]
