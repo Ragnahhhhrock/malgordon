@@ -310,6 +310,10 @@ def build_home():
     <div class="tile" style="--t:1"><span class="tile__num">{counter('$10M+')}</span><span class="tile__label">Media spend managed</span></div>
     <div class="tile" style="--t:2"><span class="tile__num">{counter('$100M+')}</span><span class="tile__label">Revenue generated</span></div>
   </div>
+  <figure class="reel">
+    <video class="reel__video" src="/assets/showreel.mp4" poster="/assets/showreel-poster.jpg" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="Showreel: footage of every product Mal Gordon has launched, set to Malgordon Glow"></video>
+    <button class="reel__sound" type="button" aria-pressed="false">Sound on</button>
+  </figure>
 </section>
 <section class="banner" aria-label="Now running">
   <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">

@@ -5,6 +5,7 @@
     if (typeof gtag === 'function') gtag('event', name, params || {});
   }
 
+<<<<<<< HEAD
   // Dollar signs fly out of $ counters in all directions
   var dollarColors = ['#1f9d55', '#2bb36a', '#f2b705', '#16803f'];
   function spawnDollar(el, big) {
@@ -116,6 +117,25 @@
       }, 350);
     };
     pre.src = src;
+=======
+  // Showreel: muted autoplay while on screen (unless reduced motion), sound toggle
+  var reel = document.querySelector('.reel__video');
+  if (reel) {
+    var btn = document.querySelector('.reel__sound');
+    if (reduce) { reel.controls = true; }
+    else if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) {
+        en.forEach(function (x) { if (x.isIntersecting) { var p = reel.play(); if (p && p.catch) p.catch(function () { reel.controls = true; }); } else reel.pause(); });
+      }, { threshold: 0.25 }).observe(reel);
+    }
+    if (btn) btn.addEventListener('click', function () {
+      reel.muted = !reel.muted;
+      if (!reel.muted) { reel.play(); ga('showreel_sound_on'); }
+      btn.setAttribute('aria-pressed', String(!reel.muted));
+      btn.textContent = reel.muted ? 'Sound on' : 'Sound off';
+    });
+    reel.addEventListener('play', function once() { ga('showreel_play'); reel.removeEventListener('play', once); });
+>>>>>>> 8e64f32 (Add product showreel to homepage hero (all launches, cut to Malgordon Glow))
   }
 
   // Counters: count up from zero on page load, then bump
