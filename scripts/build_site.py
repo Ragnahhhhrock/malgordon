@@ -311,9 +311,6 @@ def build_home():
     <div class="tile" style="--t:2"><span class="tile__num">{counter('$100M+')}</span><span class="tile__label">Revenue generated</span></div>
   </div>
 </section>
-<section class="stats" aria-label="Career numbers">
-  {''.join(stat_html(*x, i=i + 3) for i, x in enumerate(STATS))}
-</section>
 <section class="banner" aria-label="Now running">
   <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
     <span class="banner__label">NOW RUNNING</span>
