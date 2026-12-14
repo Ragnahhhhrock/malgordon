@@ -346,6 +346,24 @@ figure.shot { margin: 0 0 24px; }
   .js .post > * { opacity: 0; transform: translateY(22px); transition: opacity .6s ease-out, transform .6s cubic-bezier(.2, .8, .2, 1); }
   .js .post > .rv-in { opacity: 1; transform: none; }
 }
+/* Site-wide scroll reveal: elements stay hidden until scrolled into view */
+@media (prefers-reduced-motion: no-preference) {
+  .js .sr { opacity: 0; transform: translateY(36px); }
+  .js .sr--pop { transform: translateY(28px) scale(.94) rotate(-1.5deg); }
+  .js .sr--left { transform: translateX(-40px); }
+  .js .sr.sr-in { animation: sr-up .6s cubic-bezier(.2, .9, .3, 1.15) both; animation-delay: calc(var(--sr, 0) * 80ms); }
+  .js .sr--pop.sr-in { animation-name: sr-pop; animation-duration: .55s; animation-timing-function: cubic-bezier(.34, 1.4, .64, 1); }
+  .js .sr--left.sr-in { animation-name: sr-left; }
+  .js .sr--text { transform: translateY(18px); }
+  .js .sr--text.sr-in { animation-name: sr-text; animation-duration: .7s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); animation-delay: calc(var(--sr, 0) * 60ms); }
+  .js .srt-words .srw { display: inline-block; opacity: 0; transform: translateY(.6em) rotate(3deg); }
+  .js .srt-words.sr-in .srw { animation: sr-word .5s cubic-bezier(.2, .9, .3, 1.2) both; animation-delay: calc(var(--sr, 0) * 60ms + var(--w, 0) * 70ms); }
+  @keyframes sr-text { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes sr-word { from { opacity: 0; transform: translateY(.6em) rotate(3deg); } to { opacity: 1; transform: none; } }
+  @keyframes sr-up { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: none; } }
+  @keyframes sr-pop { from { opacity: 0; transform: translateY(28px) scale(.94) rotate(-1.5deg); } to { opacity: 1; transform: none; } }
+  @keyframes sr-left { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+}
 @media (prefers-reduced-motion: reduce) {
   .pill, .btn, .filter-btn, .launch__icon { transition: none; }
   .pill:hover, .btn:hover, .filter-btn:hover, .launch:hover .launch__icon { transform: none; }

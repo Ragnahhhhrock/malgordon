@@ -58,6 +58,70 @@
     reveals.forEach(function (r) { r.classList.add(r.classList.contains('entry') ? 'is-in' : 'rv-in'); });
   }
 
+  // Site-wide scroll reveal: sections, cards and rows unhide as they enter the viewport
+  var srGroups = [
+    ['.launch, .grid > .card, .rec-card, .prevnext a, .card.panel', 'sr--pop'],
+    ['.eyebrow, .section-head, .skill-row, .entry.role, .entry.mentor, .entry.venture', 'sr--left'],
+    ['.banner, .cta, .pager, .section > h2, .site-foot .wrap > *', '']
+  ];
+  if ('IntersectionObserver' in window && !reduce) {
+    var so = new IntersectionObserver(function (entries) {
+      var n = 0;
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.style.setProperty('--sr', n++);
+        e.target.classList.add('sr-in');
+        so.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -50px 0px', threshold: 0.05 });
+    // Drop the reveal classes once done so hover transforms work again
+    document.addEventListener('animationend', function (e) {
+      var t = e.target;
+      if (t.classList && t.classList.contains('sr-in')) {
+        t.classList.remove('sr', 'sr--pop', 'sr--left', 'sr-in');
+        t.style.removeProperty('--sr');
+      }
+    });
+    srGroups.forEach(function (g) {
+      document.querySelectorAll(g[0]).forEach(function (el) {
+        if (el.classList.contains('sr') || el.matches('.entry.reveal') || el.closest('.hero, .page-hero, .post, .sr')) return;
+        el.classList.add('sr');
+        if (g[1]) el.classList.add(g[1]);
+        so.observe(el);
+      });
+    });
+
+    // Text reveal: headings rise in word by word, body text fades up
+    var skipText = '.sr-only, .hero, .post, .launch, nav, form, .site-head, .tagline, .entry.reveal, [hidden]';
+    var main = document.querySelector('main') || document.body;
+    main.querySelectorAll('h1, h2, h3, p, li, blockquote, .kicker').forEach(function (el) {
+      if (el.closest(skipText) || el.closest('li') !== el && el.closest('li')) return;
+      if (!el.textContent.trim()) return;
+      var isHead = /^H[123]$/.test(el.tagName);
+      var plain = Array.prototype.every.call(el.childNodes, function (c) { return c.nodeType === 3; });
+      if (isHead && plain) {
+        var words = el.textContent.trim().split(/\s+/);
+        el.setAttribute('aria-label', el.textContent.trim());
+        el.innerHTML = words.map(function (w, i) {
+          return '<span class="srw" aria-hidden="true" style="--w:' + i + '">' + w.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>';
+        }).join(' ');
+        el.classList.add('srt-words');
+      } else {
+        el.classList.add('sr', 'sr--text');
+      }
+      so.observe(el);
+    });
+
+    // At the very bottom of the page, reveal anything still waiting (e.g. footer links)
+    window.addEventListener('scroll', function () {
+      if (window.innerHeight + window.scrollY < document.documentElement.scrollHeight - 4) return;
+      document.querySelectorAll('.sr:not(.sr-in), .srt-words:not(.sr-in)').forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < window.innerHeight) { el.classList.add('sr-in'); so.unobserve(el); }
+      });
+    }, { passive: true });
+  }
+
   // Category filter on /products/
   var filters = document.querySelector('[data-filters]');
   if (filters) {
