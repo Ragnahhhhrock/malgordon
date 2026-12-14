@@ -148,7 +148,7 @@ main { display: block; padding: 40px 0 0; }
 
 /* Filters */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-.filters button { font-size: 13px; min-height: 40px; padding: 7px 14px; }
+.filters button { color: var(--ink); font-size: 13px; min-height: 40px; padding: 7px 14px; }
 .filters button[aria-pressed="true"] { background: var(--orange); }
 
 /* Post / product cards grid */
@@ -241,7 +241,7 @@ figure.shot { margin: 0 0 24px; }
 /* About: career ledger (markup kept from the old site) */
 .tab-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
 .tab-bar .tab-btn.active, .filter-bar .filter-btn.active { background: var(--orange); }
-.filter-btn { display: inline-flex; align-items: center; min-height: 40px; padding: 7px 14px; border: var(--border); border-radius: 999px; background: var(--white); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: transform .12s, box-shadow .12s; }
+.filter-btn { display: inline-flex; align-items: center; min-height: 40px; padding: 7px 14px; border: var(--border); border-radius: 999px; background: var(--white); font: inherit; color: var(--ink); -webkit-appearance: none; appearance: none; font-size: 13px; font-weight: 600; cursor: pointer; transition: transform .12s, box-shadow .12s; }
 .filter-btn:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-sm); }
 .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 20px; }
 .tab-panel { transition: opacity .18s; }
