@@ -1,6 +1,6 @@
 # malgordon.com rebuild plan
 
-_Drafted 14 Dec 2026. Design directions: A — The Ledger Feed, B — Launch Pad, C — The Index (Claude Design canvas)._
+_Drafted 14 Dec 2026. Design directions: A — The Ledger Feed, B — Launch Pad, C — The Index (design canvas)._
 
 ## Goals
 - Homepage follows the 30products30days.com structure: nav → hero with stats → "now running" banner → date-grouped launch feed (newest first).
