@@ -78,7 +78,7 @@
     document.addEventListener('animationend', function (e) {
       var t = e.target;
       if (t.classList && t.classList.contains('sr-in')) {
-        t.classList.remove('sr', 'sr--pop', 'sr--left', 'sr-in');
+        t.classList.remove('sr', 'sr--pop', 'sr--left', 'sr--text', 'sr-in');
         t.style.removeProperty('--sr');
       }
     });
