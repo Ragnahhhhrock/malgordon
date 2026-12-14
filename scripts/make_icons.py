@@ -1,0 +1,118 @@
+"""Launch Pad icon set for malgordon.com: one consistent tile per product.
+
+Every icon: 120x120, rounded square tile (rx 26) with a 4px ink border and a
+6px hard ink shadow, a flat fill from the Launch Pad palette, and a bold glyph
+drawn in ink (#111) with 6px round strokes. White is used only for highlights.
+"""
+import os, sys
+
+INK = '#111111'
+W = '#FFFFFF'
+PAL = {
+    'orange': '#FF5B2E', 'lime': '#C9F24A', 'blue': '#2B4CFF', 'pink': '#FFB8E0',
+    'yellow': '#FFE27A', 'sky': '#BFD7FF', 'lilac': '#D9C8FF', 'mint': '#BFF0D8',
+    'ink': '#111111',
+}
+S = f'stroke="{INK}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"'
+S4 = f'stroke="{INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"'
+
+
+def tile(fill, body):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">'
+            f'<rect x="10" y="10" width="112" height="112" rx="26" fill="{PAL["orange"] if fill == INK else INK}"/>'
+            f'<rect x="4" y="4" width="112" height="112" rx="26" fill="{fill}" stroke="{INK}" stroke-width="4"/>'
+            f'<g transform="translate(0 0)">{body}</g></svg>')
+
+
+def txt(t, size, y=74, fill=INK, x=60):
+    return (f'<text x="{x}" y="{y}" text-anchor="middle" font-family="Space Grotesk, DejaVu Sans, sans-serif" '
+            f'font-weight="700" font-size="{size}" fill="{fill}" letter-spacing="-1">{t}</text>')
+
+
+G = {}
+# 1 WouldPietEat: apple with a question mark
+G['wouldpieteat'] = ('mint', f'<path d="M60 40c-6-6-26-8-28 14-2 18 12 36 22 36 3 0 4-2 6-2s3 2 6 2c10 0 24-18 22-36-2-22-22-20-28-14z" fill="{W}" {S}/><path d="M60 40c0-8 4-12 10-14" fill="none" {S}/>{txt("?",34,82)}')
+# 2 Hornet Bay: twin-tail jet over a wave
+G['hornetbay'] = ('sky', f'<path d="M60 22l7 22 22 14v6l-22-6-2 18 10 8v5l-15-4-15 4v-5l10-8-2-18-22 6v-6l22-14z" fill="{W}" {S4}/><path d="M24 96c8-6 16 6 24 0s16 6 24 0 16 6 24 0" fill="none" {S}/>')
+# 3 Propcheq: clipboard with tick
+G['propcheq'] = ('lime', f'<rect x="34" y="28" width="52" height="66" rx="6" fill="{W}" {S}/><rect x="48" y="22" width="24" height="12" rx="4" fill="{INK}"/><path d="M45 62l10 10 20-22" fill="none" {S}/>')
+# 4 malgordon.com: mg monogram
+G['malgordon'] = ('orange', txt('mg', 46, 76))
+# 5 Offsetcheck: house with percent
+G['offsetcheck'] = ('yellow', f'<path d="M28 58l32-28 32 28v34H28z" fill="{W}" {S}/>{txt("%",34,86)}')
+# 6 Outback Run: road to the horizon under the sun
+G['outbackrun'] = ('orange', f'<circle cx="60" cy="44" r="14" fill="{PAL["yellow"]}" {S4}/><path d="M20 60h80" {S}/><path d="M54 60l-22 36h56L66 60z" fill="{INK}"/><path d="M60 68v6M60 82v8" stroke="{W}" stroke-width="4" stroke-linecap="round"/>')
+# 7 Tinsel Patrol: tree with cat ears peeking
+G['tinselpatrol'] = ('mint', f'<path d="M50 22l22 34H60l16 24H24l16-24H28z" fill="{W}" {S}/><path d="M44 94h12" {S}/><path d="M70 98V76l6 8h10l6-8v22z" fill="{PAL["orange"]}" {S4}/><circle cx="78" cy="90" r="2" fill="{INK}"/><circle cx="86" cy="90" r="2" fill="{INK}"/>')
+# 8 Brickify My Home: brick house with studs
+G['brickifymyhome'] = ('yellow', f'<path d="M26 56l34-26 34 26" fill="none" {S}/><rect x="32" y="56" width="56" height="36" fill="{PAL["orange"]}" {S4}/><path d="M32 68h56M32 80h56M46 56v12M74 56v12M60 68v12M46 80v12M74 80v12" {S4}/>')
+# 9 Fly Kai Tak: checkerboard and plane
+G['flykaitak'] = ('sky', f'<rect x="26" y="26" width="36" height="36" fill="{W}" {S4}/><path d="M26 26h12v12H26zM50 26h12v12H50zM38 38h12v12H38zM26 50h12v12H26zM50 50h12v12H50z" fill="{PAL["orange"]}"/><path d="M58 92l12-22-14-6 4-4 16 2 12-12c4-4 10-2 8 4l-12 12 2 16-4 4-6-14-22 12z" fill="{W}" {S4}/>')
+# 10 Stuck in Line: queue of dots, one highlighted
+G['stuckinline'] = ('lilac', ''.join(f'<circle cx="{x}" cy="60" r="8" fill="{INK}"/>' for x in (28, 46, 64)) + f'<circle cx="86" cy="60" r="11" fill="{PAL["orange"]}" {S4}/><path d="M24 82h72" {S} stroke-dasharray="2 12"/>')
+# 11 SetsOfLove: heart with dumbbell
+G['setsoflove'] = ('pink', f'<path d="M60 92S26 72 26 50c0-12 10-20 20-20 6 0 11 3 14 8 3-5 8-8 14-8 10 0 20 8 20 20 0 22-34 42-34 42z" fill="{W}" {S}/><path d="M44 56h32M42 48v16M78 48v16M36 52v8M84 52v8" {S4}/>')
+# 12 Read My Spread: three tarot cards
+G['readmyspread'] = ('lilac', f'<rect x="22" y="34" width="24" height="40" rx="4" fill="{W}" {S4} transform="rotate(-10 34 54)"/><rect x="74" y="34" width="24" height="40" rx="4" fill="{W}" {S4} transform="rotate(10 86 54)"/><rect x="48" y="28" width="24" height="44" rx="4" fill="{PAL["yellow"]}" {S4}/><path d="M60 42l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="{INK}"/><path d="M36 92h48" {S}/>')
+# 13 Tarot Goth: single card with eye, dark tile
+G['tarotgoth'] = ('ink', f'<rect x="38" y="22" width="44" height="76" rx="6" fill="{PAL["lilac"]}" stroke="{W}" stroke-width="4"/><path d="M45 60c8-11 22-11 30 0-8 11-22 11-30 0z" fill="{W}" {S4}/><circle cx="60" cy="60" r="5" fill="{INK}"/><path d="M60 32l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z" fill="{INK}"/><path d="M60 78l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z" fill="{INK}"/>')
+# 14 LAN Party '98: beige CRT
+G['lanparty1998'] = ('yellow', f'<rect x="26" y="26" width="68" height="50" rx="6" fill="#EDE3C8" {S}/><rect x="36" y="36" width="48" height="30" rx="3" fill="{INK}"/><path d="M42 44l6 5-6 5M54 56h12" stroke="{PAL["lime"]}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M48 78l-4 12h32l-4-12" fill="#EDE3C8" {S4}/>')
+# 15 Crossfader Hero: two decks and a crossfader
+G['crossfaderhero'] = ('sky', f'<rect x="24" y="24" width="72" height="72" rx="8" fill="{W}" {S}/><path d="M44 34v30M76 34v30" {S4}/><rect x="37" y="38" width="14" height="10" rx="3" fill="{INK}"/><rect x="69" y="50" width="14" height="10" rx="3" fill="{INK}"/><path d="M36 80h48" {S4}/><rect x="52" y="73" width="16" height="14" rx="3" fill="{PAL["orange"]}" {S4}/>')
+# 16 PowerPoint2Vid: slide with play button
+G['powerpoint2vid'] = ('orange', f'<rect x="24" y="30" width="72" height="50" rx="6" fill="{W}" {S}/><path d="M54 44v22l18-11z" fill="{INK}"/><path d="M60 80v12M46 92h28" {S}/>')
+# 17 Project X-15: rocket plane climbing
+G['projectx15'] = ('ink', f'<path d="M30 90l44-44c6-6 14-8 18-6 2 4 0 12-6 18L42 102z" fill="{W}" stroke="{W}" stroke-width="2"/><path d="M54 66l-16-4-8 8 14 6M66 78l4 16-8 8-6-14" fill="{PAL["orange"]}" stroke="{W}" stroke-width="3" stroke-linejoin="round"/><path d="M24 96l-6 6M30 102l-6 6" stroke="{PAL["yellow"]}" stroke-width="5" stroke-linecap="round"/>')
+# 18 Pumpkin Smash: pumpkin
+G['pumpkinsmash'] = ('lilac', f'<ellipse cx="60" cy="66" rx="34" ry="26" fill="{PAL["orange"]}" {S}/><path d="M60 40v52M44 44c-6 12-6 32 0 44M76 44c6 12 6 32 0 44" fill="none" {S4}/><path d="M60 40c0-8 4-12 10-14" fill="none" {S}/>')
+# 19 Is Mercury Retrograde: planet with backwards orbit arrow
+G['ismercuryretro'] = ('lilac', f'<circle cx="60" cy="60" r="16" fill="{PAL["yellow"]}" {S}/><path d="M96 60c0 14-16 24-36 24S24 74 24 60s16-24 36-24c10 0 18 2 24 6" fill="none" {S}/><path d="M86 30l-2 12-12-2" fill="none" {S}/>')
+# 20 Breakdance Hero: rhythm arrows
+G['breakdancehero'] = ('pink', f'<path d="M60 24l14 16H64v16h-8V40H46z" fill="{W}" {S4}/><path d="M26 72l16-14v10h12v8H42v10z" fill="{W}" {S4}/><path d="M94 72L78 58v10H66v8h12v10z" fill="{PAL["orange"]}" {S4}/>')
+# 21 StrikeTris: T block with crosshair
+G['striketris'] = ('orange', f'<path d="M26 34h66v22H70v22H48V56H26z" fill="{W}" {S}/><circle cx="80" cy="84" r="12" fill="none" {S4}/><path d="M80 66v8M80 94v8M62 84h8M90 84h8" {S4}/>')
+# 22 RAN Air Wing: jet launching off a carrier deck
+G['ranairwing'] = ('sky', f'<path d="M20 86h80l-8 10H28z" fill="#8A8F98" {S4}/><path d="M34 74l30-30c4-4 10-6 14-4 2 4 0 10-4 14L44 84z" fill="{W}" {S4}/><path d="M52 58l-12-2-6 6 10 4M60 66l2 12-6 6-4-10" fill="{PAL["yellow"]}" {S4}/>')
+# 23 30 Products 30 Days: 30
+G['30products30days'] = ('yellow', txt('30', 50, 78))
+# 24 Bauble Smash: cracked bauble
+G['baublesmash'] = ('mint', f'<rect x="52" y="22" width="16" height="10" rx="2" fill="{PAL["yellow"]}" {S4}/><circle cx="60" cy="64" r="30" fill="{PAL["orange"]}" {S}/><path d="M48 46l8 12-6 6 10 8-4 10" fill="none" {S4}/>')
+# 25 Advent Calendar Creator: grid of doors, one open
+G['adventcalendarcreator'] = ('orange', ''.join(f'<rect x="{x}" y="{y}" width="20" height="20" rx="3" fill="{W}" {S4}/>' for x in (28, 50, 72) for y in (28, 50, 72) if (x, y) != (72, 72)) + f'<rect x="72" y="72" width="20" height="20" rx="3" fill="{PAL["yellow"]}" {S4}/>{txt("24",12,87,INK,82)}')
+# 26 My Birthday Video: cake with play button
+G['mybirthdayvideo'] = ('pink', f'<rect x="28" y="56" width="64" height="36" rx="6" fill="{W}" {S}/><path d="M28 70c8 6 16-6 24 0s16-6 24 0 8 2 16 0" fill="none" {S4}/><path d="M60 34v22" {S}/><path d="M60 22c4 4 4 8 0 10-4-2-4-6 0-10z" fill="{PAL["orange"]}" {S4}/>')
+# 27 Jingle Flip: pinball flippers and ball
+G['jingleflip'] = ('lime', f'<circle cx="60" cy="40" r="11" fill="{W}" {S}/><path d="M26 86l26 8M94 86l-26 8" stroke="{INK}" stroke-width="10" stroke-linecap="round"/><path d="M26 86l26 8M94 86l-26 8" stroke="{PAL["orange"]}" stroke-width="4" stroke-linecap="round"/>')
+# 28 Autocue: phone with script and reading line
+G['autocue'] = ('yellow', f'<rect x="38" y="22" width="44" height="76" rx="8" fill="{W}" {S}/><path d="M48 38h24M48 48h18M48 70h24M48 80h14" {S4}/><path d="M32 59h56" stroke="{PAL["orange"]}" stroke-width="6" stroke-linecap="round"/>')
+# 29 Bubble Bauble: cluster of bubbles with aimer
+G['bubblebauble'] = ('sky', f'<circle cx="42" cy="40" r="12" fill="{PAL["orange"]}" {S4}/><circle cx="66" cy="40" r="12" fill="{W}" {S4}/><circle cx="54" cy="60" r="12" fill="{PAL["lime"]}" {S4}/><path d="M60 98l14-24" {S}/><circle cx="78" cy="68" r="5" fill="{INK}"/>')
+# 30 Santa Putt: flag, hole and ball
+G['santaputt'] = ('lime', f'<ellipse cx="62" cy="88" rx="26" ry="7" fill="{INK}"/><path d="M62 88V26" {S}/><path d="M62 26l26 10-26 10z" fill="{PAL["orange"]}" {S4}/><circle cx="36" cy="80" r="8" fill="{W}" {S4}/>')
+# 31 Freoport: crane and container
+G['freoport'] = ('sky', f'<path d="M36 94V30h44M36 40l10-10M80 30v22" fill="none" {S}/><rect x="66" y="56" width="28" height="18" fill="{PAL["orange"]}" {S4}/><path d="M24 94h72" {S}/>')
+# 32 Kickflip City: skateboard
+G['kickflipcity'] = ('pink', f'<path d="M22 58c4 8 10 10 16 10h44c6 0 12-2 16-10" fill="none" {S}/><path d="M24 58c2 6 8 8 14 8h44c6 0 12-2 14-8" fill="none" stroke="{PAL["lime"]}" stroke-width="2"/><circle cx="42" cy="80" r="8" fill="{W}" {S4}/><circle cx="78" cy="80" r="8" fill="{W}" {S4}/><path d="M44 40c6-6 26-6 32 0" fill="none" {S4} stroke-dasharray="2 8"/>')
+# 33 Shape Rush: falling shapes over a hit line
+G['shaperush'] = ('lime', f'<circle cx="38" cy="38" r="11" fill="{W}" {S4}/><path d="M60 26l12 22H48z" fill="{PAL["orange"]}" {S4}/><rect x="74" y="50" width="20" height="20" rx="3" fill="{W}" {S4}/><path d="M22 88h76" {S}/>')
+# 34 Dream Analyser: moon and stars
+G['dreamanalyser'] = ('blue', f'<path d="M70 26a32 32 0 1 0 24 48 26 26 0 1 1-24-48z" fill="{PAL["yellow"]}" {S}/><path d="M86 34l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="{W}" {S4}/>')
+# 35 Shape Recall: card with dashed shapes
+G['shaperecall'] = ('yellow', f'<rect x="28" y="24" width="64" height="74" rx="8" fill="{W}" {S}/><circle cx="48" cy="50" r="10" fill="none" {S4} stroke-dasharray="4 7"/><path d="M72 40l10 18H62z" fill="none" {S4} stroke-dasharray="4 7"/><rect x="50" y="68" width="20" height="18" fill="none" {S4} stroke-dasharray="4 7"/>')
+# 36 Update Required: download arrow stuck at 99%
+G['updaterequired'] = ('sky', f'<path d="M60 22v34M46 44l14 14 14-14" fill="none" {S}/><rect x="24" y="70" width="72" height="18" rx="9" fill="{W}" {S4}/><rect x="28" y="74" width="58" height="10" rx="5" fill="{PAL["orange"]}"/>')
+# 37 Classic Joysticks 3D: joystick
+G['classicjoysticks3d'] = ('orange', f'<path d="M28 76h64l-4 18H32z" fill="{INK}"/><rect x="26" y="70" width="68" height="14" rx="5" fill="{W}" {S4}/><path d="M60 70V40" {S}/><circle cx="60" cy="34" r="11" fill="{PAL["yellow"]}" {S4}/><circle cx="82" cy="66" r="5" fill="{PAL["orange"]}" {S4}/>')
+
+
+def main(out):
+    os.makedirs(out, exist_ok=True)
+    for slug, (col, body) in G.items():
+        with open(os.path.join(out, f'{slug}.svg'), 'w') as f:
+            f.write(tile(PAL[col], body))
+    print(len(G), 'icons written to', out)
+
+
+if __name__ == '__main__':
+    main(sys.argv[1] if len(sys.argv) > 1 else 'svg')
