@@ -304,6 +304,12 @@ def build_home():
     <img class="hero__photo" src="/assets/malcolm-gordon-320.jpg" alt="Mal Gordon" width="112" height="112">
     <h1 class="tagline">{headline}</h1>
     <p class="hero__lead fade-in">Every product I've launched, newest first, each with a launch post. Games, tools and simulators from Perth, Western Australia.</p>
+    <button class="hero__toggle fade-in" type="button" aria-expanded="false" aria-controls="hero-tiles">Show the numbers</button>
+  </div>
+  <div class="hero__tiles" id="hero-tiles" hidden>
+    <div class="tile tile--lime" style="--t:0"><span class="tile__num" data-count="{TOTAL}">{TOTAL}</span><span class="tile__label">Products launched<br>since {first_month}</span></div>
+    <div class="tile" style="--t:1"><span class="tile__num">{counter('$10M+')}</span><span class="tile__label">Media spend managed</span></div>
+    <div class="tile" style="--t:2"><span class="tile__num">{counter('$100M+')}</span><span class="tile__label">Revenue generated</span></div>
   </div>
   <figure class="reel">
     <video class="reel__video" src="/assets/showreel.mp4" poster="/assets/showreel-poster.jpg" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="Promo: Mal Gordon, growth marketer and product builder, with the numbers and footage of his launches"></video>

@@ -137,29 +137,61 @@
     reel.addEventListener('play', function once() { ga('showreel_play'); reel.removeEventListener('play', once); });
   }
 
-  // Counters: count up from zero on page load, then bump
-  document.querySelectorAll('[data-count]').forEach(function (el, i) {
+  // Counters: count up from zero, then bump (and burst dollars for $ counters)
+  function runCounter(el, i) {
     var target = parseInt(el.getAttribute('data-count'), 10) || 0;
     var pre = el.getAttribute('data-prefix') || '', suf = el.getAttribute('data-suffix') || '';
     var fmt = function (n) { return pre + n.toLocaleString('en-AU') + suf; };
+    var run = (el._countRun || 0) + 1;
+    el._countRun = run;
+    el.classList.remove('bump');
     if (reduce) { el.textContent = fmt(target); return; }
     el.style.display = 'inline-block';
     el.textContent = fmt(0);
     var money = pre === '$';
     var start = null, delay = 450 + i * 120, dur = 1300, lastSpawn = 0;
     function step(now) {
+      if (el._countRun !== run) return;
       if (start === null) start = now + delay;
       var p = Math.max(0, Math.min(1, (now - start) / dur));
       el.textContent = fmt(Math.round(target * (1 - Math.pow(1 - p, 3))));
       if (money && p > 0 && p < 1 && now - lastSpawn > 70) { lastSpawn = now; spawnDollar(el, false); }
       if (p < 1) requestAnimationFrame(step);
       else {
+        void el.offsetWidth;
         el.classList.add('bump');
         if (money) for (var k = 0; k < 16; k++) spawnDollar(el, true);
       }
     }
     requestAnimationFrame(step);
-  });
+  }
+  function runCounters(scope) {
+    var i = 0;
+    scope.querySelectorAll('[data-count]').forEach(function (el) {
+      if (el.closest('[hidden]')) return;
+      runCounter(el, i++);
+    });
+  }
+  runCounters(document);
+
+  // Homepage counters: hidden by default, toggled by the hero button; replay all animations on show
+  var tileToggle = document.querySelector('.hero__toggle');
+  var tileBox = document.getElementById('hero-tiles');
+  if (tileToggle && tileBox) {
+    var hero = tileBox.closest('.hero');
+    tileToggle.addEventListener('click', function () {
+      var show = tileBox.hidden;
+      tileBox.hidden = !show;
+      if (hero) hero.classList.toggle('hero--tiles', show);
+      tileToggle.setAttribute('aria-expanded', String(show));
+      tileToggle.textContent = show ? 'Hide the numbers' : 'Show the numbers';
+      if (show) {
+        tileBox.querySelectorAll('[data-count]').forEach(function (el) { el.textContent = (el.getAttribute('data-prefix') || '') + '0' + (el.getAttribute('data-suffix') || ''); });
+        runCounters(tileBox);
+      }
+      ga(show ? 'hero_numbers_show' : 'hero_numbers_hide');
+    });
+  }
 
   // Feed rows animate in as they scroll into view
   var rows = document.querySelectorAll('.launch');
