@@ -1070,5 +1070,24 @@
   "p30_day": 17,
   "post": "Classic Joysticks 3D is a browser toy for anyone who wore out a joystick on a C64, Atari or Amiga.\n\nPick from five classics: the Atari CX40, Competition Pro 5000, Wico Command Control, QuickShot II and Konix Speedking. Drag the stick in eight directions, press fire and switch on autofire. A port monitor lights up each pin as you move, and a test screen counts your shots.\n\nSpin each one around to see it from every side. It works with touch, mouse or keyboard (arrow keys, space to fire, F for autofire, 1 to 5 to switch sticks).\n\nHave a waggle at https://joystick.malgordon.com/",
   "number": 39
+ },
+ {
+  "slug": "malgordon-rebuild",
+  "name": "malgordon.com rebuild",
+  "date": "2026-12-15",
+  "url": "https://malgordon.com/",
+  "categories": [
+   "Web",
+   "Creative tools"
+  ],
+  "pitch": "My personal site, rebuilt: every product I've launched in one place, newest first, each with its launch post.",
+  "description": "My personal site, rebuilt: every product I've launched in one place, newest first, each with its launch post.",
+  "outcomes": [],
+  "skills": [],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/malgordon-rebuild.jpg",
+  "p30_day": 23,
+  "post": "malgordon.com is my personal site, rebuilt: one place to see everything I've shipped, for anyone curious about what I make or looking to work with me.\n\n- Every product, newest first. 40 launches since July 2026: games, tools and simulators from Perth, WA. Each one has a short description, category tags and its own launch post.\n- Filter by category. The products page uses the same categories as 30 Products 30 Days, so a game, a Christmas toy or an AI tool is one tap away.\n- Latest on the blog. The newest launch posts sit on the home page, with an RSS feed if you'd rather follow along there.\n- Work with me. Need a tool, dashboard or microsite? There's a short brief form to get started.\n\nThe old site was a trading-ledger portfolio that couldn't keep up with a product a day, so I rebuilt it in a brighter Launch Pad style that grows with the list.\n\nHave a look at https://malgordon.com/",
+  "number": 40
  }
 ]

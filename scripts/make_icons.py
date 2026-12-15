@@ -109,6 +109,9 @@ G['malspace'] = ('blue', f'<rect x="22" y="26" width="76" height="66" rx="6" fil
 # 37 Classic Joysticks 3D: joystick
 G['classicjoysticks3d'] = ('orange', f'<path d="M28 76h64l-4 18H32z" fill="{INK}"/><rect x="26" y="70" width="68" height="14" rx="5" fill="{W}" {S4}/><path d="M60 70V40" {S}/><circle cx="60" cy="34" r="11" fill="{PAL["yellow"]}" {S4}/><circle cx="82" cy="66" r="5" fill="{PAL["orange"]}" {S4}/>')
 
+# 40 malgordon.com rebuild: browser window with a grid of product tiles and a launch arrow
+G['malgordon-rebuild'] = ('lime', f'<rect x="22" y="26" width="76" height="68" rx="8" fill="{W}" {S4}/><path d="M22 42h76" {S4}/><circle cx="31" cy="34" r="3" fill="{INK}"/><circle cx="41" cy="34" r="3" fill="{INK}"/><rect x="31" y="51" width="16" height="14" rx="3" fill="{PAL["orange"]}" {S4}/><rect x="52" y="51" width="16" height="14" rx="3" fill="{PAL["blue"]}" {S4}/><rect x="73" y="51" width="16" height="14" rx="3" fill="{PAL["pink"]}" {S4}/><rect x="31" y="71" width="16" height="14" rx="3" fill="{PAL["yellow"]}" {S4}/><rect x="52" y="71" width="16" height="14" rx="3" fill="{PAL["sky"]}" {S4}/><rect x="73" y="71" width="16" height="14" rx="3" fill="{PAL["orange"]}" {S4}/>')
+
 
 def main(out):
     os.makedirs(out, exist_ok=True)
