@@ -118,35 +118,15 @@
     pre.src = src;
   }
 
-  // Icon tiles: on hover, tiny copies of the icon shoot out in all directions
-  function iconSpark(icon, i, count) {
-    var r = icon.getBoundingClientRect();
-    var size = 14 + Math.random() * 12;
-    var t = document.createElement('img');
-    t.src = icon.currentSrc || icon.src;
-    t.alt = '';
-    t.setAttribute('aria-hidden', 'true');
-    t.style.cssText = 'position:fixed;left:' + (r.left + r.width / 2) + 'px;top:' + (r.top + r.height / 2) +
-      'px;width:' + size + 'px;height:' + size + 'px;border-radius:4px;pointer-events:none;z-index:9999;will-change:transform,opacity;';
-    document.body.appendChild(t);
-    var ang = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.5;
-    var dist = r.width * 0.6 + 50 + Math.random() * 90;
-    var dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist;
-    var spin = (Math.random() - 0.5) * 540;
-    var a = t.animate([
-      { transform: 'translate(-50%,-50%) scale(.3) rotate(0deg)', opacity: 0 },
-      { transform: 'translate(calc(-50% + ' + dx * 0.35 + 'px),calc(-50% + ' + dy * 0.35 + 'px)) scale(1) rotate(' + spin * 0.3 + 'deg)', opacity: 1, offset: 0.2 },
-      { transform: 'translate(calc(-50% + ' + dx + 'px),calc(-50% + ' + dy + 'px)) scale(.5) rotate(' + spin + 'deg)', opacity: 0 }
-    ], { duration: 700 + Math.random() * 400, easing: 'cubic-bezier(.15,.7,.35,1)' });
-    a.onfinish = function () { t.remove(); };
-  }
+  // Icon tiles: on hover, the same burst as a launch post opening
   if (!reduce && document.body.animate && window.matchMedia('(hover: hover)').matches) {
     document.querySelectorAll('.launch__icon, .product-hero__icon').forEach(function (icon) {
       var timer = null;
       icon.addEventListener('mouseenter', function () {
-        for (var k = 0; k < 12; k++) iconSpark(icon, k, 12);
+        var src = icon.currentSrc || icon.src;
+        for (var k = 0; k < 14; k++) launchTile(icon, src, k);
         clearInterval(timer);
-        timer = setInterval(function () { iconSpark(icon, Math.random() * 12, 12); }, 120);
+        timer = setInterval(function () { launchTile(icon, src, Math.random() * 14); }, 90);
       });
       icon.addEventListener('mouseleave', function () { clearInterval(timer); timer = null; });
     });
