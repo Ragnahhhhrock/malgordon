@@ -112,6 +112,11 @@ G['classicjoysticks3d'] = ('orange', f'<path d="M28 76h64l-4 18H32z" fill="{INK}
 # 40 malgordon.com rebuild: browser window with a grid of product tiles and a launch arrow
 G['malgordon-rebuild'] = ('lime', f'<rect x="22" y="26" width="76" height="68" rx="8" fill="{W}" {S4}/><path d="M22 42h76" {S4}/><circle cx="31" cy="34" r="3" fill="{INK}"/><circle cx="41" cy="34" r="3" fill="{INK}"/><rect x="31" y="51" width="16" height="14" rx="3" fill="{PAL["orange"]}" {S4}/><rect x="52" y="51" width="16" height="14" rx="3" fill="{PAL["blue"]}" {S4}/><rect x="73" y="51" width="16" height="14" rx="3" fill="{PAL["pink"]}" {S4}/><rect x="31" y="71" width="16" height="14" rx="3" fill="{PAL["yellow"]}" {S4}/><rect x="52" y="71" width="16" height="14" rx="3" fill="{PAL["sky"]}" {S4}/><rect x="73" y="71" width="16" height="14" rx="3" fill="{PAL["orange"]}" {S4}/>')
 
+# 41 Handbrake Hero: rally car sliding through a hairpin with a checkered flag
+G['handbrakehero'] = ('yellow', f'<path d="M30 96c0-30 12-46 30-46s30-16 30-30" fill="none" {S} stroke-dasharray="2 12"/><g transform="rotate(-20 56 70)"><path d="M32 74l6-14h32l8 14z" fill="{PAL["orange"]}" {S4}/><rect x="26" y="72" width="60" height="14" rx="5" fill="{W}" {S4}/><circle cx="40" cy="88" r="7" fill="{INK}"/><circle cx="72" cy="88" r="7" fill="{INK}"/></g><path d="M84 22v28" {S4}/><rect x="84" y="22" width="18" height="12" fill="{W}" {S4}/><rect x="84" y="22" width="9" height="6" fill="{INK}"/><rect x="93" y="28" width="9" height="6" fill="{INK}"/>')
+# 42 PopCard: open card with a pop-up star
+G['popcard'] = ('pink', f'<path d="M18 86l42-14 42 14-42 14z" fill="{W}" {S4}/><path d="M60 72v28" {S4}/><path d="M44 80V56h32v24" fill="{PAL["sky"]}" {S4}/><path d="M60 22l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="{PAL["yellow"]}" {S4}/>')
+
 
 def main(out):
     os.makedirs(out, exist_ok=True)
