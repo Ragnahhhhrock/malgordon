@@ -361,17 +361,38 @@ ALL_CATS = ['Games', 'Puzzles', 'Christmas', 'Video', 'Photos', 'Creative tools'
 
 def build_products_index():
     used = [c for c in ALL_CATS if any(c in p['categories'] for p in products)]
-    btns = '<button type="button" class="pill" data-filter="all" aria-pressed="true">All</button>' + ''.join(
-        f'<button type="button" class="pill" data-filter="{slugify_cat(c)}" aria-pressed="false">{e(c)}</button>' for c in used)
-    body = f'''<section class="page-hero page-hero--lime">
-  <h1>Products</h1>
-  <p><span data-filter-count>{TOTAL}</span> products, newest first. Filter by category using the same categories as 30 Products 30 Days.</p>
+    views = [(None, None)] + [(c, slugify_cat(c)) for c in used]
+    for cat, slug in views:
+        def pill(label, s, href):
+            cur = ' aria-current="page"' if s == (slug or 'all') else ''
+            return f'<a class="pill" href="{href}" data-filter="{s}"{cur}>{e(label)}</a>'
+        btns = pill('All', 'all', '/products/') + ''.join(pill(c, slugify_cat(c), f'/products/{slugify_cat(c)}/') for c in used)
+        rows = ''
+        shown = 0
+        for p in newest:
+            row = launch_row(p)
+            if cat and cat not in p['categories']:
+                row = row.replace('<a class="launch"', '<a class="launch" hidden', 1)
+            else:
+                shown += 1
+            rows += row
+        if cat:
+            path, title = f'/products/{slug}/', f'{cat} products — Mal Gordon'
+            h1 = f'{e(cat)} products'
+            desc = f'{shown} {cat.lower()} products launched by Mal Gordon, newest first.'
+        else:
+            path, title = '/products/', 'Products — Mal Gordon'
+            h1 = 'Products'
+            desc = f'All {TOTAL} products launched by Mal Gordon, newest first, filterable by category.'
+        body = f'''<section class="page-hero page-hero--lime">
+  <h1 data-filter-title>{h1}</h1>
+  <p><span data-filter-count>{shown}</span> products, newest first. Filter by category using the same categories as 30 Products 30 Days.</p>
 </section>
 <div class="section">
-  <div class="filters" data-filters role="group" aria-label="Filter by category">{btns}</div>
-  <div class="feed">{''.join(launch_row(p) for p in newest)}</div>
+  <nav class="filters" data-filters aria-label="Filter by category">{btns}</nav>
+  <div class="feed">{rows}</div>
 </div>'''
-    page('/products/', 'Products — Mal Gordon', f'All {TOTAL} products launched by Mal Gordon, newest first, filterable by category.', body, active='/products/')
+        page(path, title, desc, body, active='/products/')
 
 
 def app_category(p):

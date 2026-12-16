@@ -163,8 +163,8 @@ main { display: block; padding: 40px 0 0; }
 
 /* Filters */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-.filters button { color: var(--ink); font-size: 13px; min-height: 40px; padding: 7px 14px; }
-.filters button[aria-pressed="true"] { background: var(--orange); }
+.filters .pill { color: var(--ink); font-size: 13px; min-height: 40px; padding: 7px 14px; text-decoration: none; }
+.filters .pill[aria-current="page"] { background: var(--orange); }
 
 /* Post / product cards grid */
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }

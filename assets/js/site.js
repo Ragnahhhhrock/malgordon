@@ -305,16 +305,18 @@
     }, { passive: true });
   }
 
-  // Category filter on /products/
+  // Category filter on /products/ — each category has its own URL (/products/<category>/)
   var filters = document.querySelector('[data-filters]');
   if (filters) {
     var items = document.querySelectorAll('[data-cats]');
     var count = document.querySelector('[data-filter-count]');
-    filters.addEventListener('click', function (e) {
-      var btn = e.target.closest('button[data-filter]');
-      if (!btn) return;
-      var f = btn.getAttribute('data-filter');
-      filters.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+    var heading = document.querySelector('[data-filter-title]');
+    var applyFilter = function (f) {
+      var link = filters.querySelector('a[data-filter="' + f + '"]') || filters.querySelector('a[data-filter="all"]');
+      f = link.getAttribute('data-filter');
+      filters.querySelectorAll('a[data-filter]').forEach(function (a) {
+        if (a === link) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      });
       var shown = 0;
       items.forEach(function (it) {
         var ok = f === 'all' || (' ' + it.getAttribute('data-cats') + ' ').indexOf(' ' + f + ' ') !== -1;
@@ -322,7 +324,22 @@
         if (ok) shown++;
       });
       if (count) count.textContent = shown;
+      var label = link.textContent.trim();
+      if (heading) heading.textContent = f === 'all' ? 'Products' : label + ' products';
+      document.title = (f === 'all' ? 'Products' : label + ' products') + ' — Mal Gordon';
+    };
+    filters.addEventListener('click', function (e) {
+      var a = e.target.closest('a[data-filter]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      var f = a.getAttribute('data-filter');
+      if (a.pathname !== location.pathname) history.pushState({ filter: f }, '', a.pathname);
+      applyFilter(f);
       ga('product_filter', { category: f });
+    });
+    window.addEventListener('popstate', function () {
+      var m = location.pathname.match(/^\/products\/([^\/]+)\/?$/);
+      applyFilter(m ? m[1] : 'all');
     });
   }
 
