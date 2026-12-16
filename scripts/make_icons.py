@@ -116,6 +116,8 @@ G['malgordon-rebuild'] = ('lime', f'<rect x="22" y="26" width="76" height="68" r
 G['handbrakehero'] = ('yellow', f'<path d="M30 96c0-30 12-46 30-46s30-16 30-30" fill="none" {S} stroke-dasharray="2 12"/><g transform="rotate(-20 56 70)"><path d="M32 74l6-14h32l8 14z" fill="{PAL["orange"]}" {S4}/><rect x="26" y="72" width="60" height="14" rx="5" fill="{W}" {S4}/><circle cx="40" cy="88" r="7" fill="{INK}"/><circle cx="72" cy="88" r="7" fill="{INK}"/></g><path d="M84 22v28" {S4}/><rect x="84" y="22" width="18" height="12" fill="{W}" {S4}/><rect x="84" y="22" width="9" height="6" fill="{INK}"/><rect x="93" y="28" width="9" height="6" fill="{INK}"/>')
 # 42 PopCard: open card with a pop-up star
 G['popcard'] = ('pink', f'<path d="M18 86l42-14 42 14-42 14z" fill="{W}" {S4}/><path d="M60 72v28" {S4}/><path d="M44 80V56h32v24" fill="{PAL["sky"]}" {S4}/><path d="M60 22l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="{PAL["yellow"]}" {S4}/>')
+# 43 Doodle Duel: sketchpad with a doodled house and a pencil
+G['doodleduel'] = ('lime', f'<rect x="20" y="24" width="64" height="76" rx="6" fill="{W}" {S4}/><path d="M30 24v-6M44 24v-6M58 24v-6M72 24v-6" {S4}/><path d="M34 82V62l18-14 18 14v20z" fill="none" {S}/><path d="M48 82v-10h8v10" fill="none" {S4}/><g transform="rotate(35 88 70)"><rect x="80" y="40" width="16" height="50" fill="{PAL["orange"]}" {S4}/><path d="M80 90l8 14 8-14z" fill="{PAL["yellow"]}" {S4}/><path d="M86 100l2 4 2-4" fill="{INK}"/></g>')
 
 
 def main(out):

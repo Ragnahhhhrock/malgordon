@@ -175,5 +175,18 @@
   ],
   "pitch": "Design a pop-out greeting card by chatting, preview it in 3D, then print it at home.",
   "body": "PopCard is a web tool for anyone who wants to make a pop-out greeting card at home.\n\nDescribe the card in a chat, or start from a template like get well, Christmas or thank you, then edit the wording. A 3D preview shows the card opening so you can check the fold and the pop-out rise before you print.\n\nWhen you are happy, download a print-ready A4 PDF. It has the card art, the pop-up pieces with cut and fold lines, and a step-by-step guide. Assembly takes about 20 minutes with scissors and a glue stick, and card stock gives the best result.\n\nMake one at https://popcard.30products30days.com/"
+ },
+ {
+  "day": 20,
+  "slug": "doodleduel",
+  "name": "Doodle Duel",
+  "date": "2026-12-17",
+  "url": "https://doodleduel.me/",
+  "categories": [
+   "Games",
+   "Mobile first"
+  ],
+  "pitch": "Pictionary against the computer: it draws, you guess, then you draw and it guesses.",
+  "body": "Doodle Duel is a Pictionary-style drawing game for anyone who wants a quick round on their phone, played against the computer.\n\nIn one mode the computer sketches a picture stroke by stroke and you type your guess before the countdown runs out. In the other you get a word, sketch it, and the computer tries to guess. A game is six rounds of 50 seconds each, and the faster you guess correctly, the more points you score.\n\nIt has a sketchbook look and is built for mobile screens. No download, no sign-up.\n\nPlay it at https://doodleduel.me/"
  }
 ]

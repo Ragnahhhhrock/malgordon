@@ -7,6 +7,13 @@
   <description>Every product Mal Gordon launches, with a launch post for each.</description>
   <language>en-au</language>
   <item>
+    <title>Launching Doodle Duel</title>
+    <link>https://malgordon.com/blog/launching-doodleduel/</link>
+    <guid>https://malgordon.com/blog/launching-doodleduel/</guid>
+    <pubDate>Thu, 17 Dec 2026 18:00:00 +0800</pubDate>
+    <description>Pictionary against the computer: it draws, you guess, then you draw and it guesses.</description>
+  </item>
+  <item>
     <title>Launching PopCard</title>
     <link>https://malgordon.com/blog/launching-popcard/</link>
     <guid>https://malgordon.com/blog/launching-popcard/</guid>
