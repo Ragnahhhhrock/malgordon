@@ -140,7 +140,8 @@ def head(title, desc, path, og='/assets/og/home.png', jsonld=None, extra='', noi
 <script>document.documentElement.classList.add('js')</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>
-{ld}{extra}</head>
+{ld}{extra}<script defer src="https://sea.marcusholmes.me/s.js" data-t="3x9ug3q5"></script>
+</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 '''
