@@ -281,6 +281,11 @@ def stat_html(v, l, ic, col, i=0):
     return f'<div class="stat stat--{col}" style="--t:{i}"><span class="stat__icon">{svg}</span><b>{counter(v)}</b><span class="stat__label">{l}</span></div>'
 
 
+# Words cycled in the tagline after "I build, launch and sell ..." (first word is the static one)
+ROTATING_WORDS = ['products', 'games', 'puzzles', 'productivity apps', 'creative tools', 'health apps',
+                  'finance apps', 'music apps', 'social apps', 'simulators', 'AI tools', 'browser toys']
+
+
 def build_home():
     pages = math.ceil(TOTAL / PER_PAGE)
     first_month = d(products[0]['date']).strftime('%B %Y')
@@ -289,7 +294,8 @@ def build_home():
     parts = []
     for i, (w, kind) in enumerate(hl):
         if kind == 'end':
-            inner = f'<span class="hu">{e(w)}</span>.'
+            words = '|'.join(ROTATING_WORDS)
+            inner = f'<span class="hu"><span class="hrot" data-words="{e(words)}"><span class="hrot__w">{e(w)}</span></span></span>.'
         elif kind:
             col, v = kind.split(',')
             inner = f'<span class="hv hv--{col}" style="--v:{v}">{e(w)}</span>' + (',' if w == 'build' else '')

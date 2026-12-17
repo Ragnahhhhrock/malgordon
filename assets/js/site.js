@@ -1,6 +1,40 @@
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Tagline: cycle the word after "I build, launch and sell" once the intro animation finishes
+  (function () {
+    var box = document.querySelector('.tagline .hrot');
+    if (!box || reduce || !box.animate) return;
+    var words = (box.getAttribute('data-words') || '').split('|').filter(Boolean);
+    if (words.length < 2) return;
+    var idx = 0;
+    var cur = box.querySelector('.hrot__w');
+    var ease = 'cubic-bezier(.3, 1.3, .5, 1)';
+    function swap() {
+      idx = (idx + 1) % words.length;
+      var next = document.createElement('span');
+      next.className = 'hrot__w hrot__w--in';
+      next.textContent = words[idx];
+      box.style.width = box.offsetWidth + 'px';
+      box.appendChild(next);
+      var w = next.offsetWidth;
+      // Shrink long phrases (e.g. "productivity apps") so they stay on one line on narrow screens
+      var avail = box.closest('.tagline').clientWidth * 0.9;
+      if (w > avail) { next.style.fontSize = (avail / w) + 'em'; w = next.offsetWidth; }
+      requestAnimationFrame(function () { box.style.width = w + 'px'; });
+      cur.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-110%) rotate(-4deg)', opacity: 0 }], { duration: 380, easing: 'ease-in', fill: 'forwards' });
+      var a = next.animate([{ transform: 'translateY(110%) rotate(4deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 480, easing: ease, delay: 120, fill: 'backwards' });
+      var old = cur;
+      a.onfinish = function () {
+        old.remove();
+        next.classList.remove('hrot__w--in');
+        box.style.width = '';
+      };
+      cur = next;
+    }
+    setTimeout(function () { swap(); setInterval(swap, 1700); }, 2600);
+  })();
+
   function ga(name, params) {
     if (typeof gtag === 'function') gtag('event', name, params || {});
   }
