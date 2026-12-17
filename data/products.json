@@ -1146,5 +1146,24 @@
   "p30_day": 20,
   "post": "Doodle Duel is a Pictionary-style drawing game for anyone who wants a quick round on their phone, played against the computer.\n\nIn one mode the computer sketches a picture stroke by stroke and you type your guess before the countdown runs out. In the other you get a word, sketch it, and the computer tries to guess. A game is six rounds of 50 seconds each, and the faster you guess correctly, the more points you score.\n\nIt has a sketchbook look and is built for mobile screens. No download, no sign-up.\n\nPlay it at https://doodleduel.me/",
   "number": 43
+ },
+ {
+  "slug": "tiltrally",
+  "name": "Tilt Rally",
+  "date": "2026-12-18",
+  "url": "https://tiltrally.com/",
+  "categories": [
+   "Games",
+   "Mobile first"
+  ],
+  "pitch": "Slide a toy rally car through hairpins, gravel and ice in a tilt-shift miniature world.",
+  "description": "Slide a toy rally car through hairpins, gravel and ice in a tilt-shift miniature world.",
+  "outcomes": [],
+  "skills": [],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/tiltrally.jpg",
+  "p30_day": 21,
+  "post": "Tilt Rally is a tiny isometric rally game for anyone who wants a quick race in the browser, on phone or desktop.\n\nYou race the clock and five rival cars through a tilt-shift miniature world. Follow the pace-note arrows and hit checkpoints to earn more time, and watch for gravel, ice and hairpins. Roads get twistier and rivals get faster as the levels rise. The scenery changes, day turns to night, and the weather moves between clear, cloudy, rainy and snowy. A high score table tracks the best drivers.\n\nOn touch, hold the left or right button to steer and hold both to brake. On desktop, use the arrow keys or A and D to steer and Space to brake. No download, no sign-up.\n\nPlay it at https://tiltrally.com/",
+  "number": 44
  }
 ]

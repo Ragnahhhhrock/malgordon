@@ -119,6 +119,9 @@ G['popcard'] = ('pink', f'<path d="M18 86l42-14 42 14-42 14z" fill="{W}" {S4}/><
 # 43 Doodle Duel: sketchpad with a doodled house and a pencil
 G['doodleduel'] = ('lime', f'<rect x="20" y="24" width="64" height="76" rx="6" fill="{W}" {S4}/><path d="M30 24v-6M44 24v-6M58 24v-6M72 24v-6" {S4}/><path d="M34 82V62l18-14 18 14v20z" fill="none" {S}/><path d="M48 82v-10h8v10" fill="none" {S4}/><g transform="rotate(35 88 70)"><rect x="80" y="40" width="16" height="50" fill="{PAL["orange"]}" {S4}/><path d="M80 90l8 14 8-14z" fill="{PAL["yellow"]}" {S4}/><path d="M86 100l2 4 2-4" fill="{INK}"/></g>')
 
+# 44 Tilt Rally: isometric toy rally car on a hairpin road with a checkpoint flag
+G['tiltrally'] = ('mint', f'<path d="M24 92c20 0 40-8 40-22s-28-12-28-28 24-20 52-20" fill="none" stroke="{PAL["yellow"]}" stroke-width="16" stroke-linecap="round"/><path d="M24 92c20 0 40-8 40-22s-28-12-28-28 24-20 52-20" fill="none" {S4} stroke-dasharray="3 9"/><g transform="rotate(-25 66 72)"><rect x="48" y="62" width="38" height="18" rx="5" fill="{PAL["orange"]}" {S4}/><path d="M56 62l4-8h16l4 8" fill="{W}" {S4}/><circle cx="57" cy="82" r="5" fill="{INK}"/><circle cx="79" cy="82" r="5" fill="{INK}"/></g><path d="M92 46V20" {S4}/><path d="M92 20h14v10H92z" fill="{W}" {S4}/><path d="M92 20h7v5h-7zM99 25h7v5h-7z" fill="{INK}"/>')
+
 
 def main(out):
     os.makedirs(out, exist_ok=True)
