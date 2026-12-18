@@ -122,6 +122,8 @@ G['doodleduel'] = ('lime', f'<rect x="20" y="24" width="64" height="76" rx="6" f
 # 44 Tilt Rally: isometric toy rally car on a hairpin road with a checkpoint flag
 G['tiltrally'] = ('mint', f'<path d="M24 92c20 0 40-8 40-22s-28-12-28-28 24-20 52-20" fill="none" stroke="{PAL["yellow"]}" stroke-width="16" stroke-linecap="round"/><path d="M24 92c20 0 40-8 40-22s-28-12-28-28 24-20 52-20" fill="none" {S4} stroke-dasharray="3 9"/><g transform="rotate(-25 66 72)"><rect x="48" y="62" width="38" height="18" rx="5" fill="{PAL["orange"]}" {S4}/><path d="M56 62l4-8h16l4 8" fill="{W}" {S4}/><circle cx="57" cy="82" r="5" fill="{INK}"/><circle cx="79" cy="82" r="5" fill="{INK}"/></g><path d="M92 46V20" {S4}/><path d="M92 20h14v10H92z" fill="{W}" {S4}/><path d="M92 20h7v5h-7zM99 25h7v5h-7z" fill="{INK}"/>')
 
+# 45 Sugar Brick Road: open mouth with teeth eating a pink sugar brick off a conveyor
+G['sugarbrickroad'] = ('pink', f'<rect x="14" y="88" width="92" height="12" rx="6" fill="{W}" {S4}/><circle cx="26" cy="94" r="3" fill="{INK}"/><circle cx="46" cy="94" r="3" fill="{INK}"/><circle cx="66" cy="94" r="3" fill="{INK}"/><circle cx="86" cy="94" r="3" fill="{INK}"/><rect x="18" y="64" width="30" height="22" rx="4" fill="{PAL["yellow"]}" {S4}/><path d="M25 71h6M37 71h4M30 79h6" {S4}/><path d="M76 50L52 38A28 28 0 1 1 52 62Z" fill="{PAL["orange"]}" {S4}/><path d="M56 41l4 6 4-4M56 59l4-6 4 4" fill="{W}" {S4}/><circle cx="82" cy="34" r="4" fill="{INK}"/>')
 
 def main(out):
     os.makedirs(out, exist_ok=True)

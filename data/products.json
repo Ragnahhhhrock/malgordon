@@ -1165,5 +1165,24 @@
   "p30_day": 21,
   "post": "Tilt Rally is a tiny isometric rally game for anyone who wants a quick race in the browser, on phone or desktop.\n\nYou race the clock and five rival cars through a tilt-shift miniature world. Follow the pace-note arrows and hit checkpoints to earn more time, and watch for gravel, ice and hairpins. Roads get twistier and rivals get faster as the levels rise. The scenery changes, day turns to night, and the weather moves between clear, cloudy, rainy and snowy. A high score table tracks the best drivers.\n\nOn touch, hold the left or right button to steer and hold both to brake. On desktop, use the arrow keys or A and D to steer and Space to brake. No download, no sign-up.\n\nPlay it at https://tiltrally.com/",
   "number": 44
+ },
+ {
+  "slug": "sugarbrickroad",
+  "name": "Sugar Brick Road",
+  "date": "2026-12-19",
+  "url": "https://sugarbrickroad.com/",
+  "categories": [
+   "Games",
+   "Mobile first"
+  ],
+  "pitch": "Eat the sugar bricks with your face. A phone game you steer by turning your head and opening your mouth.",
+  "description": "Eat the sugar bricks with your face. A phone game you steer by turning your head and opening your mouth.",
+  "outcomes": [],
+  "skills": [],
+  "role": "2026 — Present · Founder",
+  "screenshot": "assets/projects/sugarbrickroad.jpg",
+  "p30_day": 22,
+  "post": "Sugar Brick Road is a browser game for your phone where your face is the controller. It is for anyone who wants a quick, silly arcade game with no download.\n\nCandy dispensers drop sugar bricks onto up to three conveyors. Turn your head left, centre or right, then open your mouth to eat them. Miss one and you lose a tooth. Later levels add more conveyors, golden bricks and sour bricks.\n\nNo camera? Tap controls work too. The camera feed stays on your phone: nothing is recorded or uploaded.\n\nPlay it at https://sugarbrickroad.com/",
+  "number": 45
  }
 ]
