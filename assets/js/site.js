@@ -1,7 +1,7 @@
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Tagline: cycle the word after "I build, launch and sell" once the intro animation finishes
+  // Tagline: cycle the word after "I build, launch and sell/grow" once the intro animation finishes
   (function () {
     var box = document.querySelector('.tagline .hrot');
     if (!box || reduce || !box.animate) return;
@@ -33,6 +33,29 @@
       cur = next;
     }
     setTimeout(function () { swap(); setInterval(swap, 1700); }, 2600);
+  })();
+
+  // Tagline: alternate the highlighted verb between "sell" and "grow"
+  (function () {
+    var el = document.querySelector('.tagline .hswap');
+    if (!el || reduce || !el.animate) return;
+    var words = (el.getAttribute('data-words') || '').split('|').filter(Boolean);
+    if (words.length < 2) return;
+    // Fix the width to the widest word so the pink box doesn't jump
+    var w = 0;
+    words.forEach(function (t) { el.textContent = t; w = Math.max(w, el.offsetWidth); });
+    el.textContent = words[0];
+    el.style.minWidth = w + 'px';
+    var idx = 0;
+    function flip() {
+      idx = (idx + 1) % words.length;
+      var out = el.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-60%) scaleY(.4)', opacity: 0 }], { duration: 220, easing: 'ease-in' });
+      out.onfinish = function () {
+        el.textContent = words[idx];
+        el.animate([{ transform: 'translateY(60%) scaleY(.4)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.3, 1.4, .5, 1)' });
+      };
+    }
+    setTimeout(function () { flip(); setInterval(flip, 3400); }, 3400);
   })();
 
   function ga(name, params) {

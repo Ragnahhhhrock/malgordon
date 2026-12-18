@@ -321,6 +321,8 @@ figure.shot { margin: 0 0 24px; }
 .tagline .hv--pink { --hv-bg: var(--pink); --hv-rot: -1.5deg; }
 .tagline .hu { position: relative; display: inline-block; }
 .tagline .hu::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.14em; height: .22em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6 Q10 1 20 5 T39 4' fill='none' stroke='%23111' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") left center / 100% 100% no-repeat; }
+/* "sell" / "grow" alternating verb — cycled by site.js */
+.tagline .hswap { display: inline-block; text-align: center; }
 /* Rotating noun after "sell" — cycled by site.js */
 .tagline .hrot { position: relative; display: inline-block; vertical-align: bottom; overflow: hidden; white-space: nowrap; padding-bottom: .04em; transition: width .45s cubic-bezier(.3, 1.2, .5, 1); }
 .tagline .hrot__w { display: inline-block; }
