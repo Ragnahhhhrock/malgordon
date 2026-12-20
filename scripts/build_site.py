@@ -214,7 +214,7 @@ def launch_row(p):
 </a>'''
 
 
-def launch_card(p, i=0):
+def launch_card(p, i=0, hidden=False):
     """Home page card (30 Products 30 Days layout): autoplaying launch clip (or screenshot) on top,
     icon badge + title, pitch, category tags and launch date underneath."""
     href = f'/products/{p["slug"]}/'
@@ -227,7 +227,9 @@ def launch_card(p, i=0):
     else:
         media = f'<img class="lcard__shot" src="/{p["screenshot"]}" alt="" width="1200" height="630" loading="lazy">'
         cls = ''
-    return f'''<li><article class="lcard" style="--n:{i % 3}">
+    cats = ' '.join(slugify_cat(c) for c in p['categories'])
+    hid = ' hidden' if hidden else ''
+    return f'''<li data-cats="{cats}"{hid}><article class="lcard" style="--n:{i % 3}">
   <div class="lcard__mediawrap">
     <a class="lcard__media{cls}" href="{href}" tabindex="-1" aria-hidden="true">{media}</a>
     <span class="lcard__no">#{p["number"]}</span>
@@ -408,15 +410,14 @@ def build_products_index():
             cur = ' aria-current="page"' if s == (slug or 'all') else ''
             return f'<a class="pill" href="{href}" data-filter="{s}"{cur}>{e(label)}</a>'
         btns = pill('All', 'all', '/products/') + ''.join(pill(c, slugify_cat(c), f'/products/{slugify_cat(c)}/') for c in used)
-        rows = ''
+        cards = []
         shown = 0
         for p in newest:
-            row = launch_row(p)
-            if cat and cat not in p['categories']:
-                row = row.replace('<a class="launch"', '<a class="launch" hidden', 1)
-            else:
+            hide = bool(cat and cat not in p['categories'])
+            if not hide:
                 shown += 1
-            rows += row
+            cards.append(launch_card(p, shown - 1 if not hide else 0, hidden=hide))
+        grid = '<ul class="lgrid lgrid--products">' + '\n'.join(cards) + '</ul>'
         if cat:
             path, title = f'/products/{slug}/', f'{cat} products — Mal Gordon'
             h1 = f'{e(cat)} products'
@@ -431,7 +432,7 @@ def build_products_index():
 </section>
 <div class="section">
   <nav class="filters" data-filters aria-label="Filter by category">{btns}</nav>
-  <div class="feed">{rows}</div>
+  {grid}
 </div>'''
         page(path, title, desc, body, active='/products/')
 

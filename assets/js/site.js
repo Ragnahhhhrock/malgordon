@@ -414,7 +414,11 @@
       items.forEach(function (it) {
         var ok = f === 'all' || (' ' + it.getAttribute('data-cats') + ' ').indexOf(' ' + f + ' ') !== -1;
         it.hidden = !ok;
-        if (ok) shown++;
+        if (ok) {
+          var card = it.querySelector('.lcard');
+          if (card) card.style.setProperty('--n', shown % 3);
+          shown++;
+        }
       });
       if (count) count.textContent = shown;
       var label = link.textContent.trim();
@@ -442,6 +446,8 @@
     if (!a) return;
     if (a.classList.contains('launch')) {
       ga('project_card_click', { project_name: (a.querySelector('.launch__title') || a).textContent.trim() });
+    } else if (a.closest('.lcard')) {
+      ga('project_card_click', { project_name: a.closest('.lcard').querySelector('.lcard__title').textContent.trim() });
     } else if (a.hasAttribute('data-outbound')) {
       ga('outbound_project_click', { project_name: a.getAttribute('data-outbound'), destination_url: a.href });
     } else if (a.closest('.social-row')) {

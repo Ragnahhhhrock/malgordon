@@ -434,6 +434,8 @@ figure.shot { margin: 0 0 24px; }
 /* ---------- Home launch grid: 3 cards across with autoplaying launch clips (30 Products 30 Days layout) ---------- */
 .lgrid { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
 .lgrid > li { display: flex; min-width: 0; }
+.lgrid > li[hidden] { display: none; }
+.lgrid--products { margin-top: 0; }
 .lcard { display: flex; flex-direction: column; width: 100%; overflow: hidden; background: var(--white); border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow); transition: transform .12s, box-shadow .12s; }
 .lcard:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
 .lcard__mediawrap { position: relative; flex: none; aspect-ratio: 16 / 9; border-bottom: var(--border); background: var(--p30-navy); }
