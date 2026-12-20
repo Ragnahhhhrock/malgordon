@@ -466,3 +466,7 @@ figure.shot { margin: 0 0 24px; }
   .js .lcard.in .lcard__badge { animation: icon-pop .5s cubic-bezier(.2, .9, .3, 1.3) forwards; animation-delay: calc(var(--n, 0) * 80ms + 200ms); }
 }
 @media (prefers-reduced-motion: reduce) { .lcard, .lcard:hover { transition: none; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  /* Let the hover tilt win over the finished pop-in animation */
+  .js .lcard.in .lcard__badge-link:hover .lcard__badge { animation: none; opacity: 1; transform: rotate(-4deg) scale(1.06); }
+}
