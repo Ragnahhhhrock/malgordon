@@ -264,6 +264,42 @@
     });
   }
 
+  // Home launch grid: cards rise in as they scroll into view; each launch clip loads and autoplays (muted loop)
+  // only while on screen. Phones get the portrait recording, wider screens the 16:9 desktop recording.
+  // Under reduced motion the clips stay on their poster frame.
+  var lcards = document.querySelectorAll('.lcard');
+  if (lcards.length) {
+    if ('IntersectionObserver' in window && !reduce) {
+      var lio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); lio.unobserve(x.target); } });
+      }, { rootMargin: '0px 0px -40px 0px', threshold: 0.1 });
+      lcards.forEach(function (c) { lio.observe(c); });
+    } else {
+      lcards.forEach(function (c) { c.classList.add('in'); });
+    }
+    var tall = window.matchMedia('(max-width: 600px)').matches;
+    var clips = document.querySelectorAll('.lcard__video');
+    clips.forEach(function (v) {
+      var src = v.getAttribute(tall ? 'data-tall' : 'data-wide');
+      v.poster = v.getAttribute(tall ? 'data-tall-poster' : 'data-wide-poster');
+      v.width = tall ? 360 : 960; v.height = tall ? 640 : 540;
+      if (tall) v.closest('.lcard__mediawrap').classList.add('is-tall');
+      v.dataset.src = src;
+    });
+    if (!reduce && 'IntersectionObserver' in window) {
+      var vio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (x) {
+          var v = x.target;
+          if (x.isIntersecting) {
+            if (!v.getAttribute('src')) { v.src = v.dataset.src; v.preload = 'auto'; }
+            var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+          } else if (!v.paused) v.pause();
+        });
+      }, { threshold: 0.35, rootMargin: '200px 0px' });
+      clips.forEach(function (v) { vio.observe(v); });
+    }
+  }
+
   // Feed rows animate in as they scroll into view
   var rows = document.querySelectorAll('.launch');
   if ('IntersectionObserver' in window && !reduce) {

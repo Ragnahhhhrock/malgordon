@@ -430,3 +430,39 @@ figure.shot { margin: 0 0 24px; }
 @keyframes og-shimmer { from { background-position: 100% 0, 0 0; } to { background-position: -50% 0, 0 0; } }
 @keyframes og-shine { 0% { opacity: 1; background-position: 120% 0; } 100% { opacity: 1; background-position: -120% 0; } }
 .og-frame.is-error { background: #ECE7DC; }
+
+/* ---------- Home launch grid: 3 cards across with autoplaying launch clips (30 Products 30 Days layout) ---------- */
+.lgrid { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+.lgrid > li { display: flex; min-width: 0; }
+.lcard { display: flex; flex-direction: column; width: 100%; overflow: hidden; background: var(--white); border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow); transition: transform .12s, box-shadow .12s; }
+.lcard:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+.lcard__mediawrap { position: relative; flex: none; aspect-ratio: 16 / 9; border-bottom: var(--border); background: var(--p30-navy); }
+.lcard__media { display: block; width: 100%; height: 100%; }
+.lcard__video, .lcard__shot { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.lcard__no { position: absolute; top: 10px; left: 10px; z-index: 2; padding: 5px 11px; font: 700 12px/1 var(--body); letter-spacing: .08em; background: var(--p30-yellow); color: var(--ink); border: var(--border); border-radius: 999px; box-shadow: 2px 2px 0 var(--ink); pointer-events: none; }
+.lcard__body { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 0 18px 18px; }
+.lcard__head { display: flex; align-items: flex-end; gap: 12px; min-width: 0; }
+.lcard__badge-link { flex: none; display: block; border-radius: 12px; }
+.lcard__badge { position: relative; z-index: 1; display: block; width: 52px; height: 52px; margin-top: -26px; background: var(--white); border: var(--border); border-radius: 12px; box-shadow: 3px 3px 0 var(--ink); object-fit: cover; transition: transform .12s, box-shadow .12s; }
+.lcard__badge-link:hover .lcard__badge { transform: rotate(-4deg) scale(1.06); }
+.lcard__title { flex: 1 1 auto; min-width: 0; margin: 0; padding-top: 10px; font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1.15; overflow-wrap: anywhere; }
+.lcard__title a { color: var(--ink); }
+.lcard__title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.lcard__pitch { margin: 0; font-size: 15px; line-height: 1.45; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.lcard__foot { margin-top: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 4px; }
+.lcard__date { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 900px) { .lgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
+@media (max-width: 600px) {
+  .lgrid { grid-template-columns: 1fr; gap: 20px; margin-top: 28px; }
+  .lcard__mediawrap.is-tall { aspect-ratio: 4 / 5; }
+  .lcard__mediawrap.is-tall .lcard__video { object-position: center 40%; }
+  .lcard__body { padding: 0 16px 16px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .lcard { opacity: 0; transform: translateY(28px) scale(.98); transition: opacity .5s ease-out, transform .55s cubic-bezier(.2, .9, .3, 1.15), box-shadow .12s; transition-delay: calc(var(--n, 0) * 80ms); }
+  .js .lcard.in { opacity: 1; transform: none; }
+  .js .lcard.in:hover { transform: translate(-2px, -2px); transition-delay: 0s; }
+  .js .lcard .lcard__badge { opacity: 0; transform: scale(.6) rotate(-8deg); }
+  .js .lcard.in .lcard__badge { animation: icon-pop .5s cubic-bezier(.2, .9, .3, 1.3) forwards; animation-delay: calc(var(--n, 0) * 80ms + 200ms); }
+}
+@media (prefers-reduced-motion: reduce) { .lcard, .lcard:hover { transition: none; transform: none; } }

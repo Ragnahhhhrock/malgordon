@@ -2,6 +2,8 @@
 
 **Status (14 Dec 2026):** built and live in the Launch Pad direction. Rebuild with `python3 scripts/build_brand_assets.py && python3 scripts/build_site.py` after editing `data/products.json`.
 
+**Home grid (20 Dec 2026):** the home page and `/page/N/` list launches as cards, 3 across (2 on tablets, 1 on phones), 12 per page, newest top-left. Each card autoplays its muted launch clip while on screen. Clips live in `assets/launch-clips/` (960x540 desktop) and `assets/launch-clips/tall/` (360x640 phone), copied from the 30 Products 30 Days repo `launch-clips/desktop/` and `launch-clips/`, and are mapped by product slug in `data/launch-clips.json`. Products with no clip show their screenshot.
+
 _Drafted 14 Dec 2026. Design directions: A — The Ledger Feed, B — Launch Pad, C — The Index (design canvas)._
 
 ## Goals

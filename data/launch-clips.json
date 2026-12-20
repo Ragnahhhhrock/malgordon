@@ -1,0 +1,164 @@
+{
+ "_note": "Launch clip per product, keyed by slug. Muted 6-7s loops screen-recorded from the real product, reused from the 30 Products 30 Days repo (launch-clips/). wide = 960x540 desktop recording, tall = 360x640 phone recording. Home page cards play them while in view.",
+ "adventcalendarcreator": {
+  "wide": "/assets/launch-clips/adventcalendarcreator.mp4",
+  "wide_poster": "/assets/launch-clips/adventcalendarcreator.jpg",
+  "tall": "/assets/launch-clips/tall/adventcalendarcreator.mp4",
+  "tall_poster": "/assets/launch-clips/tall/adventcalendarcreator.jpg",
+  "alt": "Advent calendar creator in use: opening advent calendar doors to reveal decorated photos"
+ },
+ "baublesmash": {
+  "wide": "/assets/launch-clips/baublesmash.mp4",
+  "wide_poster": "/assets/launch-clips/baublesmash.jpg",
+  "tall": "/assets/launch-clips/tall/baublesmash.mp4",
+  "tall_poster": "/assets/launch-clips/tall/baublesmash.jpg",
+  "alt": "Bauble Smash gameplay: golden baubles smashed on the tree as the game reaches level 3"
+ },
+ "mybirthdayvideo": {
+  "wide": "/assets/launch-clips/mybirthdayvideo.mp4",
+  "wide_poster": "/assets/launch-clips/mybirthdayvideo.jpg",
+  "tall": "/assets/launch-clips/tall/mybirthdayvideo.mp4",
+  "tall_poster": "/assets/launch-clips/tall/mybirthdayvideo.jpg",
+  "alt": "My Birthday Video in use: typing a name and age, then the confetti birthday video plays"
+ },
+ "jingleflip": {
+  "wide": "/assets/launch-clips/jingleflip.mp4",
+  "wide_poster": "/assets/launch-clips/jingleflip.jpg",
+  "tall": "/assets/launch-clips/tall/jingleflip.mp4",
+  "tall_poster": "/assets/launch-clips/tall/jingleflip.jpg",
+  "alt": "Jingle Flip gameplay: a flipper shot up the table completes the Wrap the Presents mission for 100,000"
+ },
+ "autocue": {
+  "wide": "/assets/launch-clips/autocue.mp4",
+  "wide_poster": "/assets/launch-clips/autocue.jpg",
+  "tall": "/assets/launch-clips/tall/autocue.mp4",
+  "tall_poster": "/assets/launch-clips/tall/autocue.jpg",
+  "alt": "Autocue in use: the live teleprompter demo scrolling a script"
+ },
+ "bubblebauble": {
+  "wide": "/assets/launch-clips/bubblebauble.mp4",
+  "wide_poster": "/assets/launch-clips/bubblebauble.jpg",
+  "tall": "/assets/launch-clips/tall/bubblebauble.mp4",
+  "tall_poster": "/assets/launch-clips/tall/bubblebauble.jpg",
+  "alt": "Bubble Bauble in use: firing baubles to pop matching clusters on level 1"
+ },
+ "30products30days": {
+  "wide": "/assets/launch-clips/30products30days.mp4",
+  "wide_poster": "/assets/launch-clips/30products30days.jpg",
+  "tall": "/assets/launch-clips/tall/30products30days.mp4",
+  "tall_poster": "/assets/launch-clips/tall/30products30days.jpg",
+  "alt": "30 Products 30 Days in use: scrolling the home page launch list"
+ },
+ "santaputt": {
+  "wide": "/assets/launch-clips/santaputt.mp4",
+  "wide_poster": "/assets/launch-clips/santaputt.jpg",
+  "tall": "/assets/launch-clips/tall/santaputt.mp4",
+  "tall_poster": "/assets/launch-clips/tall/santaputt.jpg",
+  "alt": "Santa Putt gameplay: a putt across the ice rink past the spinning candy cane for a hole in one"
+ },
+ "readmyspread": {
+  "wide": "/assets/launch-clips/readmyspread.mp4",
+  "wide_poster": "/assets/launch-clips/readmyspread.jpg",
+  "tall": "/assets/launch-clips/tall/readmyspread.mp4",
+  "tall_poster": "/assets/launch-clips/tall/readmyspread.jpg",
+  "alt": "Read My Spread in use: the home page, demo video and how it works"
+ },
+ "freoport": {
+  "wide": "/assets/launch-clips/freoport.mp4",
+  "wide_poster": "/assets/launch-clips/freoport.jpg",
+  "tall": "/assets/launch-clips/tall/freoport.mp4",
+  "tall_poster": "/assets/launch-clips/tall/freoport.jpg",
+  "alt": "Freoport in use: the 3D night view of Fremantle Port"
+ },
+ "kickflipcity": {
+  "wide": "/assets/launch-clips/kickflipcity.mp4",
+  "wide_poster": "/assets/launch-clips/kickflipcity.jpg",
+  "tall": "/assets/launch-clips/tall/kickflipcity.mp4",
+  "tall_poster": "/assets/launch-clips/tall/kickflipcity.jpg",
+  "alt": "Kickflip City in use: skating the streets, landing tricks for cash, then a bail"
+ },
+ "breakdancehero": {
+  "wide": "/assets/launch-clips/breakdancehero.mp4",
+  "wide_poster": "/assets/launch-clips/breakdancehero.jpg",
+  "tall": "/assets/launch-clips/tall/breakdancehero.mp4",
+  "tall_poster": "/assets/launch-clips/tall/breakdancehero.jpg",
+  "alt": "Breakdance Hero in use: hitting arrows to the beat as the b-boy dances"
+ },
+ "shaperush": {
+  "wide": "/assets/launch-clips/shaperush.mp4",
+  "wide_poster": "/assets/launch-clips/shaperush.jpg",
+  "tall": "/assets/launch-clips/tall/shaperush.mp4",
+  "tall_poster": "/assets/launch-clips/tall/shaperush.jpg",
+  "alt": "Shape Rush in use: drawing the falling shape cards before they land"
+ },
+ "dreamanalyser": {
+  "wide": "/assets/launch-clips/dreamanalyser.mp4",
+  "wide_poster": "/assets/launch-clips/dreamanalyser.jpg",
+  "tall": "/assets/launch-clips/tall/dreamanalyser.mp4",
+  "tall_poster": "/assets/launch-clips/tall/dreamanalyser.jpg",
+  "alt": "Dream Analyser in use: the dream entry screen and how it works"
+ },
+ "shaperecall": {
+  "wide": "/assets/launch-clips/shaperecall.mp4",
+  "wide_poster": "/assets/launch-clips/shaperecall.jpg",
+  "tall": "/assets/launch-clips/tall/shaperecall.mp4",
+  "tall_poster": "/assets/launch-clips/tall/shaperecall.jpg",
+  "alt": "Shape Recall in use: memorising a shape, then drawing it from memory"
+ },
+ "updaterequired": {
+  "wide": "/assets/launch-clips/updaterequired.mp4",
+  "wide_poster": "/assets/launch-clips/updaterequired.jpg",
+  "tall": "/assets/launch-clips/tall/updaterequired.mp4",
+  "tall_poster": "/assets/launch-clips/tall/updaterequired.jpg",
+  "alt": "Update Required in use: the PC boots and demands updates before you can check your balance"
+ },
+ "classicjoysticks3d": {
+  "wide": "/assets/launch-clips/classicjoysticks3d.mp4",
+  "wide_poster": "/assets/launch-clips/classicjoysticks3d.jpg",
+  "tall": "/assets/launch-clips/tall/classicjoysticks3d.mp4",
+  "tall_poster": "/assets/launch-clips/tall/classicjoysticks3d.jpg",
+  "alt": "Classic Joysticks 3D in use: waggling a 3D Atari joystick"
+ },
+ "handbrakehero": {
+  "wide": "/assets/launch-clips/handbrakehero.mp4",
+  "wide_poster": "/assets/launch-clips/handbrakehero.jpg",
+  "tall": "/assets/launch-clips/tall/handbrakehero.mp4",
+  "tall_poster": "/assets/launch-clips/tall/handbrakehero.jpg",
+  "alt": "Handbrake Hero in use: the countdown, then racing down the desert stage"
+ },
+ "popcard": {
+  "wide": "/assets/launch-clips/popcard.mp4",
+  "wide_poster": "/assets/launch-clips/popcard.jpg",
+  "tall": "/assets/launch-clips/tall/popcard.mp4",
+  "tall_poster": "/assets/launch-clips/tall/popcard.jpg",
+  "alt": "PopCard in use: describing a card and watching the designer build it"
+ },
+ "doodleduel": {
+  "wide": "/assets/launch-clips/doodleduel.mp4",
+  "wide_poster": "/assets/launch-clips/doodleduel.jpg",
+  "tall": "/assets/launch-clips/tall/doodleduel.mp4",
+  "tall_poster": "/assets/launch-clips/tall/doodleduel.jpg",
+  "alt": "Doodle Duel in use: the computer sketching a drawing for you to guess"
+ },
+ "tiltrally": {
+  "wide": "/assets/launch-clips/tiltrally.mp4",
+  "wide_poster": "/assets/launch-clips/tiltrally.jpg",
+  "tall": "/assets/launch-clips/tall/tiltrally.mp4",
+  "tall_poster": "/assets/launch-clips/tall/tiltrally.jpg",
+  "alt": "Tilt Rally in use: racing the toy rally car through the course"
+ },
+ "sugarbrickroad": {
+  "wide": "/assets/launch-clips/sugarbrickroad.mp4",
+  "wide_poster": "/assets/launch-clips/sugarbrickroad.jpg",
+  "tall": "/assets/launch-clips/tall/sugarbrickroad.mp4",
+  "tall_poster": "/assets/launch-clips/tall/sugarbrickroad.jpg",
+  "alt": "Sugar Brick Road in use: the warm-up lane, eating sugar bricks"
+ },
+ "malgordon-rebuild": {
+  "wide": "/assets/launch-clips/malgordon-rebuild.mp4",
+  "wide_poster": "/assets/launch-clips/malgordon-rebuild.jpg",
+  "tall": "/assets/launch-clips/tall/malgordon-rebuild.mp4",
+  "tall_poster": "/assets/launch-clips/tall/malgordon-rebuild.jpg",
+  "alt": "malgordon.com in use: scrolling the home page past a 30 Products 30 Days banner to a list of launched games, newest first."
+ }
+}

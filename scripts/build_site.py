@@ -14,12 +14,13 @@ import shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://malgordon.com'
 GA_ID = 'G-63TCCBKFQD'
-PER_PAGE = 10
+PER_PAGE = 12  # home grid is 3 cards across, so keep this a multiple of 3
 VERSION = dt.datetime.now().strftime('%Y%m%d%H%M')
 
 products = json.load(open(os.path.join(ROOT, 'data', 'products.json'), encoding='utf-8'))
 products.sort(key=lambda p: p['number'])
 newest = list(reversed(products))
+CLIPS = json.load(open(os.path.join(ROOT, 'data', 'launch-clips.json'), encoding='utf-8'))
 ventures = json.load(open(os.path.join(ROOT, 'data', 'ventures.json'), encoding='utf-8'))
 TOTAL = len(products)
 TODAY = dt.date.today()
@@ -213,6 +214,39 @@ def launch_row(p):
 </a>'''
 
 
+def launch_card(p, i=0):
+    """Home page card (30 Products 30 Days layout): autoplaying launch clip (or screenshot) on top,
+    icon badge + title, pitch, category tags and launch date underneath."""
+    href = f'/products/{p["slug"]}/'
+    c = CLIPS.get(p['slug'])
+    if c:
+        media = (f'<video class="lcard__video" muted loop playsinline preload="none" width="960" height="540" '
+                 f'poster="{c["wide_poster"]}" data-wide="{c["wide"]}" data-wide-poster="{c["wide_poster"]}" '
+                 f'data-tall="{c["tall"]}" data-tall-poster="{c["tall_poster"]}" aria-label="{e(c["alt"])}"></video>')
+        cls = ' lcard__media--clip'
+    else:
+        media = f'<img class="lcard__shot" src="/{p["screenshot"]}" alt="" width="1200" height="630" loading="lazy">'
+        cls = ''
+    return f'''<li><article class="lcard" style="--n:{i % 3}">
+  <div class="lcard__mediawrap">
+    <a class="lcard__media{cls}" href="{href}" tabindex="-1" aria-hidden="true">{media}</a>
+    <span class="lcard__no">#{p["number"]}</span>
+  </div>
+  <div class="lcard__body">
+    <div class="lcard__head">
+      <a class="lcard__badge-link" href="{href}" tabindex="-1" aria-hidden="true">{icon(p, 52, "lcard__badge")}</a>
+      <h3 class="lcard__title"><a href="{href}">{e(p["name"])}</a></h3>
+    </div>
+    <p class="lcard__pitch">{e(p["pitch"])}</p>
+    <div class="lcard__foot">{tags_html(p["categories"])}<time class="lcard__date" datetime="{p["date"]}">Launched {fmt_long(p["date"])}</time></div>
+  </div>
+</article></li>'''
+
+
+def card_grid(items):
+    return '<ul class="lgrid">' + '\n'.join(launch_card(p, i) for i, p in enumerate(items)) + '</ul>'
+
+
 def feed(items):
     out, last = [], None
     for p in items:
@@ -356,7 +390,7 @@ def build_home():
             path, title = f'/page/{n}/', f'Launches, page {n} — Mal Gordon'
             desc = f'Products #{items[0]["number"]} to #{items[-1]["number"]} by Mal Gordon, newest first.'
             ld = None
-        body = top + '\n' + feed(items) + '\n' + pager(n, pages) + tail
+        body = top + '\n' + card_grid(items) + '\n' + pager(n, pages) + tail
         page(path, title, desc, body, active='/' if n == 1 else None, jsonld=ld)
 
 
