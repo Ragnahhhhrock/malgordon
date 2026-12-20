@@ -1184,5 +1184,25 @@
   "p30_day": 22,
   "post": "Sugar Brick Road is a browser game for your phone where your face is the controller. It is for anyone who wants a quick, silly arcade game with no download.\n\nCandy dispensers drop sugar bricks onto up to three conveyors. Turn your head left, centre or right, then open your mouth to eat them. Miss one and you lose a tooth. Later levels add more conveyors, golden bricks and sour bricks.\n\nNo camera? Tap controls work too. The camera feed stays on your phone: nothing is recorded or uploaded.\n\nPlay it at https://sugarbrickroad.com/",
   "number": 45
+ },
+ {
+  "slug": "tablahero",
+  "name": "Tabla Hero",
+  "date": "2026-12-21",
+  "url": "https://tablahero.com/",
+  "categories": [
+   "Games",
+   "Music",
+   "Mobile first"
+  ],
+  "pitch": "A rhythm game for your phone that teaches you to play the Arabic goblet drum.",
+  "description": "A rhythm game for your phone that teaches you to play the Arabic goblet drum.",
+  "outcomes": [],
+  "skills": [],
+  "role": "2026 \u2014 Present \u00b7 Founder",
+  "screenshot": "assets/projects/tablahero.jpg",
+  "p30_day": 24,
+  "post": "Tabla Hero is a rhythm game for your phone. It is for anyone who has wanted to play the Arabic goblet drum, also called the tabla or darbuka.\n\nTap Doum, Tek and Ka as notes fall down three lanes onto a 3D drum, with guide hands showing where to strike. Learn seven traditional rhythms, unlocked one by one: Maqsum, Baladi, Saidi, Wahda, Malfuf, Ayoub and Fallahi. Difficulty adjusts as you play, finger rolls and circular sweeps earn bonus points, and belly dancers join in as your combo grows.\n\nPlay in English or Arabic and chase a spot on the worldwide high score table.\n\nPlay it at https://tablahero.com/",
+  "number": 46
  }
 ]
