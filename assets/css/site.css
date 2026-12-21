@@ -180,6 +180,7 @@ main { display: block; padding: 40px 0 0; }
 .entries { display: flex; flex-direction: column; gap: 28px; max-width: 760px; }
 .entry { padding: 24px; }
 .entry__head { display: flex; gap: 16px; align-items: flex-start; }
+.entry__badge-link { display: block; flex: none; }
 .entry__badge { width: 64px; height: 64px; flex: none; }
 .entry__meta { min-width: 0; }
 .entry__date { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--muted); margin: 10px 0 4px; }

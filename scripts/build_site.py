@@ -217,7 +217,7 @@ def launch_row(p):
 def launch_card(p, i=0, hidden=False):
     """Home page card (30 Products 30 Days layout): autoplaying launch clip (or screenshot) on top,
     icon badge + title, pitch, category tags and launch date underneath."""
-    href = f'/products/{p["slug"]}/'
+    href = f'/blog/{post_slug(p)}/'
     c = CLIPS.get(p['slug'])
     if c:
         media = (f'<video class="lcard__video" muted loop playsinline preload="none" width="960" height="540" '
@@ -231,7 +231,7 @@ def launch_card(p, i=0, hidden=False):
     hid = ' hidden' if hidden else ''
     return f'''<li data-cats="{cats}"{hid}><article class="lcard" style="--n:{i % 3}">
   <div class="lcard__mediawrap">
-    <a class="lcard__media{cls}" href="{href}" tabindex="-1" aria-hidden="true">{media}</a>
+    <a class="lcard__media{cls}" href="{e(p["url"])}" data-outbound="{e(p["name"])}" rel="noopener" tabindex="-1" aria-hidden="true">{media}</a>
     <span class="lcard__no">#{p["number"]}</span>
   </div>
   <div class="lcard__body">
@@ -563,14 +563,14 @@ def blog_entry(p):
     meta = ''.join(f'<span class="tag tag--{slugify_cat(c)}">{e(c)}</span>' for c in p['categories'])
     return f'''<article class="card entry reveal typed">
   <div class="entry__head">
-    <img class="entry__badge" src="/assets/icons/{p["slug"]}.png" alt="" width="64" height="64" loading="lazy">
+    <a class="entry__badge-link" href="{url}" tabindex="-1" aria-hidden="true"><img class="entry__badge" src="/assets/icons/{p["slug"]}.png" alt="" width="64" height="64" loading="lazy"></a>
     <div class="entry__meta">
       <div class="tags"><span class="tag tag--plain">Launch</span><span class="tag tag--plain">Product #{p["number"]}</span>{meta}</div>
       <time class="entry__date" datetime="{p["date"]}">{fmt_long(p["date"]).upper()}</time>
       <h2 class="entry__title"><a href="{url}">{typed("Launching " + p["name"])}</a></h2>
     </div>
   </div>
-  <a class="shot" href="{url}" tabindex="-1"><span class="og-frame"><img class="og-img" src="{launch_img(p)}" alt="" width="1200" height="630" loading="lazy" decoding="async"></span></a>
+  <a class="shot" href="{e(p["url"])}" data-outbound="{e(p["name"])}" rel="noopener" tabindex="-1" aria-hidden="true"><span class="og-frame"><img class="og-img" src="{launch_img(p)}" alt="" width="1200" height="630" loading="lazy" decoding="async"></span></a>
   <p class="entry__text">{e(excerpt(p))}</p>
   <a class="btn btn--orange" href="{url}">Read the launch post →</a>
 </article>'''
