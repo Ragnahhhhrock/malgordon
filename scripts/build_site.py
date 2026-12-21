@@ -95,7 +95,7 @@ def md(text):
 
 # ---------- layout ----------
 
-NAV = [('/', 'Home'), ('/products/', 'Products'), ('/blog/', 'Blog'), ('/about/', 'About'), ('/work-with-me/', 'Work with me'), ('/contact/', 'Contact')]
+NAV = [('/', 'Home'), ('/products/', 'Products'), ('/games/', 'Games'), ('/blog/', 'Blog'), ('/about/', 'About'), ('/work-with-me/', 'Work with me'), ('/contact/', 'Contact')]
 SOCIALS = [('https://x.com/malgordon/', 'X'), ('https://www.linkedin.com/in/malcolmgordon/', 'LinkedIn'), ('https://www.facebook.com/malcolm.gordon', 'Facebook'),
            ('https://www.instagram.com/malgordon/', 'Instagram'), ('https://www.tiktok.com/@mal_gordon', 'TikTok'), ('https://www.youtube.com/@MalcolmGordonliveshere', 'YouTube')]
 
@@ -156,7 +156,7 @@ def header(active):
     <a class="brand" href="/"><img src="/assets/malcolm-gordon-160.jpg" alt="" width="38" height="38">Mal Gordon</a>
     <nav class="site-nav" aria-label="Main">
       {links}
-      <a class="pill pill--malspace" href="/malspace/" title="MalSpace">MalSpace</a>
+      <a class="pill pill--malspace" href="/malspace/" title="MalSpace"{' aria-current="page"' if active == '/malspace/' else ''}>MalSpace</a>
     </nav>
   </div>
 </header>
@@ -170,7 +170,7 @@ def footer(scripts=''):
     <div>
       <div>© {TODAY.year} Malcolm Gordon · Perth, Western Australia</div>
       <nav class="foot-links" aria-label="Footer">
-        <a href="/products/">Products</a><a href="/blog/">Blog</a><a href="/feed.xml">RSS</a><a href="/privacy/">Privacy</a><a href="/malspace/">MalSpace</a>
+        <a href="/products/">Products</a><a href="/games/">Games</a><a href="/blog/">Blog</a><a href="/feed.xml">RSS</a><a href="/privacy/">Privacy</a><a href="/malspace/">MalSpace</a>
       </nav>
     </div>
     <a class="p30-badge" href="https://30products30days.com/?ref=badge" rel="noopener"><img src="/assets/logos/30p30d-launch-badge.svg" alt="" width="30" height="30">Part of 30 Products 30 Days</a>
@@ -435,6 +435,25 @@ def build_products_index():
   {grid}
 </div>'''
         page(path, title, desc, body, active='/products/')
+
+
+GAME_CATS = ('Games', 'Puzzles')
+
+
+def build_games():
+    items = [p for p in newest if any(c in p['categories'] for c in GAME_CATS)]
+    desc = f'{len(items)} browser games and puzzles launched by Mal Gordon, newest first.'
+    body = f'''<section class="page-hero page-hero--orange">
+  <h1>Games and puzzles</h1>
+  <p>{len(items)} browser games and puzzles, newest first. Most run on a phone with no install.</p>
+</section>
+<div class="section">
+  {card_grid(items)}
+</div>'''
+    jsonld = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Games and puzzles — Mal Gordon', 'url': SITE + '/games/',
+               'description': desc, 'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(items), 'itemListElement': [
+                   {'@type': 'ListItem', 'position': i + 1, 'url': f'{SITE}/products/{p["slug"]}/', 'name': p['name']} for i, p in enumerate(items)]}}]
+    page('/games/', 'Games and puzzles — Mal Gordon', desc, body, active='/games/', jsonld=jsonld)
 
 
 def app_category(p):
@@ -744,6 +763,13 @@ def build_misc():
 </div></main>
 ''' + footer()
     open(os.path.join(ROOT, '404.html'), 'w', encoding='utf-8').write(doc)
+    # MalSpace is hand-built; refresh the shared header between its markers
+    ms = os.path.join(ROOT, 'malspace', 'index.html')
+    src = open(ms, encoding='utf-8').read()
+    block = '<!-- site-header -->\n' + header('/malspace/') + '<!-- /site-header -->'
+    src = re.sub(r'<!-- site-header -->.*?<!-- /site-header -->', lambda m: block, src, flags=re.S)
+    src = re.sub(r'/assets/css/site\.css\?v=\d+', f'/assets/css/site.css?v={VERSION}', src)
+    open(ms, 'w', encoding='utf-8').write(src)
 
 
 # ---------- redirects, feeds ----------
@@ -809,7 +835,7 @@ def build_feeds():
 
 
 def clean_generated():
-    for d_ in ['page', 'products', 'blog', 'ventures', 'about', 'contact', 'work-with-me', 'privacy']:
+    for d_ in ['page', 'products', 'games', 'blog', 'ventures', 'about', 'contact', 'work-with-me', 'privacy']:
         shutil.rmtree(os.path.join(ROOT, d_), ignore_errors=True)
 
 
@@ -817,6 +843,7 @@ if __name__ == '__main__':
     clean_generated()
     build_home()
     build_products_index()
+    build_games()
     build_product_pages()
     build_blog()
     build_about()
