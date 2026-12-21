@@ -1223,5 +1223,43 @@
   "p30_day": null,
   "post": "Bellhop is a one-tap platform game that plays in your browser. It is for anyone who wants a short, calm adventure with no download.\n\nGuide Nori and Pip, a white swallow, up five floating stone cubes. The world rotates beneath your feet as you climb. Tap or press Space to jump, hold to reach higher, and tap again to let go of a rope as you swing across gaps. Ring the Sky Bell at the top of each cube to bring the flock home.\n\nIt is free, and it works on phones and desktops.\n\nPlay it at https://bellhop.30products30days.com/",
   "number": 47
+ },
+ {
+  "slug": "sketchbound",
+  "name": "Sketchbound",
+  "date": "2026-12-21",
+  "url": "https://sketchbound.30products30days.com/",
+  "categories": [
+   "Games",
+   "Mobile first"
+  ],
+  "pitch": "Help Quill, a paper rabbit, escape an unfinished sketchbook by following a paper plane through five hand-drawn worlds.",
+  "description": "A free browser platform game. Guide Quill, a paper rabbit, through five floating hand-drawn stages, following a paper plane out of an unfinished sketchbook.",
+  "outcomes": [],
+  "skills": [],
+  "role": "2026 \u2014 Present \u00b7 Founder",
+  "screenshot": "assets/projects/sketchbound.jpg",
+  "p30_day": null,
+  "post": "Sketchbound is a platform game that plays in your browser. It is for anyone who wants a short, gentle adventure with no download.\n\nQuill is a paper rabbit trapped in an unfinished sketchbook. Follow a paper plane through five hand-drawn worlds, each a floating stage that rotates as you climb, and find the way out of the book.\n\nIt is free, and it works on phones and desktops.\n\nPlay it at https://sketchbound.30products30days.com/",
+  "number": 48
+ },
+ {
+  "slug": "moonpaw",
+  "name": "Moonpaw",
+  "date": "2026-12-21",
+  "url": "https://moonpaw.30products30days.com/",
+  "categories": [
+   "Games",
+   "Mobile first"
+  ],
+  "pitch": "Help Ink, a black cat, rescue her five kittens by following a firefly through moonlit alleys and across floating rooftops.",
+  "description": "A free browser platform game. Guide Ink, a black cat, through five floating moonlit stages, swinging between rooftops to rescue her kittens.",
+  "outcomes": [],
+  "skills": [],
+  "role": "2026 \u2014 Present \u00b7 Founder",
+  "screenshot": "assets/projects/moonpaw.jpg",
+  "p30_day": null,
+  "post": "Moonpaw is a platform game that plays in your browser. It is for anyone who wants a short night-time adventure with no download.\n\nInk is a black cat whose five kittens are lost across the city. Follow a firefly through moonlit alleys and swing between floating rooftops to bring each kitten home.\n\nIt is free, and it works on phones and desktops.\n\nPlay it at https://moonpaw.30products30days.com/",
+  "number": 49
  }
 ]

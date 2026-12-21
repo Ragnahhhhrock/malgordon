@@ -128,6 +128,11 @@ G['tablahero'] = ('orange', f'<ellipse cx="60" cy="32" rx="26" ry="8" fill="{W}"
 # 47 Bellhop: golden bell on top of an isometric floating cube, with a small swallow
 G['bellhop'] = ('sky', f'<path d="M60 58l34 16v24L60 114 26 98V74z" fill="{W}" {S4}/><path d="M26 74l34 16 34-16M60 90v24" {S4}/><path d="M60 58l34 16-34 16-34-16z" fill="{PAL["lime"]}" {S4}/><path d="M60 22c-10 0-14 8-14 18v8h28v-8c0-10-4-18-14-18z" fill="{PAL["yellow"]}" {S4}/><path d="M42 48h36" {S4}/><circle cx="60" cy="54" r="4" fill="{INK}"/><path d="M60 22v-6" {S4}/><path d="M84 28l8 4 8-6-6 10" fill="none" {S4}/>')
 
+# 48 Sketchbound: paper rabbit beside an open sketchbook with a paper plane
+G['sketchbound'] = ('yellow', f'<path d="M18 92l42 8 42-8V40l-42 8-42-8z" fill="{W}" {S4}/><path d="M60 48v52" {S4}/><path d="M30 60c6-2 14-2 20 0M70 60c6-2 14-2 20 0M30 74c6-2 14-2 20 0" fill="none" stroke="{INK}" stroke-width="3" stroke-dasharray="4 5" stroke-linecap="round"/><path d="M74 78c0-8 6-12 10-12s8 4 8 10-4 8-9 8h-9z" fill="{W}" {S4}/><path d="M82 66l-3-16 6 2 2 14M88 66l3-14 5 4-4 12" fill="{W}" {S4}/><circle cx="87" cy="73" r="2.5" fill="{INK}"/><path d="M40 24l40 4-28 14z" fill="{PAL["sky"]}" {S4}/><path d="M52 42l4-10 24-4" fill="none" {S4}/>')
+# 49 Moonpaw: black cat silhouette on a rooftop under a crescent moon, with a firefly
+G['moonpaw'] = ('lilac', f'<path d="M36 18a18 18 0 1 0 14 28 14 14 0 1 1-14-28z" fill="{PAL["yellow"]}" {S4}/><path d="M14 100V84l20-12 20 12v16z" fill="{W}" {S4}/><path d="M54 100V76h52v24z" fill="{PAL["sky"]}" {S4}/><path d="M66 76c-2-10 2-18 8-20l-2-10 6 6h6l6-6-2 10c6 2 8 10 6 20z" fill="{INK}" {S4}/><path d="M92 70c8 0 10-6 8-12" fill="none" {S}/><circle cx="96" cy="36" r="5" fill="{PAL["lime"]}" {S4}/><path d="M92 26l2 4M102 28l-3 4" {S4}/>')
+
 def main(out):
     os.makedirs(out, exist_ok=True)
     try:
