@@ -177,7 +177,7 @@
 
   // Icon tiles: on hover, the same burst as a launch post opening
   if (!reduce && document.body.animate && window.matchMedia('(hover: hover)').matches) {
-    document.querySelectorAll('.launch__icon, .lcard__badge, .product-hero__icon').forEach(function (icon) {
+    document.querySelectorAll('.launch__icon, .lcard__badge, .entry__badge, .product-hero__icon').forEach(function (icon) {
       var timer = null;
       icon.addEventListener('mouseenter', function () {
         var src = icon.currentSrc || icon.src;

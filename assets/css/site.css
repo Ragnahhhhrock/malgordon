@@ -472,3 +472,9 @@ figure.shot { margin: 0 0 24px; }
   /* Let the hover tilt win over the finished pop-in animation */
   .js .lcard.in .lcard__badge-link:hover .lcard__badge { animation: none; opacity: 1; transform: rotate(-4deg) scale(1.06); }
 }
+/* Blog list badges: tilt on hover while the burst plays */
+.entry__badge { transition: transform .2s ease; }
+.entry__badge:hover { transform: rotate(-4deg) scale(1.06); }
+@media (prefers-reduced-motion: no-preference) {
+  .js .entry.reveal.is-in .entry__badge:hover { transform: rotate(-4deg) scale(1.06); transition-delay: 0s; transition-duration: .2s; }
+}
