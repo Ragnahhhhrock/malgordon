@@ -1261,5 +1261,44 @@
   "p30_day": null,
   "post": "Moonpaw is a platform game that plays in your browser. It is for anyone who wants a short night-time adventure with no download.\n\nInk is a black cat whose five kittens are lost across the city. Follow a firefly through moonlit alleys and swing between floating rooftops to bring each kitten home.\n\nIt is free, and it works on phones and desktops.\n\nPlay it at https://moonpaw.30products30days.com/",
   "number": 49
+ },
+ {
+  "slug": "sausagesizzlehero",
+  "name": "Sausage Sizzle Hero",
+  "date": "2026-12-21",
+  "url": "https://sausagesizzlehero.com/",
+  "categories": [
+   "Games",
+   "Web"
+  ],
+  "pitch": "Grab the tongs and feed the neighbourhood in a free Aussie BBQ game.",
+  "description": "A free browser BBQ game. Flip snags and serve a busy Saturday crowd across five modes, including Free cook and a Daily challenge.",
+  "outcomes": [],
+  "skills": [],
+  "role": "2026 \u2014 Present \u00b7 Founder",
+  "screenshot": "assets/projects/sausagesizzlehero.jpg",
+  "p30_day": null,
+  "post": "Sausage Sizzle Hero is a free BBQ game that plays in your browser. It is for anyone who has ever worked the tongs at a Saturday sausage sizzle.\n\nRun the stall, flip the snags before they burn, and keep the queue fed. There are five modes: a three-minute Saturday shift, Free cook, a Daily challenge, Endless rush and Community. Play the Arcade or Classic version.\n\nIt is free, with no download.\n\nPlay it at https://sausagesizzlehero.com/",
+  "number": 50
+ },
+ {
+  "slug": "brickmycat",
+  "name": "Brick My Cat",
+  "date": "2026-12-21",
+  "url": "https://brickmycat.com/",
+  "categories": [
+   "Physical",
+   "Creative tools",
+   "Photos"
+  ],
+  "pitch": "Turn a photo of your cat into a 38 cm brick portrait, with a build guide and parts list.",
+  "description": "Upload a cat photo and get a 48 \u00d7 48 stud brick portrait. Preview it free, then buy the build guide and parts list, or have every brick posted to you.",
+  "outcomes": [],
+  "skills": [],
+  "role": "2026 \u2014 Present \u00b7 Founder",
+  "screenshot": "assets/projects/brickmycat.jpg",
+  "p30_day": null,
+  "post": "Brick My Cat turns a photo of your cat into a brick portrait. It is for cat owners who want to build something they will actually put on the wall.\n\nUpload a photo and the site redraws your cat as a flat, cartoon-style avatar, then turns it into a 38 cm square portrait on a 48 \u00d7 48 stud grid. Approve the avatar and the brick preview before you pay. The preview is free.\n\nThe build guide and parts list cost $15 AUD, once. The PDF guide downloads instantly, and the parts list comes as a CSV and a BrickLink wanted list. You can also have every brick posted to you.\n\nTry it at https://brickmycat.com/",
+  "number": 51
  }
 ]
