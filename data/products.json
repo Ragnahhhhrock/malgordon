@@ -1300,5 +1300,25 @@
   "p30_day": null,
   "post": "Brick My Cat turns a photo of your cat into a brick portrait. It is for cat owners who want to build something they will actually put on the wall.\n\nUpload a photo and the site redraws your cat as a flat, cartoon-style avatar, then turns it into a 38 cm square portrait on a 48 \u00d7 48 stud grid. Approve the avatar and the brick preview before you pay. The preview is free.\n\nThe build guide and parts list cost $15 AUD, once. The PDF guide downloads instantly, and the parts list comes as a CSV and a BrickLink wanted list. You can also have every brick posted to you.\n\nTry it at https://brickmycat.com/",
   "number": 51
+ },
+ {
+  "slug": "howmanydrinks",
+  "name": "How Many Drinks",
+  "date": "2026-12-22",
+  "url": "https://howmanydrinks.com/",
+  "categories": [
+   "Productivity",
+   "AI",
+   "Mobile first"
+  ],
+  "pitch": "Stocktake a drinks fridge in one photo. Every can, bottle and carton counted and sorted in about 30 seconds.",
+  "description": "Stocktake a drinks fridge in one photo. Every can, bottle and carton counted and sorted in about 30 seconds.",
+  "outcomes": [],
+  "skills": [],
+  "role": "2026 \u2014 Present \u00b7 Founder",
+  "screenshot": "assets/projects/howmanydrinks.jpg",
+  "p30_day": 25,
+  "post": "How Many Drinks is a phone stocktake tool for anyone who counts drinks fridges by hand at the back of a bar, cafe or shop.\n\nOpen the fridge doors and take one photo per door; stacked cans and door racks count too. Anything it is not sure of is highlighted at the top, and you fix a number with one tap. Counts are saved by location with the change since your last count, ready to export as a CSV for your order sheet.\n\nIt is built one-handed, with big buttons along the bottom. There is no account, and photos are used only to count and are not stored.\n\nTry it on one fridge at https://howmanydrinks.com/",
+  "number": 52
  }
 ]

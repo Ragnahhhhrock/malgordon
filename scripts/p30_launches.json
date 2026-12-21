@@ -228,5 +228,19 @@
   ],
   "pitch": "A rhythm game for your phone that teaches you to play the Arabic goblet drum.",
   "body": "Tabla Hero is a rhythm game for your phone. It is for anyone who has wanted to play the Arabic goblet drum, also called the tabla or darbuka.\n\nTap Doum, Tek and Ka as notes fall down three lanes onto a 3D drum, with guide hands showing where to strike. Learn seven traditional rhythms, unlocked one by one: Maqsum, Baladi, Saidi, Wahda, Malfuf, Ayoub and Fallahi. Difficulty adjusts as you play, finger rolls and circular sweeps earn bonus points, and belly dancers join in as your combo grows.\n\nPlay in English or Arabic and chase a spot on the worldwide high score table.\n\nPlay it at https://tablahero.com/"
+ },
+ {
+  "day": 25,
+  "slug": "howmanydrinks",
+  "name": "How Many Drinks",
+  "date": "2026-12-22",
+  "url": "https://howmanydrinks.com/",
+  "categories": [
+   "Productivity",
+   "AI",
+   "Mobile first"
+  ],
+  "pitch": "Stocktake a drinks fridge in one photo. Every can, bottle and carton counted and sorted in about 30 seconds.",
+  "body": "How Many Drinks is a phone stocktake tool for anyone who counts drinks fridges by hand at the back of a bar, cafe or shop.\n\n- Scan: open the doors and take one photo per door. Stacked cans and door racks count too.\n- Check: anything it isn't sure of is highlighted at the top, and you fix a number with one tap.\n- Save and export: counts are saved by location with the change since your last count, ready to export as a CSV for your order sheet.\n\nIt's built one-handed, with big buttons along the bottom for when your other hand is holding the fridge door. There's no account, and photos are used only to count and aren't stored.\n\nNext stocktake, try one fridge with your phone: https://howmanydrinks.com/"
  }
 ]

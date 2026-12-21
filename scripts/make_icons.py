@@ -136,6 +136,8 @@ G['moonpaw'] = ('lilac', f'<path d="M36 18a18 18 0 1 0 14 28 14 14 0 1 1-14-28z"
 G['sausagesizzlehero'] = ('orange', f'<rect x="18" y="74" width="84" height="24" rx="6" fill="{INK}"/><path d="M28 80h64M28 92h64" stroke="{W}" stroke-width="4" stroke-linecap="round"/><path d="M30 60c0-8 6-10 12-10h36c6 0 12 2 12 10s-6 10-12 10H42c-6 0-12-2-12-10z" fill="{PAL["pink"]}" {S4}/><path d="M46 56l6 8M62 56l6 8" {S4}/><path d="M92 22L70 50M100 30L76 52" fill="none" stroke="{W}" stroke-width="10" stroke-linecap="round"/><path d="M92 22L70 50M100 30L76 52" fill="none" {S4}/>')
 # 51 Brick My Cat: cat face built from a brick plate with studs
 G['brickmycat'] = ('yellow', f'<path d="M26 98V44l10-20 16 16h16l16-16 10 20v54z" fill="{PAL["orange"]}" {S4}/>' + ''.join(f'<circle cx="{x}" cy="{y}" r="4" fill="none" stroke="{INK}" stroke-width="3"/>' for x in (40,60,80) for y in (86,)) + f'<rect x="38" y="54" width="12" height="12" fill="{INK}"/><rect x="70" y="54" width="12" height="12" fill="{INK}"/><path d="M54 70h12l-6 6z" fill="{INK}"/><path d="M26 74h68" {S4}/>')
+# 52 How Many Drinks: drinks fridge with cans and bottles, and a count badge
+G['howmanydrinks'] = ('sky', f'<rect x="24" y="16" width="56" height="88" rx="6" fill="{W}" {S4}/><path d="M24 46h56M24 76h56" {S4}/><rect x="32" y="28" width="10" height="16" rx="2" fill="{PAL["orange"]}" {S4}/><rect x="47" y="28" width="10" height="16" rx="2" fill="{PAL["lime"]}" {S4}/><rect x="62" y="28" width="10" height="16" rx="2" fill="{PAL["orange"]}" {S4}/><path d="M36 74V62l3-5v-3h4v3l3 5v12zM56 74V62l3-5v-3h4v3l3 5v12z" fill="{PAL["mint"]}" {S4}/><path d="M72 84v10" {S}/><circle cx="90" cy="34" r="18" fill="{PAL["yellow"]}" {S4}/>{txt("#",22,42,x=90)}')
 
 def main(out):
     os.makedirs(out, exist_ok=True)
