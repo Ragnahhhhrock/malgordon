@@ -125,6 +125,8 @@ G['tiltrally'] = ('mint', f'<path d="M24 92c20 0 40-8 40-22s-28-12-28-28 24-20 5
 # 45 Sugar Brick Road: open mouth with teeth eating a pink sugar brick off a conveyor
 G['sugarbrickroad'] = ('pink', f'<rect x="14" y="88" width="92" height="12" rx="6" fill="{W}" {S4}/><circle cx="26" cy="94" r="3" fill="{INK}"/><circle cx="46" cy="94" r="3" fill="{INK}"/><circle cx="66" cy="94" r="3" fill="{INK}"/><circle cx="86" cy="94" r="3" fill="{INK}"/><rect x="18" y="64" width="30" height="22" rx="4" fill="{PAL["yellow"]}" {S4}/><path d="M25 71h6M37 71h4M30 79h6" {S4}/><path d="M76 50L52 38A28 28 0 1 1 52 62Z" fill="{PAL["orange"]}" {S4}/><path d="M56 41l4 6 4-4M56 59l4-6 4 4" fill="{W}" {S4}/><circle cx="82" cy="34" r="4" fill="{INK}"/>')
 G['tablahero'] = ('orange', f'<ellipse cx="60" cy="32" rx="26" ry="8" fill="{W}" {S4}/><path d="M34 32c0 18 16 26 20 34l-6 26h24l-6-26c4-8 20-16 20-34" fill="{PAL["yellow"]}" {S4}/><path d="M40 46h40M50 66h20" {S4}/><path d="M48 92h24" {S4}/><circle cx="86" cy="20" r="5" fill="{INK}"/><path d="M91 20V8l8 3" {S4}/>')
+# 47 Bellhop: golden bell on top of an isometric floating cube, with a small swallow
+G['bellhop'] = ('sky', f'<path d="M60 58l34 16v24L60 114 26 98V74z" fill="{W}" {S4}/><path d="M26 74l34 16 34-16M60 90v24" {S4}/><path d="M60 58l34 16-34 16-34-16z" fill="{PAL["lime"]}" {S4}/><path d="M60 22c-10 0-14 8-14 18v8h28v-8c0-10-4-18-14-18z" fill="{PAL["yellow"]}" {S4}/><path d="M42 48h36" {S4}/><circle cx="60" cy="54" r="4" fill="{INK}"/><path d="M60 22v-6" {S4}/><path d="M84 28l8 4 8-6-6 10" fill="none" {S4}/>')
 
 def main(out):
     os.makedirs(out, exist_ok=True)

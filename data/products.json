@@ -10,9 +10,9 @@
    "Photos"
   ],
   "pitch": "AI computer vision judges your food photos against the strictest whole-foods standard on the internet.",
-  "description": "An independent, parody consumer app that puts every meal photo through an AI whole-foods judge — inspired by the strict, publicly posted diet rules of a well-known founder, with no involvement from or endorsement by that person.",
+  "description": "An independent, parody consumer app that puts every meal photo through an AI whole-foods judge \u2014 inspired by the strict, publicly posted diet rules of a well-known founder, with no involvement from or endorsement by that person.",
   "outcomes": [
-   "Shipped an AI computer-vision app that judges food photos against a strict whole-foods standard — snap a photo, get a pass/fail verdict.",
+   "Shipped an AI computer-vision app that judges food photos against a strict whole-foods standard \u2014 snap a photo, get a pass/fail verdict.",
    "Integrated a frontier vision-language model to reliably handle messy real-world photos: mixed plates, packaging, and drinks.",
    "Built conservative, explainable judging for ambiguous items (e.g. plain vs. flavoured yogurt), with every ruling accompanied by its reasoning.",
    "Positioned and launched as a free-to-try consumer app, clearly framed as an independent parody rather than an endorsed product."
@@ -27,7 +27,7 @@
    "Google Analytics",
    "Google Search Console"
   ],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/wouldpieteat.png",
   "p30_day": null,
   "post": null,
@@ -42,12 +42,12 @@
    "Games",
    "Web"
   ],
-  "pitch": "A browser-based F/A-18 carrier-ops flight simulator — catapult launches, dogfights, and night traps.",
-  "description": "A carrier-ops flight simulator built for the browser — catapult launches, dogfights and night traps across a roster of jets, playable on desktop and mobile.",
+  "pitch": "A browser-based F/A-18 carrier-ops flight simulator \u2014 catapult launches, dogfights, and night traps.",
+  "description": "A carrier-ops flight simulator built for the browser \u2014 catapult launches, dogfights and night traps across a roster of jets, playable on desktop and mobile.",
   "outcomes": [
    "Built a browser-based carrier-ops flight simulator spanning five aircraft: F/A-18 Hornet, F-14 Tomcat, F-16 Falcon, F-15 Eagle and A-10 Warthog.",
    "Designed dual control schemes: a mouse-stick flight model for desktop, and an automatic thumb-stick-plus-button-deck layout for phones and tablets.",
-   "Modelled carrier-specific mechanics — catapult launches, tailhook traps, and squadron-based aircraft unlocks.",
+   "Modelled carrier-specific mechanics \u2014 catapult launches, tailhook traps, and squadron-based aircraft unlocks.",
    "Shipped the surrounding product ecosystem: flight log, wallpapers & assets, in-game store, analytics, and dedicated social channels."
   ],
   "skills": [
@@ -60,7 +60,7 @@
    "Google Analytics",
    "Google Search Console"
   ],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/hornetbay.jpg",
   "p30_day": null,
   "post": null,
@@ -75,12 +75,12 @@
    "Productivity",
    "Photos"
   ],
-  "pitch": "Photo-first property inspection reports owners actually read — capture on site, score every room, share one scrollable link.",
-  "description": "Property inspections, in focus. Propcheq turns routine property inspections into photo-first reports owners actually read — capture photos on site, score every room, and share the finished report as one scrollable link.",
+  "pitch": "Photo-first property inspection reports owners actually read \u2014 capture on site, score every room, share one scrollable link.",
+  "description": "Property inspections, in focus. Propcheq turns routine property inspections into photo-first reports owners actually read \u2014 capture photos on site, score every room, and share the finished report as one scrollable link.",
   "outcomes": [
    "Shipped a photo-first property inspection app aimed at property managers and owners in the Australian rental market.",
    "Built an on-site capture flow that scores each room, rolling up into an overall property score.",
-   "Designed the final report as a single scrollable link, rather than a static PDF — built to actually be read, not filed away."
+   "Designed the final report as a single scrollable link, rather than a static PDF \u2014 built to actually be read, not filed away."
   ],
   "skills": [
    "Proptech",
@@ -90,7 +90,7 @@
    "Google Analytics",
    "Google Search Console"
   ],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/propcheq.jpg",
   "p30_day": null,
   "post": null,
@@ -104,11 +104,11 @@
   "categories": [
    "Web"
   ],
-  "pitch": "This site — every product I've launched, newest first, with a launch post for each.",
-  "description": "This site. A personal portfolio presented as a trading ledger — career history, current projects, skills, recommendations and contact in one place. Designed and built from scratch as a static site, hosted on GitHub Pages with Cloudflare DNS.",
+  "pitch": "This site \u2014 every product I've launched, newest first, with a launch post for each.",
+  "description": "This site. A personal portfolio presented as a trading ledger \u2014 career history, current projects, skills, recommendations and contact in one place. Designed and built from scratch as a static site, hosted on GitHub Pages with Cloudflare DNS.",
   "outcomes": [
-   "Designed a \"ledger\" visual system — trading-terminal typography, gold/teal accent coding and dark/light themes — documented in a reusable style guide.",
-   "Built a tabbed Career Ledger, Skills infographic, Recommendations, Volunteering and Qualifications sections from résumé and LinkedIn data.",
+   "Designed a \"ledger\" visual system \u2014 trading-terminal typography, gold/teal accent coding and dark/light themes \u2014 documented in a reusable style guide.",
+   "Built a tabbed Career Ledger, Skills infographic, Recommendations, Volunteering and Qualifications sections from r\u00e9sum\u00e9 and LinkedIn data.",
    "Showcases every current project with its own page, thumbnail and category tags, plus a dedicated Current Projects index.",
    "Integrated GA4 with custom event tracking, Search Console, a sitemap and per-page Open Graph and Twitter Card metadata.",
    "Includes MalSpace, a satirical circa-2005 MySpace-style profile page, and a Cloudflare Worker-backed contact form."
@@ -121,7 +121,7 @@
    "Google Analytics",
    "GitHub Pages"
   ],
-  "role": "2026 — Present · Designer & Developer",
+  "role": "2026 \u2014 Present \u00b7 Designer & Developer",
   "screenshot": "assets/projects/malgordon.png",
   "p30_day": null,
   "post": null,
@@ -135,13 +135,13 @@
   "categories": [
    "Finance"
   ],
-  "pitch": "Independent auditing tool for Australian homeowners — checks your bank's mortgage offset and interest calculations against what you were actually owed.",
-  "description": "Your bank does the calculating. We do the checking. Offsetcheck is an independent auditing tool for Australian homeowners — upload your mortgage/offset account statements and it recalculates daily interest and offset benefit right in your browser, flagging any gap between what your bank charged and what you should have owed.",
+  "pitch": "Independent auditing tool for Australian homeowners \u2014 checks your bank's mortgage offset and interest calculations against what you were actually owed.",
+  "description": "Your bank does the calculating. We do the checking. Offsetcheck is an independent auditing tool for Australian homeowners \u2014 upload your mortgage/offset account statements and it recalculates daily interest and offset benefit right in your browser, flagging any gap between what your bank charged and what you should have owed.",
   "outcomes": [
-   "Built a client-side interest and offset-benefit recalculation engine — statements are processed entirely in the browser, nothing is uploaded or stored on a server.",
+   "Built a client-side interest and offset-benefit recalculation engine \u2014 statements are processed entirely in the browser, nothing is uploaded or stored on a server.",
    "Reconstructed daily balance and offset benefit from raw bank statement data to independently verify the bank's own interest charges.",
    "Designed the audit to flag discrepancies between what was charged and what should have been owed, giving homeowners a concrete number to query with their bank.",
-   "Positioned around a simple promise — \"keeping the bankers honest\" — for a category (mortgage offset accounts) that almost nobody independently checks."
+   "Positioned around a simple promise \u2014 \"keeping the bankers honest\" \u2014 for a category (mortgage offset accounts) that almost nobody independently checks."
   ],
   "skills": [
    "Client-Side Data Processing",
@@ -153,7 +153,7 @@
    "Google Analytics",
    "Google Search Console"
   ],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/offsetcheck.png",
   "p30_day": null,
   "post": null,
@@ -167,10 +167,10 @@
   "categories": [
    "Games"
   ],
-  "pitch": "An Out Run-style arcade racer across the Nullarbor Plain — Perth to the East Coast, 5 legs, 15 stages, 5 endings.",
-  "description": "An Out Run-style arcade racer across the Nullarbor Plain — Perth to the East Coast, 5 legs, 15 stages, 5 endings. Built with Kimi3.",
+  "pitch": "An Out Run-style arcade racer across the Nullarbor Plain \u2014 Perth to the East Coast, 5 legs, 15 stages, 5 endings.",
+  "description": "An Out Run-style arcade racer across the Nullarbor Plain \u2014 Perth to the East Coast, 5 legs, 15 stages, 5 endings. Built with Kimi3.",
   "outcomes": [
-   "Shipped a full arcade racer in the browser, styled after the classic Out Run formula — fork-in-the-road route choices, gear shifting, and a soundtrack toggle.",
+   "Shipped a full arcade racer in the browser, styled after the classic Out Run formula \u2014 fork-in-the-road route choices, gear shifting, and a soundtrack toggle.",
    "Structured the run as 5 legs across 15 stages, with 5 different endings depending on the route taken.",
    "Built dual control schemes: keyboard (arrow keys/WASD plus shift-to-change-gear) for desktop, and a touch steering wheel with thumb-operated gas/brake for mobile.",
    "Added a local hi-score table with initials entry, keeping the classic arcade-cabinet feel.",
@@ -185,7 +185,7 @@
    "Google Analytics",
    "Google Search Console"
   ],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/outbackrun.png",
   "p30_day": null,
   "post": null,
@@ -200,7 +200,7 @@
    "Games",
    "Christmas"
   ],
-  "pitch": "Defend the Christmas tree from raiding cats in this wave-based browser game — survive each wave and use the Treat to scare them off.",
+  "pitch": "Defend the Christmas tree from raiding cats in this wave-based browser game \u2014 survive each wave and use the Treat to scare them off.",
   "description": "A browser-based tower-defence game: protect the Christmas tree from raiding cats, wave after wave.",
   "outcomes": [
    "Shipped a playable, wave-based tower-defence game in the browser, with no install or sign-up.",
@@ -215,7 +215,7 @@
    "Game Design",
    "Web Audio"
   ],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/tinselpatrol.png",
   "p30_day": 28,
   "post": null,
@@ -231,8 +231,8 @@
    "Creative tools",
    "Photos"
   ],
-  "pitch": "Turn your house plans, CAD files or photos into a custom LEGO-compatible brick model of your own home — 3D preview, instruction book, and gift cards.",
-  "description": "Turn your house plans, CAD files or photos into a custom, LEGO-compatible brick model of your own home — complete with a 3D preview and a step-by-step instruction book. Currently in early access.",
+  "pitch": "Turn your house plans, CAD files or photos into a custom LEGO-compatible brick model of your own home \u2014 3D preview, instruction book, and gift cards.",
+  "description": "Turn your house plans, CAD files or photos into a custom, LEGO-compatible brick model of your own home \u2014 complete with a 3D preview and a step-by-step instruction book. Currently in early access.",
   "outcomes": [
    "Building a pipeline that converts house plans, CAD files or reference photos into a buildable, LEGO-compatible brick model of a customer's own home.",
    "Designed an interactive 3D preview so customers can see and rotate their model before ordering.",
@@ -249,7 +249,7 @@
    "Google Analytics",
    "Google Search Console"
   ],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/brickifymyhome.png",
   "p30_day": null,
   "post": null,
@@ -264,14 +264,14 @@
    "Games",
    "Web"
   ],
-  "pitch": "A browser flight simulator of the famous Runway 13 IGS approach into Hong Kong's Kai Tak Airport as it was in 1998 — hit the checkerboard, turn right, land before the harbour.",
-  "description": "A browser-based flight simulator recreating the famous Runway 13 IGS approach into Hong Kong's defunct Kai Tak Airport as it existed in 1998 — hit the checkerboard, turn right, land before the harbour.",
+  "pitch": "A browser flight simulator of the famous Runway 13 IGS approach into Hong Kong's Kai Tak Airport as it was in 1998 \u2014 hit the checkerboard, turn right, land before the harbour.",
+  "description": "A browser-based flight simulator recreating the famous Runway 13 IGS approach into Hong Kong's defunct Kai Tak Airport as it existed in 1998 \u2014 hit the checkerboard, turn right, land before the harbour.",
   "outcomes": [
    "Shipped a browser flight simulator recreating one of aviation's most famous approaches, using real aerial imagery of the actual Kai Tak flight path over Kowloon City.",
    "Built a multi-aircraft selection, including the 747, flown through the checkerboard turn to Runway 13.",
-   "Added eight camera perspectives — cockpit, exterior, control tower, four spectator viewpoints, and cabin.",
+   "Added eight camera perspectives \u2014 cockpit, exterior, control tower, four spectator viewpoints, and cabin.",
    "Implemented day/night cycles and weather, including typhoon conditions, plus variable time speeds and a rewind function.",
-   "Built interactive flight controls — yoke, landing gear, flaps, autopilot — with HUD, in-flight guide, and radio options."
+   "Built interactive flight controls \u2014 yoke, landing gear, flaps, autopilot \u2014 with HUD, in-flight guide, and radio options."
   ],
   "skills": [
    "Game Development",
@@ -282,7 +282,7 @@
    "Google Analytics",
    "Google Search Console"
   ],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/flykaitak.jpg",
   "p30_day": null,
   "post": null,
@@ -297,8 +297,8 @@
    "Games",
    "Social"
   ],
-  "pitch": "A game about waiting — join one global queue, walk the line, and find your place. Nobody knows what's at the front.",
-  "description": "A game about waiting. Every player joins one continuous global queue at the back of the line — and nobody knows what's at the front.",
+  "pitch": "A game about waiting \u2014 join one global queue, walk the line, and find your place. Nobody knows what's at the front.",
+  "description": "A game about waiting. Every player joins one continuous global queue at the back of the line \u2014 and nobody knows what's at the front.",
   "outcomes": [
    "Shipped a real-time multiplayer game built around a single, continuous global queue that every player joins at the back.",
    "Designed a touch-first interface: drag to look around, pinch to zoom, tap to focus on other players, and slide a rail to walk the line.",
@@ -314,7 +314,7 @@
    "Google Analytics",
    "Google Search Console"
   ],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/stuckinline.png",
   "p30_day": null,
   "post": null,
@@ -329,13 +329,13 @@
    "Social",
    "Health"
   ],
-  "pitch": "Invitation-only profiles for single gym-goers — training photos first, optional lifts alongside, every profile reviewed before it goes live.",
+  "pitch": "Invitation-only profiles for single gym-goers \u2014 training photos first, optional lifts alongside, every profile reviewed before it goes live.",
   "description": "A profile site for single gym-goers. Members build a profile around their training photos and optional self-reported lifts, every profile is reviewed before it goes live, and each member gets a personal link to share. Invitation-only, for adults of every gender.",
   "outcomes": [
    "Shipped a profile builder that puts gym photos first: one to four photos, with a clear face shot as the main image.",
    "Optional self-reported lifts (bench, squat, deadlift, overhead press) entered in kg or lb and displayed in both units.",
    "Manual moderation: every profile is approved before going live and re-checked after each edit, with a report link on every profile.",
-   "No comments, likes or messages by design — members share a personal link (e.g. setsoflove.com/sam-t) instead.",
+   "No comments, likes or messages by design \u2014 members share a personal link (e.g. setsoflove.com/sam-t) instead.",
    "Quick-pick suggestions under each field so a full profile takes about 10 minutes."
   ],
   "skills": [
@@ -346,7 +346,7 @@
    "Google Analytics",
    "Google Search Console"
   ],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/setsoflove.png",
   "p30_day": null,
   "post": null,
@@ -362,11 +362,11 @@
    "Photos",
    "Creative tools"
   ],
-  "pitch": "Photograph your tarot spread and get a clear reading — layout and cards identified automatically, with a plain-language note for each position.",
+  "pitch": "Photograph your tarot spread and get a clear reading \u2014 layout and cards identified automatically, with a plain-language note for each position.",
   "description": "Photograph your tarot spread and get a clear reading: it identifies the layout and each card, then explains every position in plain language. Free, with no account required.",
   "outcomes": [
    "Shipped a photo-to-reading tool: upload a picture of a tarot spread and it identifies the layout and every card, including reversed cards.",
-   "Recognises common spreads — single card, three-card, Celtic Cross and horseshoe — and describes freeform layouts.",
+   "Recognises common spreads \u2014 single card, three-card, Celtic Cross and horseshoe \u2014 and describes freeform layouts.",
    "Returns a summary of the whole spread followed by a short reading for each card based on its position, with an optional question to focus the reading.",
    "Flags cards it cannot identify confidently rather than guessing, and works with most standard 78-card decks.",
    "Designed for privacy: no account required, and photos, questions and readings are not stored."
@@ -380,7 +380,7 @@
    "Google Analytics",
    "Google Search Console"
   ],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/readmyspread.png",
   "p30_day": 9,
   "post": null,
@@ -409,7 +409,7 @@
    "Prompt Design",
    "UI/UX Design"
   ],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/tarotgoth.png",
   "p30_day": null,
   "post": null,
@@ -424,7 +424,7 @@
    "Games",
    "Social"
   ],
-  "pitch": "A 1998 basement LAN party in 3D, in the browser — sit at a beige PC and join a DOOM deathmatch with other players in the room.",
+  "pitch": "A 1998 basement LAN party in 3D, in the browser \u2014 sit at a beige PC and join a DOOM deathmatch with other players in the room.",
   "description": "A browser-based 3D recreation of a 1998 basement LAN party. Players walk the room, sit at any free beige PC, and join DOOM deathmatches against other people in the same room, running on an emulated DOS machine over an IPX-style network lobby. No install required.",
   "outcomes": [
    "Built a shared 3D basement with six networked PCs, a 10BASE-T hub, Volt Cola and Nachoz, rendered in the browser.",
@@ -440,7 +440,7 @@
    "Game Design",
    "Retro UI Design"
   ],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/lanparty1998.png",
   "p30_day": null,
   "post": null,
@@ -455,7 +455,7 @@
    "Games",
    "Music"
   ],
-  "pitch": "A browser DJ game — load your own MP3s onto two decks in a 3D bedroom, learn to beatmatch, and work up to a festival main stage.",
+  "pitch": "A browser DJ game \u2014 load your own MP3s onto two decks in a 3D bedroom, learn to beatmatch, and work up to a festival main stage.",
   "description": "A free browser-based DJ game. Players load their own MP3s onto two virtual decks and a mixer in a 3D bedroom, learn to beatmatch, and progress from bedroom practice to headlining a festival. No install required.",
   "outcomes": [
    "Built a 3D bedroom DJ setup with two decks, a mixer and speakers, rendered in the browser.",
@@ -471,7 +471,7 @@
    "Game Design",
    "UI/UX Design"
   ],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/crossfaderhero.png",
   "p30_day": null,
   "post": null,
@@ -487,7 +487,7 @@
    "Productivity",
    "AI"
   ],
-  "pitch": "Turns PowerPoint and Google Slides decks into explainer videos — free browser converter, or AI-directed animated scenes on Pro.",
+  "pitch": "Turns PowerPoint and Google Slides decks into explainer videos \u2014 free browser converter, or AI-directed animated scenes on Pro.",
   "description": "A PowerPoint to video converter that turns .pptx and Google Slides decks into narrated explainer videos. A free Basic tier converts decks in the browser from speaker notes; the Pro tier uses AI to restructure the story and redesign every slide as an animated scene.",
   "outcomes": [
    "Operates as a freemium SaaS product with two tiers: a free Basic converter and a Pro subscription at A$29 per month that includes 10 AI-directed videos.",
@@ -508,7 +508,7 @@
    "SEO & Content Marketing",
    "UI/UX Design"
   ],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/powerpoint2vid.png",
   "p30_day": null,
   "post": null,
@@ -523,7 +523,7 @@
    "Education",
    "Mobile first"
   ],
-  "pitch": "A hands-free Arabic teacher for the daily commute — hear the phrase, say it aloud, and review with spaced repetition.",
+  "pitch": "A hands-free Arabic teacher for the daily commute \u2014 hear the phrase, say it aloud, and review with spaced repetition.",
   "description": "An audio-first Arabic teacher built for learning during the daily commute. Each phrase is spoken in English, then in Arabic, followed by a pause for the learner to say it aloud, so lessons run hands-free with the screen kept out of the way.",
   "outcomes": [
    "Teaches 68 Palestinian (Levantine) Arabic phrases across six lessons: Greetings, Basics, On the road, Food and drink, Shopping, and Numbers 1 to 10.",
@@ -539,7 +539,7 @@
    "Spaced Repetition",
    "UI/UX Design"
   ],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/tareeq.png",
   "p30_day": null,
   "post": null,
@@ -568,7 +568,7 @@
    "JavaScript",
    "UI/UX Design"
   ],
-  "role": "2026 — Present · Creator",
+  "role": "2026 \u2014 Present \u00b7 Creator",
   "screenshot": "assets/projects/malspace.png",
   "p30_day": null,
   "post": null,
@@ -583,8 +583,8 @@
    "Games",
    "Web"
   ],
-  "pitch": "A browser flight simulator of the North American X-15 — drop from the B-52, light the XLR99 rocket engine, climb to the edge of space and land on Rogers Dry Lake.",
-  "description": "A browser-based flight simulator of the North American X-15 rocket plane, set at Edwards AFB during the 1959–1968 flight programme — drop from the NB-52, light the XLR99, ride it to the edge of space and land on Rogers Dry Lake.",
+  "pitch": "A browser flight simulator of the North American X-15 \u2014 drop from the B-52, light the XLR99 rocket engine, climb to the edge of space and land on Rogers Dry Lake.",
+  "description": "A browser-based flight simulator of the North American X-15 rocket plane, set at Edwards AFB during the 1959\u20131968 flight programme \u2014 drop from the NB-52, light the XLR99, ride it to the edge of space and land on Rogers Dry Lake.",
   "outcomes": [
    "Shipped a browser flight simulator covering the full X-15 mission profile: air launch from the NB-52 carrier, XLR99 rocket burn, ballistic climb, re-entry and unpowered landing.",
    "References the programme's record figures: Mach 6.72 top speed, 354,200 ft peak altitude and an approximately 85-second engine burn.",
@@ -597,7 +597,7 @@
    "3D Graphics",
    "UX Design"
   ],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/projectx15.png",
   "p30_day": null,
   "post": null,
@@ -612,11 +612,11 @@
    "Games",
    "Mobile first"
   ],
-  "pitch": "A free, mobile-first Halloween tap game — smash pumpkins before they hide, grab golden pumpkins and ghosts, and leave the black cats alone.",
+  "pitch": "A free, mobile-first Halloween tap game \u2014 smash pumpkins before they hide, grab golden pumpkins and ghosts, and leave the black cats alone.",
   "description": "A free, mobile-first Halloween tap game. Pumpkins pop up and hide again; tap them before they disappear, chase golden pumpkins for bonus points, catch ghosts for extra lives and avoid the black cats.",
   "outcomes": [
    "Shipped a free, mobile-first Halloween tap game in time for Halloween 2026.",
-   "Four target types with distinct rules: pumpkin (+1 point), golden pumpkin (+5 points), ghost (+1 life) and black cat (penalty — leave it alone).",
+   "Four target types with distinct rules: pumpkin (+1 point), golden pumpkin (+5 points), ghost (+1 life) and black cat (penalty \u2014 leave it alone).",
    "Added a worldwide \"pumpkins smashed\" counter and a high-score table to drive repeat play."
   ],
   "skills": [
@@ -625,7 +625,7 @@
    "Mobile-First Design",
    "UX Design"
   ],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/pumpkinsmash.png",
   "p30_day": null,
   "post": null,
@@ -652,7 +652,7 @@
    "Astronomical Calculation",
    "UX Design"
   ],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/ismercuryretro.png",
   "p30_day": null,
   "post": null,
@@ -668,7 +668,7 @@
    "Music",
    "Mobile first"
   ],
-  "pitch": "A free, mobile-friendly breakdancing rhythm game — tap the arrows in time with 80s electro beats and watch your b-boy hit windmills, headspins and freezes.",
+  "pitch": "A free, mobile-friendly breakdancing rhythm game \u2014 tap the arrows in time with 80s electro beats and watch your b-boy hit windmills, headspins and freezes.",
   "description": "A free, mobile-friendly breakdancing rhythm game. Tap the arrows in time with 80s electro beats to guide a b-boy through windmills, headspins and freezes.",
   "outcomes": [
    "Shipped a free, browser-based breakdancing rhythm game that plays on desktop and mobile.",
@@ -680,7 +680,7 @@
    "Mobile-First Design",
    "Rhythm Game Design"
   ],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/breakdancehero.png",
   "p30_day": 12,
   "post": null,
@@ -695,7 +695,7 @@
    "Games",
    "Web"
   ],
-  "pitch": "A free, browser-based arena shooter where Tetris meets Counter-Strike — fast team combat while giant falling blocks crush players and rebuild cover mid-round.",
+  "pitch": "A free, browser-based arena shooter where Tetris meets Counter-Strike \u2014 fast team combat while giant falling blocks crush players and rebuild cover mid-round.",
   "description": "A free, browser-based arena shooter. Fast team combat, attackers versus defenders, while giant Tetris-style blocks fall into the map to crush players and rebuild cover.",
   "outcomes": [
    "Shipped a free, browser-based team arena shooter that plays on desktop (keyboard and mouse) and mobile (touch controls).",
@@ -707,7 +707,7 @@
    "Cross-Platform Controls",
    "Multiplayer Game Design"
   ],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/striketris.png",
   "p30_day": null,
   "post": null,
@@ -722,12 +722,12 @@
    "Games",
    "Web"
   ],
-  "pitch": "A browser flight simulator built around the Royal Australian Navy carrier HMAS Melbourne, c. 1980 — launch an A-4G Skyhawk from the catapult and land back on deck.",
-  "description": "A browser-based flight simulator built around HMAS Melbourne (R21), the Royal Australian Navy aircraft carrier, as she operated around 1980 — a flyable A-4G Skyhawk, a task group at sea, and a deck to land back on.",
+  "pitch": "A browser flight simulator built around the Royal Australian Navy carrier HMAS Melbourne, c. 1980 \u2014 launch an A-4G Skyhawk from the catapult and land back on deck.",
+  "description": "A browser-based flight simulator built around HMAS Melbourne (R21), the Royal Australian Navy aircraft carrier, as she operated around 1980 \u2014 a flyable A-4G Skyhawk, a task group at sea, and a deck to land back on.",
   "outcomes": [
    "Shipped a browser flight simulator centred on HMAS Melbourne at sea, with a flyable A-4G Skyhawk and a task group, set around 1980.",
    "Built catapult launch and approach modes, with a guided tutorial covering launch and landing.",
-   "Added seven camera views — orbit, deck, island, approach, flyby, cockpit and chase.",
+   "Added seven camera views \u2014 orbit, deck, island, approach, flyby, cockpit and chase.",
    "Modelled operating conditions, including wind over deck, sea state, ship speed and time of day, with a live HUD tracking traps and aircraft lost."
   ],
   "skills": [
@@ -736,7 +736,7 @@
    "Flight Simulation",
    "3D Graphics"
   ],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/ranairwing.png",
   "p30_day": 22,
   "post": null,
@@ -751,7 +751,7 @@
    "Community",
    "Web"
   ],
-  "pitch": "A public challenge to ship 30 products in 30 days — digital, physical or service — starting 28 November 2026.",
+  "pitch": "A public challenge to ship 30 products in 30 days \u2014 digital, physical or service \u2014 starting 28 November 2026.",
   "description": "A public challenge: ship one new product every day for 30 days. Digital, physical or service. Starts 28 November 2026.",
   "outcomes": [
    "Launched a public challenge site for shipping one new product every day for 30 days, starting 28 November 2026."
@@ -761,7 +761,7 @@
    "Rapid Prototyping",
    "Building in Public"
   ],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/30products30days.png",
   "p30_day": 7,
   "post": null,
@@ -777,11 +777,11 @@
    "Christmas",
    "Mobile first"
   ],
-  "pitch": "A free Christmas tap-smash game — smash red and golden baubles on the tree, hunt rare Grinch baubles, and leave the coal alone.",
+  "pitch": "A free Christmas tap-smash game \u2014 smash red and golden baubles on the tree, hunt rare Grinch baubles, and leave the coal alone.",
   "description": "A free, mobile-first Christmas tap game. Tap the baubles hanging on the tree to score: red baubles earn +1, golden baubles +5 and rare green Grinch baubles +10. Snowmen add a life; leave the coal and dark baubles alone.",
   "outcomes": [
    "Shipped a free, mobile-first Christmas tap game in time for the 2026 festive season.",
-   "Multiple target types with distinct rules: red bauble (+1 point), golden bauble (+5), Grinch bauble (+10), snowman (+1 life) and coal or dark baubles (penalty — leave them alone).",
+   "Multiple target types with distinct rules: red bauble (+1 point), golden bauble (+5), Grinch bauble (+10), snowman (+1 life) and coal or dark baubles (penalty \u2014 leave them alone).",
    "Added a world high-score list so players can save their score and compete for repeat play."
   ],
   "skills": [
@@ -790,7 +790,7 @@
    "Mobile-First Design",
    "UX Design"
   ],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/baublesmash.png",
   "p30_day": 2,
   "post": null,
@@ -806,7 +806,7 @@
    "Christmas",
    "Creative tools"
   ],
-  "pitch": "Turn your photos into a digital Christmas advent calendar — 24 doors, one surprise a day. Free, no sign-up.",
+  "pitch": "Turn your photos into a digital Christmas advent calendar \u2014 24 doors, one surprise a day. Free, no sign-up.",
   "description": "Upload your photos and get a digital Christmas advent calendar with 24 doors. Each door unlocks on its date in December, starting 1 December. Free, no sign-up.",
   "outcomes": [
    "Launched a free, no-sign-up web app that turns photos into a 24-door digital advent calendar.",
@@ -818,7 +818,7 @@
    "Front-End Development",
    "Mobile-First Design"
   ],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/adventcalendarcreator.png",
   "p30_day": 1,
   "post": null,
@@ -848,7 +848,7 @@
    "Mobile-First Design",
    "UX Design"
   ],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/mybirthdayvideo.png",
   "p30_day": 3,
   "post": null,
@@ -863,11 +863,11 @@
    "Games",
    "Christmas"
   ],
-  "pitch": "A festive pinball game set in Santa’s workshop, playable in your browser.",
-  "description": "A festive pinball game set in Santa’s workshop, playable in your browser.",
+  "pitch": "A festive pinball game set in Santa\u2019s workshop, playable in your browser.",
+  "description": "A festive pinball game set in Santa\u2019s workshop, playable in your browser.",
   "outcomes": [],
   "skills": [],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/jingleflip.jpg",
   "p30_day": 4,
   "post": "Day 4 is **Jingle Flip**: a Christmas pinball game set in Santa's workshop. It is for anyone who wants a quick, festive game on their phone or computer.\n\n## How it plays\n- Three balls per game, with a score multiplier to chase.\n- Complete the mission, \"Wrap the Presents\", by wrapping ten presents.\n- Hold to pull the plunger and release to launch.\n- Tap left and right for the flippers.\n\n## Good to know\nIt plays in your browser. No download needed.\n\nLaunch the ball. Wrap the presents. Beat your best score.\n\n[Play Jingle Flip](https://jingleflip.com/)",
@@ -886,7 +886,7 @@
   "description": "A teleprompter for your phone. Paste a script, set the speed, read it while you record.",
   "outcomes": [],
   "skills": [],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/autocue.jpg",
   "p30_day": 5,
   "post": "Autocue is a mobile-first teleprompter for anyone who records video and wants to look at the lens, not their notes.\n\nPaste your script, pick a speed and text size, and hit start. After a three-second count-in your words scroll past a yellow reading line. Tap the text to pause.\n\n- Big, high-contrast text built for arm's length in a dim room\n- Mirror mode for glass teleprompter rigs\n- Optional camera preview so you can see yourself while you read\n- Your script is saved in your browser only. Nothing is uploaded\n\nIt runs in the browser on your phone or laptop, with no sign-up. It does not record video, so use your normal camera app alongside it.\n\nTry it at https://autocue.me",
@@ -907,7 +907,7 @@
   "description": "A festive bubble shooter puzzle game for your phone browser.",
   "outcomes": [],
   "skills": [],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/bubblebauble.jpg",
   "p30_day": 6,
   "post": "Day 6 is **Bubble Bauble**: a Christmas bubble shooter where you match baubles before they reach the mantel. It is for anyone who wants a quick, festive puzzle on their phone.\n\n## How it plays\n- Drag to aim, release to fire.\n- Match three or more baubles to pop them for points.\n- Drop floating baubles for a bonus.\n- Tap the sack to swap baubles.\n- Keep them from crossing the mantel.\n- Two elf helpers, a cheerful soundtrack and a global high score table.\n\n## Good to know\nIt plays in your browser. No download needed.\n\nAim. Match. Pop the baubles.\n\n[Play Bubble Bauble](https://bubblebauble.com/)",
@@ -926,7 +926,7 @@
   "description": "A Christmas mini golf game with nine festive holes, playable in your browser.",
   "outcomes": [],
   "skills": [],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/santaputt.jpg",
   "p30_day": 8,
   "post": "Day 8 is **Santa Putt**: nine holes of Christmas mini golf, played right in your browser. It is for anyone who wants a quick, festive game on their phone or computer.\n\n## How it plays\n- Nine holes, each with its own par, from Candy Cane Spin to Santa's Sleigh and the Present Maze.\n- Watch out for snowmen, penguins, spinning candy canes and a sleigh that slides across the fairway.\n- Your shots and time are tracked on every hole, so you can chase par.\n- Switch the camera view and sound to suit you.\n\n## Good to know\nIt plays in your browser. No download needed.\n\nLine up the shot. Mind the penguins. Sink it for Santa.\n\n[Play Santa Putt](https://santaputt.com/)",
@@ -946,7 +946,7 @@
   "description": "A tiny simulated 3D model of Fremantle Port, with ships, cranes, trucks and lighthouses.",
   "outcomes": [],
   "skills": [],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/freoport.jpg",
   "p30_day": 10,
   "post": "Freoport is a small, simulated 3D model of Fremantle's Inner Harbour, for anyone who likes watching a working port.\n\n- Ships move to sample daily data from the Fremantle Ports Voyager page\n- Simulated cranes, container stacks and trucks keep the quays busy\n- Jump to landmarks like the North and South Mole lighthouses, Victoria Quay, the WA Maritime Museum and HMAS Ovens\n- Change the time of day, the weather and the playback speed\n- Buildings and quays are drawn to scale from OpenStreetMap data\n\nIt's a proof of concept, so treat it as illustrative and not for navigation. It isn't affiliated with Fremantle Ports.\n\nExplore it at [freoport.com](https://freoport.com/).",
@@ -962,11 +962,11 @@
    "Web",
    "Mobile first"
   ],
-  "pitch": "A 3D skateboarding game in your phone’s browser. Land tricks, grind rails and win comps.",
-  "description": "A 3D skateboarding game in your phone’s browser. Land tricks, grind rails and win comps.",
+  "pitch": "A 3D skateboarding game in your phone\u2019s browser. Land tricks, grind rails and win comps.",
+  "description": "A 3D skateboarding game in your phone\u2019s browser. Land tricks, grind rails and win comps.",
   "outcomes": [],
   "skills": [],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/kickflipcity.jpg",
   "p30_day": 11,
   "post": "Kickflip City is a 3D skateboarding game that runs in your phone's browser, made for skate fans and quick-session mobile gamers.\n\n- Land tricks with on-screen Grab, Flip, Man and Ollie buttons\n- Grind rails around the city\n- Enter competitions and win prizes\n- Spend your in-game cash on boards, clothing and helmets\n\nNo download, just open the link and roll. Made for Day 11 of 30 Products 30 Days.\n\nPlay it at https://www.kickflipcity.com",
@@ -982,11 +982,11 @@
    "Puzzles",
    "Mobile first"
   ],
-  "pitch": "Shape cards fall toward the line. Draw each one before it lands, in your phone’s browser.",
-  "description": "Shape cards fall toward the line. Draw each one before it lands, in your phone’s browser.",
+  "pitch": "Shape cards fall toward the line. Draw each one before it lands, in your phone\u2019s browser.",
+  "description": "Shape cards fall toward the line. Draw each one before it lands, in your phone\u2019s browser.",
   "outcomes": [],
   "skills": [],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/shaperush.jpg",
   "p30_day": 13,
   "post": "Shape Rush is a browser game for your phone: draw the shape before it lands.\n\nShape cards slide down the lanes toward a hit line. Draw the matching shape anywhere on the screen and the lowest matching card clears. Miss one and you lose a heart. Three hearts and it's over.\n\n- Daily challenge: 90 seconds, same shapes for everyone\n- Zen mode for playing with no pressure\n- Goals, boards and stats for cleared cards, accuracy and best combo\n- Unlock trophies, ink trails and card skins\n\nNo download, no sign-up. Open it on your phone and start drawing.\n\nPlay it at https://shaperush.me/",
@@ -1006,7 +1006,7 @@
   "description": "Wake up. Write it down. Work it out. Speak or type your dream and see what it might mean.",
   "outcomes": [],
   "skills": [],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/dreamanalyser.jpg",
   "p30_day": 14,
   "post": "A web tool for anyone who wakes up wondering what that dream was about.\n\nSpeak or type your dream and get an interpretation covering the symbols, the feelings and possible links to your waking life.\n\n- Text or voice input, with a red record button to start and stop\n- Read aloud playback of your interpretation\n- Common themes to explore: falling, flying, being chased, teeth falling out, water, exams and more\n- Your dream is used to write the interpretation and is not saved\n\nIt is for reflection and entertainment only, not medical or psychological advice.\n\nTry it at https://dreamanalyser.com/",
@@ -1027,7 +1027,7 @@
   "description": "Memorise the shape, then draw it from memory before the timer runs out.",
   "outcomes": [],
   "skills": [],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/shaperecall.jpg",
   "p30_day": 15,
   "post": "Shape Recall is a memory game for your phone browser: study a card of shapes, then draw them from memory.\n\n- A card shows one or more shapes for a few seconds.\n- The card flips blank and the timer starts.\n- Redraw the shapes before time runs out. If one doesn't look roughly right, you lose a heart. Three hearts per game.\n\nYour round count, passes and average match percentage show at the end, so you can beat your own score. It's the memory twin of Shape Rush, where you draw the falling shapes as fast as you can.\n\nNo download, no sign-up. Plays on your phone.\n\nPlay it: https://shaperush.me/recall/",
@@ -1046,7 +1046,7 @@
   "description": "You just want to check your bank balance. Your PC, phone, console and bank app have other plans.",
   "outcomes": [],
   "skills": [],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/updaterequired.jpg",
   "p30_day": 16,
   "post": "Update Required is a browser game about update culture, for anyone who has ever just wanted to check their bank balance.\n\nYour PC, browser, phone, console and bank app each demand an update and a restart before you can do one simple thing. Your goal each day is to get through them all and see your balance.\n\nIt plays on your phone or in a desktop browser. Made as a satire of the endless update prompt, and it is stuck at 99 percent so you don't have to be.\n\nPlay it at https://update.malgordon.com/",
@@ -1065,7 +1065,7 @@
   "description": "Five classic 1980s home-computer joysticks in 3D. Waggle the stick, mash fire, flick on autofire.",
   "outcomes": [],
   "skills": [],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/classicjoysticks3d.jpg",
   "p30_day": 17,
   "post": "Classic Joysticks 3D is a browser toy for anyone who wore out a joystick on a C64, Atari or Amiga.\n\nPick from five classics: the Atari CX40, Competition Pro 5000, Wico Command Control, QuickShot II and Konix Speedking. Drag the stick in eight directions, press fire and switch on autofire. A port monitor lights up each pin as you move, and a test screen counts your shots.\n\nSpin each one around to see it from every side. It works with touch, mouse or keyboard (arrow keys, space to fire, F for autofire, 1 to 5 to switch sticks).\n\nHave a waggle at https://joystick.malgordon.com/",
@@ -1084,7 +1084,7 @@
   "description": "My personal site, rebuilt: every product I've launched in one place, newest first, each with its launch post.",
   "outcomes": [],
   "skills": [],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/malgordon-rebuild.jpg",
   "p30_day": 23,
   "post": "malgordon.com is my personal site, rebuilt: one place to see everything I've shipped, for anyone curious about what I make or looking to work with me.\n\n- Every product, newest first. 40 launches since July 2026: games, tools and simulators from Perth, WA. Each one has a short description, category tags and its own launch post.\n- Filter by category. The products page uses the same categories as 30 Products 30 Days, so a game, a Christmas toy or an AI tool is one tap away.\n- Latest on the blog. The newest launch posts sit on the home page, with an RSS feed if you'd rather follow along there.\n- Work with me. Need a tool, dashboard or microsite? There's a short brief form to get started.\n\nThe old site was a trading-ledger portfolio that couldn't keep up with a product a day, so I rebuilt it in a brighter Launch Pad style that grows with the list.\n\nHave a look at https://malgordon.com/",
@@ -1103,7 +1103,7 @@
   "description": "A cel-shaded 1990s rally arcade racer. Race the clock, listen to your co-driver, flick the hairpins. In your browser.",
   "outcomes": [],
   "skills": [],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/handbrakehero.jpg",
   "p30_day": 18,
   "post": "Handbrake Hero is a browser rally game for anyone who grew up on 1990s arcade racers.\n\nOne endless road, checkpoint to checkpoint against the clock. Your co-driver calls the pace notes, and the hairpins are yours to flick with the handbrake. Hit each checkpoint in time to keep the run going.\n\n- Cel-shaded, lo-fi 1990s look\n- Pace notes from your co-driver\n- Touch controls on your phone, or arrow keys and space on a keyboard\n\nNo download, no sign-up. Open it and drive.\n\nPlay it at https://handbrakehero.com/",
@@ -1122,7 +1122,7 @@
   "description": "Design a pop-out greeting card by chatting, preview it in 3D, then print it at home.",
   "outcomes": [],
   "skills": [],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/popcard.jpg",
   "p30_day": 19,
   "post": "PopCard is a web tool for anyone who wants to make a pop-out greeting card at home.\n\nDescribe the card in a chat, or start from a template like get well, Christmas or thank you, then edit the wording. A 3D preview shows the card opening so you can check the fold and the pop-out rise before you print.\n\nWhen you are happy, download a print-ready A4 PDF. It has the card art, the pop-up pieces with cut and fold lines, and a step-by-step guide. Assembly takes about 20 minutes with scissors and a glue stick, and card stock gives the best result.\n\nMake one at https://popcard.30products30days.com/",
@@ -1141,7 +1141,7 @@
   "description": "Pictionary against the computer: it draws, you guess, then you draw and it guesses.",
   "outcomes": [],
   "skills": [],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/doodleduel.jpg",
   "p30_day": 20,
   "post": "Doodle Duel is a Pictionary-style drawing game for anyone who wants a quick round on their phone, played against the computer.\n\nIn one mode the computer sketches a picture stroke by stroke and you type your guess before the countdown runs out. In the other you get a word, sketch it, and the computer tries to guess. A game is six rounds of 50 seconds each, and the faster you guess correctly, the more points you score.\n\nIt has a sketchbook look and is built for mobile screens. No download, no sign-up.\n\nPlay it at https://doodleduel.me/",
@@ -1160,7 +1160,7 @@
   "description": "Slide a toy rally car through hairpins, gravel and ice in a tilt-shift miniature world.",
   "outcomes": [],
   "skills": [],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/tiltrally.jpg",
   "p30_day": 21,
   "post": "Tilt Rally is a tiny isometric rally game for anyone who wants a quick race in the browser, on phone or desktop.\n\nYou race the clock and five rival cars through a tilt-shift miniature world. Follow the pace-note arrows and hit checkpoints to earn more time, and watch for gravel, ice and hairpins. Roads get twistier and rivals get faster as the levels rise. The scenery changes, day turns to night, and the weather moves between clear, cloudy, rainy and snowy. A high score table tracks the best drivers.\n\nOn touch, hold the left or right button to steer and hold both to brake. On desktop, use the arrow keys or A and D to steer and Space to brake. No download, no sign-up.\n\nPlay it at https://tiltrally.com/",
@@ -1179,7 +1179,7 @@
   "description": "Eat the sugar bricks with your face. A phone game you steer by turning your head and opening your mouth.",
   "outcomes": [],
   "skills": [],
-  "role": "2026 — Present · Founder",
+  "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/sugarbrickroad.jpg",
   "p30_day": 22,
   "post": "Sugar Brick Road is a browser game for your phone where your face is the controller. It is for anyone who wants a quick, silly arcade game with no download.\n\nCandy dispensers drop sugar bricks onto up to three conveyors. Turn your head left, centre or right, then open your mouth to eat them. Miss one and you lose a tooth. Later levels add more conveyors, golden bricks and sour bricks.\n\nNo camera? Tap controls work too. The camera feed stays on your phone: nothing is recorded or uploaded.\n\nPlay it at https://sugarbrickroad.com/",
@@ -1204,5 +1204,24 @@
   "p30_day": 24,
   "post": "Tabla Hero is a rhythm game for your phone. It is for anyone who has wanted to play the Arabic goblet drum, also called the tabla or darbuka.\n\nTap Doum, Tek and Ka as notes fall down three lanes onto a 3D drum, with guide hands showing where to strike. Learn seven traditional rhythms, unlocked one by one: Maqsum, Baladi, Saidi, Wahda, Malfuf, Ayoub and Fallahi. Difficulty adjusts as you play, finger rolls and circular sweeps earn bonus points, and belly dancers join in as your combo grows.\n\nPlay in English or Arabic and chase a spot on the worldwide high score table.\n\nPlay it at https://tablahero.com/",
   "number": 46
+ },
+ {
+  "slug": "bellhop",
+  "name": "Bellhop",
+  "date": "2026-12-21",
+  "url": "https://bellhop.30products30days.com/",
+  "categories": [
+   "Games",
+   "Mobile first"
+  ],
+  "pitch": "A one-tap platform game where the world rotates beneath your feet. Climb five floating cubes and ring the Sky Bells.",
+  "description": "A free, one-tap isometric platform game. Guide Nori and Pip up five floating cubes, time your jumps and swing across gaps to ring the Sky Bells.",
+  "outcomes": [],
+  "skills": [],
+  "role": "2026 \u2014 Present \u00b7 Founder",
+  "screenshot": "assets/projects/bellhop.jpg",
+  "p30_day": null,
+  "post": "Bellhop is a one-tap platform game that plays in your browser. It is for anyone who wants a short, calm adventure with no download.\n\nGuide Nori and Pip, a white swallow, up five floating stone cubes. The world rotates beneath your feet as you climb. Tap or press Space to jump, hold to reach higher, and tap again to let go of a rope as you swing across gaps. Ring the Sky Bell at the top of each cube to bring the flock home.\n\nIt is free, and it works on phones and desktops.\n\nPlay it at https://bellhop.30products30days.com/",
+  "number": 47
  }
 ]
