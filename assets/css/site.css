@@ -166,6 +166,7 @@ main { display: block; padding: 40px 0 0; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
 .filters .pill { color: var(--ink); font-size: 13px; min-height: 40px; padding: 7px 14px; text-decoration: none; }
 .filters .pill[aria-current="page"] { background: var(--orange); }
+.pill__count { min-width: 22px; padding: 2px 6px; border-radius: 999px; background: var(--ink); color: var(--white); font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; }
 
 /* Post / product cards grid */
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }

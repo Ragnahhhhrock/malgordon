@@ -421,7 +421,7 @@
         }
       });
       if (count) count.textContent = shown;
-      var label = link.textContent.trim();
+      var label = link.getAttribute('data-label');
       if (heading) heading.textContent = f === 'all' ? 'Products' : label + ' products';
       document.title = (f === 'all' ? 'Products' : label + ' products') + ' — Mal Gordon';
     };

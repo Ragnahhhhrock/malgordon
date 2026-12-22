@@ -406,10 +406,11 @@ def build_products_index():
     used = [c for c in ALL_CATS if any(c in p['categories'] for p in products)]
     views = [(None, None)] + [(c, slugify_cat(c)) for c in used]
     for cat, slug in views:
-        def pill(label, s, href):
+        def pill(label, s, href, n):
             cur = ' aria-current="page"' if s == (slug or 'all') else ''
-            return f'<a class="pill" href="{href}" data-filter="{s}"{cur}>{e(label)}</a>'
-        btns = pill('All', 'all', '/products/') + ''.join(pill(c, slugify_cat(c), f'/products/{slugify_cat(c)}/') for c in used)
+            return f'<a class="pill" href="{href}" data-filter="{s}" data-label="{e(label)}"{cur}>{e(label)} <span class="pill__count">{n}</span></a>'
+        btns = pill('All', 'all', '/products/', TOTAL) + ''.join(pill(c, slugify_cat(c), f'/products/{slugify_cat(c)}/',
+                                                                              sum(c in p['categories'] for p in products)) for c in used)
         cards = []
         shown = 0
         for p in newest:
