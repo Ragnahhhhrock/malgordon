@@ -148,10 +148,25 @@ def head(title, desc, path, og='/assets/og/home.png', jsonld=None, extra='', noi
 '''
 
 
+# Christmas season (visitor's local date, both ends inclusive, YYYYMMDD).
+# Preview outside these dates by adding ?xmas=preview to any URL.
+XMAS_SNOW = (20261223, 20261231)
+XMAS_BANNER = (20261225, 20261231)
+
+
+def xmas_block():
+    n = sum('Christmas' in p['categories'] for p in newest)
+    return f'''<script>(function(){{var d=new Date(),n=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate(),p=/[?&]xmas=preview\\b/.test(location.search);
+if(p||(n>={XMAS_BANNER[0]}&&n<={XMAS_BANNER[1]}))document.documentElement.classList.add('xmas-banner-on');
+if(p||(n>={XMAS_SNOW[0]}&&n<={XMAS_SNOW[1]})){{var s=document.createElement('script');s.src='/assets/js/snow.js?v={VERSION}';document.head.appendChild(s);}}}})();</script>
+<a class="xmas-banner" href="/christmas/"><span class="wrap xmas-banner__in"><b>Merry Christmas from Mal Gordon</b><span>{n} festive products to unwrap</span><span class="xmas-banner__cta">Open the Christmas page →</span></span></a>
+'''
+
+
 def header(active):
     links = ''.join(
         f'<a class="pill" href="{href}"{" aria-current=\"page\"" if href == active else ""}>{label}</a>' for href, label in NAV)
-    return f'''<header class="site-head">
+    return xmas_block() + f'''<header class="site-head">
   <div class="wrap">
     <a class="brand" href="/"><img src="/assets/malcolm-gordon-160.jpg" alt="" width="38" height="38">Mal Gordon</a>
     <nav class="site-nav" aria-label="Main">

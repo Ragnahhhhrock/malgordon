@@ -481,3 +481,15 @@ figure.shot { margin: 0 0 24px; }
 @media (prefers-reduced-motion: no-preference) {
   .js .entry.reveal.is-in .entry__badge:hover { transform: rotate(-4deg) scale(1.06); transition-delay: 0s; transition-duration: .2s; }
 }
+
+/* Christmas season: banner and snow (dates are set in scripts/build_site.py) */
+.snow { position: fixed; inset: 0; z-index: 9998; pointer-events: none; }
+.xmas-banner { display: none; }
+.xmas-banner-on .xmas-banner { display: block; background: #B3122A; color: var(--white); border-bottom: var(--border); font: 600 15px/1.35 var(--body); text-decoration: none; }
+.xmas-banner::after { content: ""; display: block; height: 8px; border-top: var(--border); background: repeating-linear-gradient(-45deg, var(--white) 0 12px, #0B6B3A 12px 24px); }
+.xmas-banner__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; padding-top: 10px; padding-bottom: 10px; text-align: center; }
+.xmas-banner b { font: 700 18px/1.2 var(--display); letter-spacing: -.01em; }
+.xmas-banner__cta { padding: 6px 14px; background: var(--yellow); color: var(--ink); border: var(--border); border-radius: 999px; box-shadow: 3px 3px 0 var(--ink); font-weight: 700; font-size: 14px; transition: transform .12s, box-shadow .12s; }
+.xmas-banner-on .xmas-banner:hover { color: var(--white); }
+.xmas-banner:hover .xmas-banner__cta { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+@media print { .snow, .xmas-banner-on .xmas-banner { display: none; } }
