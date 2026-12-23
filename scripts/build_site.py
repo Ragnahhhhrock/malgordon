@@ -380,7 +380,7 @@ def build_home():
     <span class="banner__title">30 Products 30 Days</span>
     <span class="banner__text">A public challenge to ship 30 products in 30 days.</span>
   </div>
-  <a href="https://30products30days.com/u/malgordon/" rel="noopener">Follow along →</a>
+  <a href="https://30products30days.com/" rel="noopener">Follow along →</a>
 </section>
 <h2 class="sr-only">Latest launches</h2>'''
             tail = f'''
