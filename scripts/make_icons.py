@@ -142,6 +142,9 @@ G['howmanydrinks'] = ('sky', f'<rect x="24" y="16" width="56" height="88" rx="6"
 # 53 Type Rush: three fanned type cards with a letter g on the front card
 G['typerush'] = ('yellow', f'<g transform="translate(10.8 9) scale(.82)"><g transform="rotate(-18 36 90)"><rect x="18" y="34" width="38" height="54" rx="6" fill="{PAL["lilac"]}" {S4}/></g><g transform="rotate(18 84 90)"><rect x="64" y="34" width="38" height="54" rx="6" fill="{PAL["orange"]}" {S4}/></g><rect x="37" y="24" width="46" height="66" rx="7" fill="{W}" {S4}/><circle cx="58" cy="50" r="10" fill="none" {S}/><path d="M69 40v28c0 8-5 11-11 11-5 0-9-2-10-5" fill="none" {S}/><path d="M36 102h48" {S}/></g>')
 
+# 54 Find Barry: Barry in his bucket hat and moustache, under a magnifying glass
+G['findbarry'] = ('mint', f'<path d="M80 80l18 18" stroke="{INK}" stroke-width="12" stroke-linecap="round"/><circle cx="55" cy="56" r="35" fill="{W}" {S}/><path d="M36 84c0-9 7-14 19-14s19 5 19 14c-10 9-28 9-38 0z" fill="{PAL["blue"]}" {S4}/><circle cx="55" cy="56" r="16" fill="#F3C9A5" {S4}/><path d="M33 48c6-4 10-5 11-8l3-11h16l3 11c1 3 5 4 11 8-10 5-34 5-44 0z" fill="{PAL["yellow"]}" {S4}/><circle cx="49" cy="57" r="2.2" fill="{INK}"/><circle cx="61" cy="57" r="2.2" fill="{INK}"/><path d="M46 66c3-5 7-4 9-2 2-2 6-3 9 2-4 1-7 1-9-1-2 2-5 2-9 1z" fill="{INK}" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/>')
+
 def main(out):
     os.makedirs(out, exist_ok=True)
     try:

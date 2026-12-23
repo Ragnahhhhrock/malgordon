@@ -1340,5 +1340,25 @@
   "p30_day": null,
   "post": "Type Rush is a quick font-guessing game that plays in your browser. It is for designers, type nerds and anyone who has ever squinted at a sign and wondered which font it was.\n\nStudy the letters before they disappear, then tap the matching font. Each round shows one fewer letter and gives you less time to look and guess, so by round ten you are working from a single letter.\n\n- Ten rounds, about a minute per game\n- Sixteen fonts to tell apart\n- 100 points for a correct answer, and up to 100 more for speed\n- A top ten high score table\n\nIt is free, with no download.\n\nPlay it at https://typerush.30products30days.com/",
   "number": 53
+ },
+ {
+  "slug": "findbarry",
+  "name": "Find Barry",
+  "date": "2026-12-23",
+  "url": "https://findbarry.30products30days.com/",
+  "categories": [
+   "Games",
+   "Puzzles",
+   "Mobile first"
+  ],
+  "pitch": "Spot Barry in the crowd before the clock runs out. Yellow hat, teal jumper, moustache.",
+  "description": "A free hidden-character game for your phone. Search a busy isometric park for Barry across eight levels, from 40 people to 400.",
+  "outcomes": [],
+  "skills": [],
+  "role": "2026 \u2014 Present \u00b7 Founder",
+  "screenshot": "assets/projects/findbarry.jpg",
+  "p30_day": null,
+  "post": "Find Barry is a hidden-character game that plays in your phone browser. It is for anyone who likes searching a busy picture for one familiar face.\n\nBarry wears a yellow bucket hat, a teal jumper and a moustache, and he is somewhere in a crowded park. Pinch to zoom, drag to look around, and tap him before the clock runs out.\n\n- Eight levels, from 40 people in the park to 400\n- Lookalikes who have borrowed bits of his outfit, and fakes with no moustache\n- A wrong tap costs 5 seconds\n- Later levels add disguises, a marching band and a Barry who runs when you are distracted\n\nIt is free, with no download.\n\nPlay it at https://findbarry.30products30days.com/",
+  "number": 54
  }
 ]
