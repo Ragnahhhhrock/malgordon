@@ -95,7 +95,7 @@ def md(text):
 
 # ---------- layout ----------
 
-NAV = [('/', 'Home'), ('/products/', 'Products'), ('/games/', 'Games'), ('/blog/', 'Blog'), ('/about/', 'About'), ('/work-with-me/', 'Work with me'), ('/contact/', 'Contact')]
+NAV = [('/', 'Home'), ('/products/', 'Products'), ('/games/', 'Games'), ('/christmas/', 'Christmas'), ('/blog/', 'Blog'), ('/about/', 'About'), ('/work-with-me/', 'Work with me'), ('/contact/', 'Contact')]
 SOCIALS = [('https://x.com/malgordon/', 'X'), ('https://www.linkedin.com/in/malcolmgordon/', 'LinkedIn'), ('https://www.facebook.com/malcolm.gordon', 'Facebook'),
            ('https://www.instagram.com/malgordon/', 'Instagram'), ('https://www.tiktok.com/@mal_gordon', 'TikTok'), ('https://www.youtube.com/@MalcolmGordonliveshere', 'YouTube')]
 
@@ -170,7 +170,7 @@ def footer(scripts=''):
     <div>
       <div>© {TODAY.year} Malcolm Gordon · Perth, Western Australia</div>
       <nav class="foot-links" aria-label="Footer">
-        <a href="/products/">Products</a><a href="/games/">Games</a><a href="/blog/">Blog</a><a href="/feed.xml">RSS</a><a href="/privacy/">Privacy</a><a href="/malspace/">MalSpace</a>
+        <a href="/products/">Products</a><a href="/games/">Games</a><a href="/christmas/">Christmas</a><a href="/blog/">Blog</a><a href="/feed.xml">RSS</a><a href="/privacy/">Privacy</a><a href="/malspace/">MalSpace</a>
       </nav>
     </div>
     <a class="p30-badge" href="https://30products30days.com/?ref=badge" rel="noopener"><img src="/assets/logos/30p30d-launch-badge.svg" alt="" width="30" height="30">Part of 30 Products 30 Days</a>
@@ -455,6 +455,22 @@ def build_games():
                'description': desc, 'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(items), 'itemListElement': [
                    {'@type': 'ListItem', 'position': i + 1, 'url': f'{SITE}/products/{p["slug"]}/', 'name': p['name']} for i, p in enumerate(items)]}}]
     page('/games/', 'Games and puzzles — Mal Gordon', desc, body, active='/games/', jsonld=jsonld)
+
+
+def build_christmas():
+    items = [p for p in newest if 'Christmas' in p['categories']]
+    desc = f'{len(items)} Christmas products launched by Mal Gordon, newest first: festive browser games and an advent calendar maker.'
+    body = f'''<section class="page-hero page-hero--orange">
+  <h1>Christmas</h1>
+  <p>{len(items)} Christmas products, newest first. Festive browser games and an advent calendar maker.</p>
+</section>
+<div class="section">
+  {card_grid(items)}
+</div>'''
+    jsonld = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Christmas products — Mal Gordon', 'url': SITE + '/christmas/',
+               'description': desc, 'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(items), 'itemListElement': [
+                   {'@type': 'ListItem', 'position': i + 1, 'url': f'{SITE}/products/{p["slug"]}/', 'name': p['name']} for i, p in enumerate(items)]}}]
+    page('/christmas/', 'Christmas — Mal Gordon', desc, body, active='/christmas/', jsonld=jsonld)
 
 
 def app_category(p):
@@ -836,7 +852,7 @@ def build_feeds():
 
 
 def clean_generated():
-    for d_ in ['page', 'products', 'games', 'blog', 'ventures', 'about', 'contact', 'work-with-me', 'privacy']:
+    for d_ in ['page', 'products', 'games', 'christmas', 'blog', 'ventures', 'about', 'contact', 'work-with-me', 'privacy']:
         shutil.rmtree(os.path.join(ROOT, d_), ignore_errors=True)
 
 
@@ -845,6 +861,7 @@ if __name__ == '__main__':
     build_home()
     build_products_index()
     build_games()
+    build_christmas()
     build_product_pages()
     build_blog()
     build_about()
