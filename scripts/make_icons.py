@@ -139,6 +139,9 @@ G['brickmycat'] = ('yellow', f'<path d="M26 98V44l10-20 16 16h16l16-16 10 20v54z
 # 52 How Many Drinks: drinks fridge with cans and bottles, and a count badge
 G['howmanydrinks'] = ('sky', f'<rect x="24" y="16" width="56" height="88" rx="6" fill="{W}" {S4}/><path d="M24 46h56M24 76h56" {S4}/><rect x="32" y="28" width="10" height="16" rx="2" fill="{PAL["orange"]}" {S4}/><rect x="47" y="28" width="10" height="16" rx="2" fill="{PAL["lime"]}" {S4}/><rect x="62" y="28" width="10" height="16" rx="2" fill="{PAL["orange"]}" {S4}/><path d="M36 74V62l3-5v-3h4v3l3 5v12zM56 74V62l3-5v-3h4v3l3 5v12z" fill="{PAL["mint"]}" {S4}/><path d="M72 84v10" {S}/><circle cx="90" cy="34" r="18" fill="{PAL["yellow"]}" {S4}/>{txt("#",22,42,x=90)}')
 
+# 53 Type Rush: three fanned type cards with a letter g on the front card
+G['typerush'] = ('yellow', f'<g transform="translate(10.8 9) scale(.82)"><g transform="rotate(-18 36 90)"><rect x="18" y="34" width="38" height="54" rx="6" fill="{PAL["lilac"]}" {S4}/></g><g transform="rotate(18 84 90)"><rect x="64" y="34" width="38" height="54" rx="6" fill="{PAL["orange"]}" {S4}/></g><rect x="37" y="24" width="46" height="66" rx="7" fill="{W}" {S4}/><circle cx="58" cy="50" r="10" fill="none" {S}/><path d="M69 40v28c0 8-5 11-11 11-5 0-9-2-10-5" fill="none" {S}/><path d="M36 102h48" {S}/></g>')
+
 def main(out):
     os.makedirs(out, exist_ok=True)
     try:
