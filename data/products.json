@@ -1360,5 +1360,24 @@
   "p30_day": 27,
   "post": "Find Barry is a hidden-character game that plays in your phone browser. It is for anyone who likes searching a busy picture for one familiar face.\n\nBarry wears a yellow bucket hat, a teal jumper and a moustache, and he is somewhere in a crowded park. Pinch to zoom, drag to look around, and tap him before the clock runs out.\n\n- Eight levels, from 40 people in the park to 400\n- Lookalikes who have borrowed bits of his outfit, and fakes with no moustache\n- A wrong tap costs 5 seconds\n- Later levels add disguises, a marching band and a Barry who runs when you are distracted\n\nIt is free, with no download.\n\nPlay it at https://findbarry.30products30days.com/",
   "number": 54
+ },
+ {
+  "slug": "revenueraisers",
+  "name": "Revenue Raisers",
+  "date": "2026-12-25",
+  "url": "https://revenueraisers.30products30days.com/",
+  "categories": [
+   "Games",
+   "Mobile first"
+  ],
+  "pitch": "Hide speed cameras around a busy city, fine every driver you can and move on before word gets out.",
+  "description": "A satirical strategy game for your phone. Scout an isometric city, hide camera vehicles beside its roads and chase a revenue target through one day and night.",
+  "outcomes": [],
+  "skills": [],
+  "role": "2026 \u2014 Present \u00b7 Founder",
+  "screenshot": "assets/projects/revenueraisers.jpg",
+  "p30_day": null,
+  "post": "Revenue Raisers is a strategy game about speed cameras that plays in your phone browser. It is for anyone who has opened a fine for 2 km/h over and wondered whether it was really about safety.\n\nYou have one city, one day and a revenue target. Scout the main roads, drag your camera vehicles into place, then start the clock.\n\n- See exactly what each camera can see, and where drivers can see it\n- Hide too well and the bushes block your view. Hide badly and everyone slows down\n- Drivers learn your spots, so keep moving\n- After dark, every flash lights up the road\n- Crashes are counted, but they are not part of your target\n\nIt is satire. The city, the drivers and the fines are made up.\n\nPlay it at https://revenueraisers.30products30days.com/",
+  "number": 55
  }
 ]

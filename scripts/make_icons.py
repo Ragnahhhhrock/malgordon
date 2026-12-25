@@ -144,6 +144,9 @@ G['typerush'] = ('yellow', f'<g transform="translate(10.8 9) scale(.82)"><g tran
 
 # 54 Find Barry: Barry in his bucket hat and moustache, under a magnifying glass
 G['findbarry'] = ('mint', f'<path d="M80 80l18 18" stroke="{INK}" stroke-width="12" stroke-linecap="round"/><circle cx="55" cy="56" r="35" fill="{W}" {S}/><path d="M36 84c0-9 7-14 19-14s19 5 19 14c-10 9-28 9-38 0z" fill="{PAL["blue"]}" {S4}/><circle cx="55" cy="56" r="16" fill="#F3C9A5" {S4}/><path d="M33 48c6-4 10-5 11-8l3-11h16l3 11c1 3 5 4 11 8-10 5-34 5-44 0z" fill="{PAL["yellow"]}" {S4}/><circle cx="49" cy="57" r="2.2" fill="{INK}"/><circle cx="61" cy="57" r="2.2" fill="{INK}"/><path d="M46 66c3-5 7-4 9-2 2-2 6-3 9 2-4 1-7 1-9-1-2 2-5 2-9 1z" fill="{INK}" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/>')
+# Revenue Raisers: speed sign with a camera hiding behind a bush
+G['revenueraisers'] = ('sky', f'<path d="M60 60v34" {S}/><circle cx="60" cy="46" r="30" fill="{W}" {S}/><circle cx="60" cy="46" r="21" fill="none" stroke="{PAL["orange"]}" stroke-width="8"/><rect x="47" y="38" width="26" height="18" rx="3" fill="{INK}"/><path d="M54 38l3-5h6l3 5z" fill="{INK}"/><circle cx="60" cy="47" r="5" fill="{W}"/><path d="M16 104c-2-12 8-18 15-15 3-11 18-13 24-3 6-8 20-8 23 2 8-5 20 0 22 16z" fill="{PAL["lime"]}" {S4}/>')
+
 
 def main(out):
     os.makedirs(out, exist_ok=True)

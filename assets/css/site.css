@@ -493,3 +493,6 @@ figure.shot { margin: 0 0 24px; }
 .xmas-banner-on .xmas-banner:hover { color: var(--white); }
 .xmas-banner:hover .xmas-banner__cta { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
 @media print { .snow, .xmas-banner-on .xmas-banner { display: none; } }
+
+/* Long web addresses must not push a button out of its card on phones. */
+.btn { max-width: 100%; overflow-wrap: anywhere; }
