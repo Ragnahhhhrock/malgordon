@@ -1337,7 +1337,7 @@
   "skills": [],
   "role": "2026 \u2014 Present \u00b7 Founder",
   "screenshot": "assets/projects/typerush.jpg",
-  "p30_day": null,
+  "p30_day": 28,
   "post": "Type Rush is a quick font-guessing game that plays in your browser. It is for designers, type nerds and anyone who has ever squinted at a sign and wondered which font it was.\n\nStudy the letters before they disappear, then tap the matching font. Each round shows one fewer letter and gives you less time to look and guess, so by round ten you are working from a single letter.\n\n- Ten rounds, about a minute per game\n- Sixteen fonts to tell apart\n- 100 points for a correct answer, and up to 100 more for speed\n- A top ten high score table\n\nIt is free, with no download.\n\nPlay it at https://typerush.30products30days.com/",
   "number": 53
  },
@@ -1379,5 +1379,24 @@
   "p30_day": null,
   "post": "Revenue Raisers is a strategy game about speed cameras that plays in your phone browser. It is for anyone who has opened a fine for 2 km/h over and wondered whether it was really about safety.\n\nYou have one city, one day and a revenue target. Scout the main roads, drag your camera vehicles into place, then start the clock.\n\n- See exactly what each camera can see, and where drivers can see it\n- Hide too well and the bushes block your view. Hide badly and everyone slows down\n- Drivers learn your spots, so keep moving\n- After dark, every flash lights up the road\n- Crashes are counted, but they are not part of your target\n\nIt is satire. The city, the drivers and the fines are made up.\n\nPlay it at https://revenueraisers.30products30days.com/",
   "number": 55
+ },
+ {
+  "slug": "kestrelstrike",
+  "name": "Kestrel Strike",
+  "date": "2026-12-26",
+  "url": "https://kestrelstrike.30products30days.com/",
+  "categories": [
+   "Games",
+   "Mobile first"
+  ],
+  "pitch": "A neon arcade flyer: dodge a glowing toy-sized canyon, shoot down fighters, bomb tanks and top the global board.",
+  "description": "A free neon arcade flying game for your browser. Fly a glowing canyon, switch between guns, missiles and bombs, and chase the global high score table.",
+  "outcomes": [],
+  "skills": [],
+  "role": "2026 \u2014 Present \u00b7 Founder",
+  "screenshot": "assets/projects/kestrelstrike.jpg",
+  "p30_day": 29,
+  "post": "Kestrel Strike is an arcade flying game that plays in your browser. It is for anyone who grew up on classic scrolling shooters.\n\nFly low through a glowing, toy-sized neon canyon. Canyon runs are pure flying: thread energy gates, slip round rock spires and sliding pylons, and go over or under bridges. In combat zones you switch between guns, homing missiles and bombs to take down fighters, gunships, tanks, flak guns and depots.\n\n- Speed and danger build the further you get\n- Clearing a section patches your hull\n- Hit a bridge's glowing weak points to bring it down\n- One global high score table for every pilot\n- A drum and bass soundtrack\n\nPlay it with a keyboard, or with the touch stick on your phone. It is free, with no download.\n\nPlay it at https://kestrelstrike.30products30days.com/",
+  "number": 56
  }
 ]

@@ -242,5 +242,18 @@
   ],
   "pitch": "Stocktake a drinks fridge in one photo. Every can, bottle and carton counted and sorted in about 30 seconds.",
   "body": "How Many Drinks is a phone stocktake tool for anyone who counts drinks fridges by hand at the back of a bar, cafe or shop.\n\n- Scan: open the doors and take one photo per door. Stacked cans and door racks count too.\n- Check: anything it isn't sure of is highlighted at the top, and you fix a number with one tap.\n- Save and export: counts are saved by location with the change since your last count, ready to export as a CSV for your order sheet.\n\nIt's built one-handed, with big buttons along the bottom for when your other hand is holding the fridge door. There's no account, and photos are used only to count and aren't stored.\n\nNext stocktake, try one fridge with your phone: https://howmanydrinks.com/"
+ },
+ {
+  "day": 29,
+  "slug": "kestrelstrike",
+  "name": "Kestrel Strike",
+  "date": "2026-12-26",
+  "url": "https://kestrelstrike.30products30days.com/",
+  "categories": [
+   "Games",
+   "Mobile first"
+  ],
+  "pitch": "A neon arcade flyer: dodge a glowing toy-sized canyon, shoot down fighters, bomb tanks and top the global board.",
+  "body": "Kestrel Strike is an arcade flying game that plays in your browser. It is for anyone who grew up on classic scrolling shooters.\n\nFly low through a glowing, toy-sized neon canyon. Canyon runs are pure flying: thread energy gates, slip round rock spires and sliding pylons, and go over or under bridges. In combat zones you switch between guns, homing missiles and bombs to take down fighters, gunships, tanks, flak guns and depots.\n\n- Speed and danger build the further you get\n- Clearing a section patches your hull\n- Hit a bridge's glowing weak points to bring it down\n- One global high score table for every pilot\n- A drum and bass soundtrack\n\nPlay it with a keyboard, or with the touch stick on your phone. It is free, with no download.\n\nPlay it at https://kestrelstrike.30products30days.com/"
  }
 ]

@@ -147,6 +147,9 @@ G['findbarry'] = ('mint', f'<path d="M80 80l18 18" stroke="{INK}" stroke-width="
 # Revenue Raisers: speed sign with a camera hiding behind a bush
 G['revenueraisers'] = ('sky', f'<path d="M60 60v34" {S}/><circle cx="60" cy="46" r="30" fill="{W}" {S}/><circle cx="60" cy="46" r="21" fill="none" stroke="{PAL["orange"]}" stroke-width="8"/><rect x="47" y="38" width="26" height="18" rx="3" fill="{INK}"/><path d="M54 38l3-5h6l3 5z" fill="{INK}"/><circle cx="60" cy="47" r="5" fill="{W}"/><path d="M16 104c-2-12 8-18 15-15 3-11 18-13 24-3 6-8 20-8 23 2 8-5 20 0 22 16z" fill="{PAL["lime"]}" {S4}/>')
 
+# 56 Kestrel Strike: a jet flying over a neon canyon
+G['kestrelstrike'] = ('lilac', f'<path d="M12 104l20-20 12 10 18-20 16 16 26-18v32z" fill="{PAL["orange"]}" {S4}/><path d="M8 44h12" stroke="{PAL["yellow"]}" stroke-width="8" stroke-linecap="round"/><path d="M104 44L78 38 62 16h-9l5 22-22 2-8-11h-6l3 15-3 15h6l8-11 22 2-5 22h9l16-22z" fill="{W}" {S4}/><path d="M80 44h10" stroke="{PAL["sky"]}" stroke-width="6" stroke-linecap="round"/>')
+
 
 def main(out):
     os.makedirs(out, exist_ok=True)
