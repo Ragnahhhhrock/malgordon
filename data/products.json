@@ -1398,5 +1398,25 @@
   "p30_day": 29,
   "post": "Kestrel Strike is an arcade flying game that plays in your browser. It is for anyone who grew up on classic scrolling shooters.\n\nFly low through a glowing, toy-sized neon canyon. Canyon runs are pure flying: thread energy gates, slip round rock spires and sliding pylons, and go over or under bridges. In combat zones you switch between guns, homing missiles and bombs to take down fighters, gunships, tanks, flak guns and depots.\n\n- Speed and danger build the further you get\n- Clearing a section patches your hull\n- Hit a bridge's glowing weak points to bring it down\n- One global high score table for every pilot\n- A drum and bass soundtrack\n\nPlay it with a keyboard, or with the touch stick on your phone. It is free, with no download.\n\nPlay it at https://kestrelstrike.30products30days.com/",
   "number": 56
+ },
+ {
+  "slug": "ravesim",
+  "name": "Rave Sim",
+  "date": "2026-12-27",
+  "url": "https://ravesim.30products30days.com/",
+  "categories": [
+   "Video",
+   "Music",
+   "Web"
+  ],
+  "pitch": "Step back onto the floor at Entropy III, Perth's Embassy Ballroom rave of December 1997, rebuilt in 3D.",
+  "description": "A 3D reconstruction of Perth's Embassy Ballroom for the Entropy III rave of December 1997, synced to the original camera footage. Watch from the dancefloor, the DJ box or the bar, or walk the room yourself.",
+  "outcomes": [],
+  "skills": [],
+  "role": "2026 \u2014 Present \u00b7 Founder",
+  "screenshot": "assets/projects/ravesim.jpg",
+  "p30_day": 30,
+  "post": "Rave Sim takes you back to Entropy III, a rave at the Embassy Ballroom in Perth, Western Australia, in December 1997. It is for anyone who was there, and for anyone curious about Perth's 1990s rave scene.\n\nOriginal camera footage of the night plays alongside a 3D reconstruction of the ballroom, so you can watch from the dancefloor, the front row, the DJ box, the rear bar and more.\n\n- Follow the camera tapes exactly, or start the three-hour extended replay\n- Jump to UltraSonic's set, the light show or the dressing room\n- Walk the room with WASD, take photos and record clips\n\nIt runs in your browser, with no download. Note: the footage contains flashing lights. Simulated strobes are off by default.\n\nOpen it at https://ravesim.30products30days.com/",
+  "number": 57
  }
 ]

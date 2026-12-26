@@ -150,6 +150,9 @@ G['revenueraisers'] = ('sky', f'<path d="M60 60v34" {S}/><circle cx="60" cy="46"
 # 56 Kestrel Strike: a jet flying over a neon canyon
 G['kestrelstrike'] = ('lilac', f'<path d="M12 104l20-20 12 10 18-20 16 16 26-18v32z" fill="{PAL["orange"]}" {S4}/><path d="M8 44h12" stroke="{PAL["yellow"]}" stroke-width="8" stroke-linecap="round"/><path d="M104 44L78 38 62 16h-9l5 22-22 2-8-11h-6l3 15-3 15h6l8-11 22 2-5 22h9l16-22z" fill="{W}" {S4}/><path d="M80 44h10" stroke="{PAL["sky"]}" stroke-width="6" stroke-linecap="round"/>')
 
+# 57 Rave Sim: mirror ball hanging over the dancefloor, with light beams
+G['ravesim'] = ('lilac', f'<path d="M60 8v18" {S}/><path d="M20 104l26-40M100 104L74 64" stroke="{PAL["yellow"]}" stroke-width="10" stroke-linecap="round"/><path d="M14 104h92" {S}/><circle cx="60" cy="54" r="28" fill="{PAL["sky"]}" {S4}/><path d="M32 54h56M36 40h48M36 68h48M60 26v56" fill="none" stroke="{INK}" stroke-width="3"/><path d="M60 26c-14 8-14 48 0 56M60 26c14 8 14 48 0 56" fill="none" stroke="{INK}" stroke-width="3"/><path d="M42 36l6 4-6 4z" fill="{W}"/><circle cx="96" cy="24" r="5" fill="{PAL["pink"]}" {S4}/><circle cx="22" cy="30" r="4" fill="{PAL["lime"]}" {S4}/>')
+
 
 def main(out):
     os.makedirs(out, exist_ok=True)
