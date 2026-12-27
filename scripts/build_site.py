@@ -374,13 +374,13 @@ def build_home():
     <button class="reel__sound" type="button" aria-pressed="false">Sound on</button>
   </figure>
 </section>
-<section class="banner" aria-label="Now running">
+<section class="banner" aria-label="Announcement">
   <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
-    <span class="banner__label">NOW RUNNING</span>
+    <span class="banner__label">THAT'S A WRAP</span>
     <span class="banner__title">30 Products 30 Days</span>
-    <span class="banner__text">A public challenge to ship 30 products in 30 days.</span>
+    <span class="banner__text">The stats, the highs and lows, and every product.</span>
   </div>
-  <a href="https://30products30days.com/" rel="noopener">Follow along →</a>
+  <a href="https://30products30days.com/wrap-up/" data-outbound="30 Products 30 Days wrap-up" rel="noopener">Read the wrap-up →</a>
 </section>
 <h2 class="sr-only">Latest launches</h2>'''
             tail = f'''
