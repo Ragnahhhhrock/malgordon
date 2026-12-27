@@ -60,7 +60,7 @@ SITE = [
 
 # 30 Products 30 Days day numbers for products that are also on the challenge
 P30_DAY = {'adventcalendarcreator': 1, 'baublesmash': 2, 'mybirthdayvideo': 3, '30products30days': 7,
-           'readmyspread': 9, 'breakdancehero': 12, 'ranairwing': 22, 'tinselpatrol': 28}
+           'readmyspread': 9, 'breakdancehero': 12}
 
 HOME = open(os.path.join(ROOT, 'scripts', 'old_home_cards.html'), encoding='utf-8').read()
 CARD_PITCH = {re.search(r'projects/([^.]+)\.html', a).group(1): clean(re.search(r'<p>(.*?)</p>', a, re.S).group(1))
