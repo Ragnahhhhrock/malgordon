@@ -153,6 +153,9 @@ G['kestrelstrike'] = ('lilac', f'<path d="M12 104l20-20 12 10 18-20 16 16 26-18v
 # 57 Rave Sim: mirror ball hanging over the dancefloor, with light beams
 G['ravesim'] = ('lilac', f'<path d="M60 8v18" {S}/><path d="M20 104l26-40M100 104L74 64" stroke="{PAL["yellow"]}" stroke-width="10" stroke-linecap="round"/><path d="M14 104h92" {S}/><circle cx="60" cy="54" r="28" fill="{PAL["sky"]}" {S4}/><path d="M32 54h56M36 40h48M36 68h48M60 26v56" fill="none" stroke="{INK}" stroke-width="3"/><path d="M60 26c-14 8-14 48 0 56M60 26c14 8 14 48 0 56" fill="none" stroke="{INK}" stroke-width="3"/><path d="M42 36l6 4-6 4z" fill="{W}"/><circle cx="96" cy="24" r="5" fill="{PAL["pink"]}" {S4}/><circle cx="22" cy="30" r="4" fill="{PAL["lime"]}" {S4}/>')
 
+# 58 Tiny Car Collection: a toy car on a blister card with a peg hole
+G['tinycarcollection'] = ('sky', f'<rect x="24" y="14" width="72" height="92" rx="8" fill="{PAL["yellow"]}" {S4}/><path d="M50 26h20" {S}/><path d="M34 40h52" {S4}/><path d="M16 84V72c0-5 4-7 9-8l12-2 10-12h26l13 13 10 2c5 1 8 4 8 9v10z" fill="{PAL["orange"]}" {S4}/><path d="M45 63l7-7h7v7zM66 56h5l7 7H66z" fill="{W}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/><circle cx="36" cy="85" r="9" fill="{W}" {S4}/><circle cx="84" cy="85" r="9" fill="{W}" {S4}/><circle cx="36" cy="85" r="2.5" fill="{INK}"/><circle cx="84" cy="85" r="2.5" fill="{INK}"/>')
+
 
 def main(out):
     os.makedirs(out, exist_ok=True)

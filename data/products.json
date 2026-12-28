@@ -1418,5 +1418,25 @@
   "p30_day": 30,
   "post": "Rave Sim takes you back to Entropy III, a rave at the Embassy Ballroom in Perth, Western Australia, in December 1997. It is for anyone who was there, and for anyone curious about Perth's 1990s rave scene.\n\nOriginal camera footage of the night plays alongside a 3D reconstruction of the ballroom, so you can watch from the dancefloor, the front row, the DJ box, the rear bar and more.\n\n- Follow the camera tapes exactly, or start the three-hour extended replay\n- Jump to UltraSonic's set, the light show or the dressing room\n- Walk the room with WASD, take photos and record clips\n\nIt runs in your browser, with no download. Note: the footage contains flashing lights. Simulated strobes are off by default.\n\nOpen it at https://ravesim.30products30days.com/",
   "number": 57
+ },
+ {
+  "slug": "tinycarcollection",
+  "name": "Tiny Car Collection",
+  "date": "2026-12-28",
+  "url": "https://tinycarcollection.malgordon.com/",
+  "categories": [
+   "Photos",
+   "Productivity",
+   "Mobile first"
+  ],
+  "pitch": "Scan a Hot Wheels car in the shop and find out if it's already in the collection.",
+  "description": "A free catalogue for Hot Wheels collectors. Scan your cars, list the ones you want, and share a link so gift buyers can check a car before they buy it.",
+  "outcomes": [],
+  "skills": [],
+  "role": "2026 \u2014 Present \u00b7 Founder",
+  "screenshot": "assets/projects/tinycarcollection.jpg",
+  "p30_day": null,
+  "post": "Tiny Car Collection is a catalogue for Hot Wheels collectors, and for the people who buy them gifts. It answers one question in the shop: do they already have this one?\n\nPhotograph a car in its packaging and it reads the card, finds the exact release and tells you if it is already in the collection.\n\n- Browse my own collection of 221 cars by make, model or year\n- Start your own collection, and list the cars you want\n- Share your link with family and friends, so they can check a car before they buy it\n- Gift buyers don't need an account\n\nIt is free, and it runs in your phone browser.\n\nOpen it at https://tinycarcollection.malgordon.com/",
+  "number": 58
  }
 ]
