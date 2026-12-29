@@ -47,8 +47,8 @@ Labels: 11–13px, 600–700, uppercase, letter-spacing 0.08–0.12em. Body 16px
 - **CTA panel:** blue card, white text, white button.
 - **Footer:** white bar, links, the "Part of 30 Products 30 Days" badge.
 
-## Mal Gordon badge (every launch)
-An orange pill that reads "Mal Gordon" and links to `https://malgordon.com`. Every new product launch must include it **in the footer of the product's home page**, and on no other page.
+## Mal Gordon Made badge (every launch)
+An orange pill that reads "Mal Gordon Made" and links to `https://malgordon.com`. Every new product launch must include it **in the footer of the product's home page**, and on no other page.
 - Paste `assets/logos/mal-gordon-badge.html` into the footer as is. It is self-contained: no font, stylesheet or external request.
 - Standalone image: `assets/logos/mal-gordon-badge.svg`. Regenerate both with `scripts/make_mal_badge.py`.
 - Do not change the text, colours or link. Before launch, check that it is visible, clickable and not covered at mobile width. If the home page has no footer (a full-screen game, for example), add a small one on the start screen.

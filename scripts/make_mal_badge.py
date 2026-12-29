@@ -1,4 +1,4 @@
-"""Generate the "Mal Gordon" pill badge placed in the home page footer of every launch.
+"""Generate the "Mal Gordon Made" pill badge placed in the home page footer of every launch.
 
 Writes assets/logos/mal-gordon-badge.svg (text converted to outlines, so no font is
 needed) and assets/logos/mal-gordon-badge.html (the snippet to paste into a product).
@@ -12,7 +12,7 @@ from fontTools.pens.transformPen import TransformPen
 ROOT = Path(__file__).resolve().parent.parent
 FONT = next(p for p in sorted((ROOT / "scripts/fonts").iterdir())
             if "grotesk" in p.name.lower() and p.suffix in {".ttf", ".otf", ".woff2"})
-TEXT, SIZE, H, PAD, SHADOW, STROKE = "Mal Gordon", 17, 40, 20, 3, 2
+TEXT, SIZE, H, PAD, SHADOW, STROKE = "Mal Gordon Made", 17, 40, 20, 3, 2
 
 font = TTFont(FONT)
 if "fvar" in font:
@@ -39,8 +39,8 @@ def svg(attrs):
 
 
 out = ROOT / "assets/logos"
-(out / "mal-gordon-badge.svg").write_text(svg('role="img" aria-label="Mal Gordon"') + "\n")
+(out / "mal-gordon-badge.svg").write_text(svg('role="img" aria-label="Mal Gordon Made"') + "\n")
 (out / "mal-gordon-badge.html").write_text(
-    '<a href="https://malgordon.com" aria-label="Mal Gordon" '
+    '<a href="https://malgordon.com" aria-label="Mal Gordon Made" '
     'style="display:inline-block;line-height:0;text-decoration:none">'
     + svg('aria-hidden="true" focusable="false" style="display:block"') + "</a>\n")
