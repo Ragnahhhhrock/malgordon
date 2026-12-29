@@ -160,6 +160,10 @@ G['tinycarcollection'] = ('sky', f'<rect x="24" y="14" width="72" height="92" rx
 G['excessbaggage'] = ('yellow', f'<path d="M50 18V8h20v10" fill="none" {S4}/><rect x="34" y="18" width="52" height="24" rx="6" fill="{PAL["sky"]}" {S4}/><path d="M48 18v24M72 18v24" {S4}/><rect x="20" y="42" width="80" height="36" rx="8" fill="{PAL["orange"]}" {S4}/><path d="M40 42v36M80 42v36" {S4}/><path d="M10 84h100" {S}/><path d="M26 86h68l6 24H20z" fill="{W}" {S4}/><path d="M46 106a14 14 0 0 1 28 0M60 106l7-9" fill="none" {S4}/>')
 
 
+# 60 Malcade: arcade cabinet with a lit marquee, screen, joystick and coin door
+G['malcade'] = ('lilac', f'<path d="M34 12h52v24l-6 6v18l10 12v36H30V72l10-12V42l-6-6z" fill="{PAL["orange"]}" {S4}/><rect x="34" y="12" width="52" height="16" rx="3" fill="{PAL["yellow"]}" {S4}/><path d="M46 20h28" {S4}/><rect x="44" y="34" width="32" height="24" rx="3" fill="{PAL["sky"]}" {S4}/><path d="M56 40l10 6-10 6z" fill="{INK}"/><path d="M40 60h40l10 14H30z" fill="{W}" {S4}/><path d="M50 69V59" {S4}/><circle cx="50" cy="57" r="5" fill="{PAL["pink"]}" {S4}/><circle cx="68" cy="67" r="3.5" fill="{INK}"/><rect x="50" y="83" width="20" height="17" rx="2" fill="{PAL["lime"]}" {S4}/><path d="M60 88v6" {S4}/>')
+
+
 def main(out):
     os.makedirs(out, exist_ok=True)
     try:
