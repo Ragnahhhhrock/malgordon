@@ -247,7 +247,6 @@ def launch_card(p, i=0, hidden=False):
     return f'''<li data-cats="{cats}"{hid}><article class="lcard" style="--n:{i % 3}">
   <div class="lcard__mediawrap">
     <a class="lcard__media{cls}" href="{e(p["url"])}" data-outbound="{e(p["name"])}" rel="noopener" tabindex="-1" aria-hidden="true">{media}</a>
-    <span class="lcard__no">#{p["number"]}</span>
   </div>
   <div class="lcard__body">
     <div class="lcard__head">
