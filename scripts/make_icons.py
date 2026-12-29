@@ -156,6 +156,9 @@ G['ravesim'] = ('lilac', f'<path d="M60 8v18" {S}/><path d="M20 104l26-40M100 10
 # 58 Tiny Car Collection: a toy car on a blister card with a peg hole
 G['tinycarcollection'] = ('sky', f'<rect x="24" y="14" width="72" height="92" rx="8" fill="{PAL["yellow"]}" {S4}/><path d="M50 26h20" {S}/><path d="M34 40h52" {S4}/><path d="M16 84V72c0-5 4-7 9-8l12-2 10-12h26l13 13 10 2c5 1 8 4 8 9v10z" fill="{PAL["orange"]}" {S4}/><path d="M45 63l7-7h7v7zM66 56h5l7 7H66z" fill="{W}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/><circle cx="36" cy="85" r="9" fill="{W}" {S4}/><circle cx="84" cy="85" r="9" fill="{W}" {S4}/><circle cx="36" cy="85" r="2.5" fill="{INK}"/><circle cx="84" cy="85" r="2.5" fill="{INK}"/>')
 
+# 59 Excess Baggage Calculator: two stacked suitcases on an airport scale with a dial
+G['excessbaggage'] = ('yellow', f'<path d="M50 18V8h20v10" fill="none" {S4}/><rect x="34" y="18" width="52" height="24" rx="6" fill="{PAL["sky"]}" {S4}/><path d="M48 18v24M72 18v24" {S4}/><rect x="20" y="42" width="80" height="36" rx="8" fill="{PAL["orange"]}" {S4}/><path d="M40 42v36M80 42v36" {S4}/><path d="M10 84h100" {S}/><path d="M26 86h68l6 24H20z" fill="{W}" {S4}/><path d="M46 106a14 14 0 0 1 28 0M60 106l7-9" fill="none" {S4}/>')
+
 
 def main(out):
     os.makedirs(out, exist_ok=True)

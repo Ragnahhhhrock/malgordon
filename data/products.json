@@ -1438,5 +1438,25 @@
   "p30_day": null,
   "post": "Tiny Car Collection is a catalogue for Hot Wheels collectors, and for the people who buy them gifts. It answers one question in the shop: do they already have this one?\n\nPhotograph a car in its packaging and it reads the card, finds the exact release and tells you if it is already in the collection.\n\n- Browse my own collection of 221 cars by make, model or year\n- Start your own collection, and list the cars you want\n- Share your link with family and friends, so they can check a car before they buy it\n- Gift buyers don't need an account\n\nIt is free, and it runs in your phone browser.\n\nOpen it at https://tinycarcollection.malgordon.com/",
   "number": 58
+ },
+ {
+  "slug": "excessbaggage",
+  "name": "Excess Baggage Calculator",
+  "date": "2026-12-29",
+  "url": "https://excessbaggage.malgordon.com/",
+  "categories": [
+   "Finance",
+   "Productivity",
+   "Mobile first"
+  ],
+  "pitch": "Compare what seven airlines charge for extra checked bags on your route, before you pay.",
+  "description": "A free calculator for extra checked baggage fees. Pick a route and a weight, compare seven airlines, and see if you pay less before flying or by splitting the trip.",
+  "outcomes": [],
+  "skills": [],
+  "role": "2026 \u2014 Present \u00b7 Founder",
+  "screenshot": "assets/projects/excessbaggage.jpg",
+  "p30_day": null,
+  "post": "Excess Baggage Calculator compares what seven airlines charge for extra checked bags. It is for anyone flying with more than their ticket allows.\n\nThe difference can be large. For 20 kg extra from Perth to London, the fee is up to A$339 with one airline and up to A$1,848 with another, based on fees read in late December 2026.\n\nChoose your route, set the extra weight from 5 to 50 kg, and the cheapest airline goes to the top.\n\n- Compare the price before flying with the price at the airport\n- See the cheapest airline at each weight\n- Check if two separate tickets would cost less than one\n- See where your extra weight costs least to fly from your city\n\nIt covers Qantas, Virgin Australia, Jetstar, Singapore Airlines, Emirates, Cathay Pacific and Qatar Airways, with prices in AUD, USD or SGD. The figures are bag fees only, not airfares, and airlines can change them, so confirm yours before you pay.\n\nIt is free, and it runs in your phone browser.\n\nOpen it at https://excessbaggage.malgordon.com/",
+  "number": 59
  }
 ]
