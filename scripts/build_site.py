@@ -462,6 +462,10 @@ def build_games():
   <h1>Games and puzzles</h1>
   <p>{len(items)} browser games and puzzles, newest first. Most run on a phone with no install.</p>
 </section>
+<section class="banner" aria-label="Announcement">
+  <span class="banner__title">Play these in an arcade</span>
+  <a href="https://malcade.malgordon.com/" data-outbound="Malcade" rel="noopener">Enter Malcade →</a>
+</section>
 <div class="section">
   {card_grid(items)}
 </div>'''
