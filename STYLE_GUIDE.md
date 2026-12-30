@@ -47,14 +47,14 @@ Labels: 11–13px, 600–700, uppercase, letter-spacing 0.08–0.12em. Body 16px
 - **CTA panel:** blue card, white text, white button.
 - **Footer:** white bar, links, the "Part of 30 Products 30 Days" badge.
 
-## Mal Gordon Made badge (every launch)
-A badge with the profile photo that reads "Mal Gordon Made" and links to `https://malgordon.com`. Every new product launch must include it **in the footer of the product's home page**, and on no other page, unless Malcolm chooses another position for that product.
+## Mal Gordon badge (every launch)
+A badge with the profile photo that reads "Mal Gordon" and links to `https://malgordon.com`. Every new product launch must include it **in the footer of the product's home page**, and on no other page, unless Malcolm chooses another position for that product.
 
 **Match the product's design system.** Use `assets/logos/mal-gordon-badge-themed.html` and set its `--mgm-*` properties from the product's own tokens, so that the badge looks like the buttons and panels around it:
 
 | Property | Set it from |
 |---|---|
-| `--mgm-bg`, `--mgm-ink`, `--mgm-accent` | Panel or button fill, text, and the colour of "Made" |
+| `--mgm-bg`, `--mgm-ink` | Panel or button fill and text |
 | `--mgm-border`, `--mgm-radius`, `--mgm-shadow` | Button border, corners and shadow |
 | `--mgm-photo-radius`, `--mgm-photo-border` | Round photo for pill designs, square for square ones |
 | `--mgm-font`, `--mgm-height`, `--mgm-gap` | Button type, and the height of the controls beside it |
