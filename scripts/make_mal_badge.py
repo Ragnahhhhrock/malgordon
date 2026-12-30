@@ -1,8 +1,11 @@
 """Generate the "Mal Gordon Made" photo pill badge placed in the home page footer of every launch.
 
 Writes assets/logos/mal-gordon-badge.svg and assets/logos/mal-gordon-badge.html (the
-snippet to paste into a product). Text is converted to outlines and the photo is
-embedded, so neither file needs a font or an external request.
+default snippet). Text is converted to outlines and the photo is embedded, so neither
+file needs a font or an external request.
+
+Also writes assets/logos/mal-gordon-badge-themed.html: the same badge as live text, styled
+by --mgm-* custom properties so that it can follow each product's own design system.
 Requires: fonttools, Pillow.
 """
 import base64
@@ -58,3 +61,15 @@ out = ROOT / "assets/logos"
     f'<a href="https://malgordon.com" aria-label="{TEXT}" '
     'style="display:inline-block;line-height:0;text-decoration:none">'
     + svg('aria-hidden="true" focusable="false" style="display:block"') + "</a>\n")
+
+# Themed version: the defaults below reproduce the standard badge
+(out / "mal-gordon-badge-themed.html").write_text(f"""<style>
+.mal-badge{{--mgm-bg:#FF5B2E;--mgm-ink:#111;--mgm-accent:var(--mgm-ink);--mgm-border:2px solid #111;--mgm-radius:999px;--mgm-photo-radius:999px;--mgm-photo-border:2px solid #111;--mgm-shadow:3px 3px 0 #111;--mgm-height:44px;--mgm-gap:8px;--mgm-font:700 17px/1 'Space Grotesk',system-ui,sans-serif;--mgm-hover-bg:var(--mgm-bg);--mgm-hover-ink:var(--mgm-ink);--mgm-focus:#2B4CFF;
+display:inline-flex;align-items:center;gap:var(--mgm-gap);box-sizing:border-box;height:var(--mgm-height);padding:3px 18px 3px 3px;background:var(--mgm-bg);color:var(--mgm-ink);border:var(--mgm-border);border-radius:var(--mgm-radius);box-shadow:var(--mgm-shadow);font:var(--mgm-font);text-decoration:none;white-space:nowrap}}
+.mal-badge img{{display:block;box-sizing:border-box;height:100%;width:auto;aspect-ratio:1;object-fit:cover;border:var(--mgm-photo-border);border-radius:var(--mgm-photo-radius)}}
+.mal-badge b{{font:inherit;color:var(--mgm-accent)}}
+.mal-badge:hover{{background:var(--mgm-hover-bg);color:var(--mgm-hover-ink)}}
+.mal-badge:focus-visible{{outline:2px solid var(--mgm-focus);outline-offset:2px}}
+</style>
+<a class="mal-badge" href="https://malgordon.com" aria-label="{TEXT}"><img src="{uri}" alt=""><span>Mal Gordon <b>Made</b></span></a>
+""")
