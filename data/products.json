@@ -1478,5 +1478,25 @@
   "p30_day": null,
   "post": "Malcade is a 3D arcade that you walk around in your browser. It puts 25 of my games in one room, and each game has its own cabinet.\n\nThe cabinets suit the games. Outback Run is a red racing car, Jingle Flip is a pinball table and Fly Kai Tak is a green plane cockpit.\n\nWalk up to a machine, step up and play. When you finish, step away and choose another one.\n\n- On a computer, walk with W A S D or the arrow keys, and drag to look around\n- Click a machine to go straight to it\n- Fill the window with a game, or open it in a new tab\n- Open the full list if you already know what you want to play\n\nIt works on phones and computers. On a phone, 18 of the 25 games are playable. The other seven, including Hornet Bay and LAN Party '98, need a keyboard and mouse.\n\nIt is free to play.\n\nOpen it at https://malcade.malgordon.com/",
   "number": 60
+ },
+ {
+  "slug": "freohunt",
+  "name": "Freo Hunt",
+  "date": "2027-01-01",
+  "url": "https://hunt.freoport.com/",
+  "categories": [
+   "Games",
+   "Web",
+   "Mobile first"
+  ],
+  "pitch": "Find five Fremantle landmarks and locals in a 3D model of the port before the clock runs out.",
+  "description": "A free browser game set in a 3D model of Fremantle's port. Read the clue, search the port and tap each landmark or local before the clock runs out. Scores go on a shared high score table.",
+  "outcomes": [],
+  "skills": [],
+  "role": "2027 \u2014 Present \u00b7 Founder",
+  "screenshot": "assets/projects/freohunt.jpg",
+  "p30_day": null,
+  "post": "Freo Hunt is a free browser game set in a 3D model of Fremantle's port. You have to find five landmarks and locals before the clock runs out.\n\nEvery game gives you three landmarks and two famous locals. Read the clue, drag to search the port, zoom in and tap what you find.\n\n- A find is worth 100 points, plus up to 100 more for speed\n- A wrong tap costs 3 seconds\n- Landmarks include the Ferris wheel, the Round House, South Mole Lighthouse and HMAS Ovens\n- The locals are cartoon tributes, hidden in made-up spots\n- Scores go on a shared high score table, and you can challenge a friend\n\nIt is built on the port model from Freoport, my small simulated version of Fremantle's Inner Harbour. The port is simulated, not live, and the game isn't affiliated with Fremantle Ports.\n\nThere is no sign-up, and it works on phones and computers.\n\nPlay it at https://hunt.freoport.com/",
+  "number": 61
  }
 ]

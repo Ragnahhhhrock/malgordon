@@ -164,6 +164,10 @@ G['excessbaggage'] = ('yellow', f'<path d="M50 18V8h20v10" fill="none" {S4}/><re
 G['malcade'] = ('lilac', f'<path d="M34 12h52v24l-6 6v18l10 12v36H30V72l10-12V42l-6-6z" fill="{PAL["orange"]}" {S4}/><rect x="34" y="12" width="52" height="16" rx="3" fill="{PAL["yellow"]}" {S4}/><path d="M46 20h28" {S4}/><rect x="44" y="34" width="32" height="24" rx="3" fill="{PAL["sky"]}" {S4}/><path d="M56 40l10 6-10 6z" fill="{INK}"/><path d="M40 60h40l10 14H30z" fill="{W}" {S4}/><path d="M50 69V59" {S4}/><circle cx="50" cy="57" r="5" fill="{PAL["pink"]}" {S4}/><circle cx="68" cy="67" r="3.5" fill="{INK}"/><rect x="50" y="83" width="20" height="17" rx="2" fill="{PAL["lime"]}" {S4}/><path d="M60 88v6" {S4}/>')
 
 
+# 61 Freo Hunt: Ferris wheel under a magnifying glass
+G['freohunt'] = ('mint', f'<path d="M78 78l22 22" stroke="{INK}" stroke-width="16" stroke-linecap="round"/><path d="M80 80l19 19" stroke="{PAL["orange"]}" stroke-width="7" stroke-linecap="round"/><circle cx="54" cy="54" r="36" fill="{W}" {S}/><path d="M54 54L42 80M54 54l12 26" {S4}/><circle cx="54" cy="50" r="19" fill="none" {S4}/><path d="M54 31v38M35 50h38" stroke="{INK}" stroke-width="3"/><circle cx="54" cy="31" r="5.5" fill="{PAL["yellow"]}" stroke="{INK}" stroke-width="3"/><circle cx="73" cy="50" r="5.5" fill="{PAL["pink"]}" stroke="{INK}" stroke-width="3"/><circle cx="35" cy="50" r="5.5" fill="{PAL["sky"]}" stroke="{INK}" stroke-width="3"/><circle cx="54" cy="50" r="4" fill="{PAL["orange"]}" stroke="{INK}" stroke-width="3"/>')
+
+
 def main(out):
     os.makedirs(out, exist_ok=True)
     try:
