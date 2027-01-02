@@ -182,6 +182,8 @@ G['ranairwingarcade'] = ('mint', cab('yellow', 'sky', f'<path d="M30 64h46l-6 9H
 G['flykaitakarcade'] = ('pink', cab('lime', 'sky', f'<rect x="31" y="41" width="24" height="24" fill="{W}" {S4}/><path d="M31 41h8v8h-8zM47 41h8v8h-8zM39 49h8v8h-8zM31 57h8v8h-8zM47 57h8v8h-8z" fill="{PAL["orange"]}"/><rect x="31" y="41" width="24" height="24" fill="none" {S4}/><circle cx="76" cy="53" r="13" fill="none" stroke="{INK}" stroke-width="8"/><circle cx="76" cy="53" r="13" fill="none" stroke="{PAL["yellow"]}" stroke-width="3"/><path d="M66 55h20M76 50v8" {S4}/>'))
 # 64 Hornet Bay Arcade: twin-tail jet in a missile lock
 G['hornetbayarcade'] = ('yellow', cab('pink', 'blue', f'<path d="M38 43v-6h8M82 43v-6h-8M38 63v6h8M82 63v6h-8" fill="none" stroke="{PAL["orange"]}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 37l4 13 13 8v4l-13-3-1 7 5 4v2H52v-2l5-4-1-7-13 3v-4l13-8z" fill="{W}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'))
+# 65 Crossfader Hero Arcade: a note running down its lane to a record, with the crossfader below
+G['crossfaderheroarcade'] = ('sky', f'<path d="M48 12h24l26 68H22z" fill="{PAL["orange"]}" {S4}/><ellipse cx="60" cy="27" rx="9" ry="5" fill="{W}" {S4}/><ellipse cx="60" cy="63" rx="40" ry="21" fill="{INK}"/><ellipse cx="60" cy="63" rx="29" ry="14" fill="none" stroke="#5A5A5A" stroke-width="2"/><ellipse cx="60" cy="63" rx="16" ry="8" fill="{PAL["yellow"]}"/><ellipse cx="60" cy="63" rx="3.5" ry="2" fill="{INK}"/><path d="M22 99h76" {S}/><rect x="66" y="88" width="17" height="22" rx="4" fill="{W}" {S4}/><path d="M74.5 94v10" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>')
 
 
 def main(out):

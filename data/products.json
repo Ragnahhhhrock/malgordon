@@ -1555,5 +1555,25 @@
   "p30_day": null,
   "post": "Hornet Bay Arcade is a new game made for its own sit-in machine in Malcade, my walk-in 3D arcade. It is a fast shooter in which you fly an F/A-18 through five stages.\n\nHornet Bay, the original, is a flight simulator with carrier launches and landings. This one is all action: lock on, launch and steer clear.\n\nThe five stages are:\n\n- Outside the Gate: fighters over the shipping lane\n- Downtown: low through the towers\n- Valley Sunset: Flankers in the sun\n- Night Shift: city lights, tracers and cruise missiles\n- Bear Hunt: bring down the bomber stream\n\nThe controls are a stick with two buttons. Steer with the arrow keys, fire the gun with Space and launch missiles with F. Speed looks after itself, until a missile locks on from behind. Then hold Shift for full throttle and outrun it.\n\nIt is free to play, and it needs a computer with a keyboard and mouse. The original simulator is still at https://www.hornetbay.com/\n\nPlay it at https://malcade.malgordon.com/hornetbay",
   "number": 64
+ },
+ {
+  "slug": "crossfaderheroarcade",
+  "name": "Crossfader Hero Arcade",
+  "date": "2027-01-02",
+  "url": "https://malcade.malgordon.com/crossfaderhero",
+  "categories": [
+   "Games",
+   "Music",
+   "Mobile first"
+  ],
+  "pitch": "Tap, scratch and crossfade through a one-minute festival set, and keep the crowd dancing.",
+  "description": "A free arcade rhythm game made for its own DJ booth in Malcade. Play a one-minute festival set on two records and a crossfader, and keep the crowd dancing.",
+  "outcomes": [],
+  "skills": [],
+  "role": "2027 \u2014 Present \u00b7 Founder",
+  "screenshot": "assets/projects/crossfaderheroarcade.jpg",
+  "p30_day": null,
+  "post": "Crossfader Hero Arcade is a new game made for its own DJ booth in Malcade, my walk-in 3D arcade. You play a festival set that lasts about a minute, on two records and a crossfader.\n\nCrossfader Hero, the original, is a DJ simulator that mixes your own MP3s. This one is a rhythm game with the music supplied, so you can step up and play.\n\nNotes run down two lanes towards the records:\n\n- Tap a record when a note reaches it\n- Scratch the record back and forth on the long notes\n- Slide the crossfader to follow the line down the middle\n\nHits in a row raise your score multiplier, up to four times. Misses and a wandering crossfader lose the crowd, and if the floor empties, the set is over. Finish it to earn up to five stars.\n\nOn a phone, use the records and crossfader on the booth. On a computer, press Z and X for the records, hold the key to scratch, and move the crossfader with the left and right arrow keys.\n\nIt is free to play. The original is still at https://crossfaderhero.com/\n\nPlay it at https://malcade.malgordon.com/crossfaderhero",
+  "number": 65
  }
 ]
