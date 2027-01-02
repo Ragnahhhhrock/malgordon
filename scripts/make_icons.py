@@ -168,6 +168,22 @@ G['malcade'] = ('lilac', f'<path d="M34 12h52v24l-6 6v18l10 12v36H30V72l10-12V42
 G['freohunt'] = ('mint', f'<path d="M78 78l22 22" stroke="{INK}" stroke-width="16" stroke-linecap="round"/><path d="M80 80l19 19" stroke="{PAL["orange"]}" stroke-width="7" stroke-linecap="round"/><circle cx="54" cy="54" r="36" fill="{W}" {S}/><path d="M54 54L42 80M54 54l12 26" {S4}/><circle cx="54" cy="50" r="19" fill="none" {S4}/><path d="M54 31v38M35 50h38" stroke="{INK}" stroke-width="3"/><circle cx="54" cy="31" r="5.5" fill="{PAL["yellow"]}" stroke="{INK}" stroke-width="3"/><circle cx="73" cy="50" r="5.5" fill="{PAL["pink"]}" stroke="{INK}" stroke-width="3"/><circle cx="35" cy="50" r="5.5" fill="{PAL["sky"]}" stroke="{INK}" stroke-width="3"/><circle cx="54" cy="50" r="4" fill="{PAL["orange"]}" stroke="{INK}" stroke-width="3"/>')
 
 
+# 62-64 Malcade versions: the simulator's subject on an arcade screen, with a stick and buttons below
+def cab(marquee, screen, body):
+    return (f'<rect x="24" y="14" width="72" height="15" rx="4" fill="{PAL[marquee]}" {S4}/><path d="M40 21.5h40" {S4}/>'
+            f'<rect x="24" y="29" width="72" height="48" rx="4" fill="{PAL[screen]}" {S4}/>{body}'
+            f'<path d="M24 82h72l8 22H16z" fill="{W}" {S4}/><path d="M42 94V84" {S4}/><circle cx="42" cy="82" r="6" fill="{PAL["orange"]}" {S4}/>'
+            f'<circle cx="68" cy="93" r="4.5" fill="{PAL["orange"]}" stroke="{INK}" stroke-width="3"/><circle cx="83" cy="93" r="4.5" fill="{PAL["yellow"]}" stroke="{INK}" stroke-width="3"/>')
+
+
+# 62 RAN Air Wing Arcade: jet leaving a carrier deck
+G['ranairwingarcade'] = ('mint', cab('yellow', 'sky', f'<path d="M30 64h46l-6 9H36z" fill="#8A8F98" {S4}/><path d="M54 54l22-16c4-3 9-3 11-1 0 3-3 7-7 9L60 58z" fill="{W}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/><path d="M68 46l-10-3-4 4 7 4" fill="{PAL["yellow"]}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'))
+# 63 Fly Kai Tak Arcade: checkerboard and a ring to fly through
+G['flykaitakarcade'] = ('pink', cab('lime', 'sky', f'<rect x="31" y="41" width="24" height="24" fill="{W}" {S4}/><path d="M31 41h8v8h-8zM47 41h8v8h-8zM39 49h8v8h-8zM31 57h8v8h-8zM47 57h8v8h-8z" fill="{PAL["orange"]}"/><rect x="31" y="41" width="24" height="24" fill="none" {S4}/><circle cx="76" cy="53" r="13" fill="none" stroke="{INK}" stroke-width="8"/><circle cx="76" cy="53" r="13" fill="none" stroke="{PAL["yellow"]}" stroke-width="3"/><path d="M66 55h20M76 50v8" {S4}/>'))
+# 64 Hornet Bay Arcade: twin-tail jet in a missile lock
+G['hornetbayarcade'] = ('yellow', cab('pink', 'blue', f'<path d="M38 43v-6h8M82 43v-6h-8M38 63v6h8M82 63v6h-8" fill="none" stroke="{PAL["orange"]}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 37l4 13 13 8v4l-13-3-1 7 5 4v2H52v-2l5-4-1-7-13 3v-4l13-8z" fill="{W}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'))
+
+
 def main(out):
     os.makedirs(out, exist_ok=True)
     try:

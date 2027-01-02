@@ -1498,5 +1498,62 @@
   "p30_day": null,
   "post": "Freo Hunt is a free browser game set in a 3D model of Fremantle's port. You have to find five landmarks and locals before the clock runs out.\n\nEvery game gives you three landmarks and two famous locals. Read the clue, drag to search the port, zoom in and tap what you find.\n\n- A find is worth 100 points, plus up to 100 more for speed\n- A wrong tap costs 3 seconds\n- Landmarks include the Ferris wheel, the Round House, South Mole Lighthouse and HMAS Ovens\n- The locals are cartoon tributes, hidden in made-up spots\n- Scores go on a shared high score table, and you can challenge a friend\n\nIt is built on the port model from Freoport, my small simulated version of Fremantle's Inner Harbour. The port is simulated, not live, and the game isn't affiliated with Fremantle Ports.\n\nThere is no sign-up, and it works on phones and computers.\n\nPlay it at https://hunt.freoport.com/",
   "number": 61
+ },
+ {
+  "slug": "ranairwingarcade",
+  "name": "RAN Air Wing Arcade",
+  "date": "2027-01-02",
+  "url": "https://malcade.malgordon.com/ranairwing",
+  "categories": [
+   "Games",
+   "Web"
+  ],
+  "pitch": "Fly 13 short missions from HMAS Melbourne on a sit-in arcade machine.",
+  "description": "A free arcade flying game made for its own sit-in machine in Malcade. Fly 13 short missions from the aircraft carrier HMAS Melbourne, from a first training flight to a heavy weather landing.",
+  "outcomes": [],
+  "skills": [],
+  "role": "2027 \u2014 Present \u00b7 Founder",
+  "screenshot": "assets/projects/ranairwingarcade.jpg",
+  "p30_day": null,
+  "post": "RAN Air Wing Arcade is a new game made for its own sit-in machine in Malcade, my walk-in 3D arcade. You fly 13 short missions from the aircraft carrier HMAS Melbourne.\n\nThe missions come from RAN Air Wing, my browser flight simulator, and each one is cut down to a minute or two. The first is a training flight: take off, fly through the rings and land on the carrier.\n\nAfter that, the jobs get harder:\n\n- Gunnery, rockets, bombing and missile practice in the A-4 Skyhawk\n- Refuelling in the air, by steering your probe into the basket\n- A submarine hunt in the Tracker\n- A strike on an enemy ship\n- A landing on a pitching deck in heavy weather\n\nThe controls are simple. Steer with the arrow keys, fire the gun with Space, and use F for whatever the mission carries. Hold Shift for full throttle.\n\nIt is free to play, and it needs a computer with a keyboard and mouse. The original simulator is still at https://ranairwing.com/\n\nPlay it at https://malcade.malgordon.com/ranairwing",
+  "number": 62
+ },
+ {
+  "slug": "flykaitakarcade",
+  "name": "Fly Kai Tak Arcade",
+  "date": "2027-01-02",
+  "url": "https://malcade.malgordon.com/flykaitak",
+  "categories": [
+   "Games",
+   "Web"
+  ],
+  "pitch": "Follow the rings, turn right at the checkerboard and land on Kai Tak's Runway 13, five times over.",
+  "description": "A free arcade landing game made for its own sit-in machine in Malcade. Fly five landings into Hong Kong's old Kai Tak Airport, from a clear morning to a typhoon.",
+  "outcomes": [],
+  "skills": [],
+  "role": "2027 \u2014 Present \u00b7 Founder",
+  "screenshot": "assets/projects/flykaitakarcade.jpg",
+  "p30_day": null,
+  "post": "Fly Kai Tak Arcade is a new game made for its own sit-in machine in Malcade, my walk-in 3D arcade. You make five landings on Runway 13 at Kai Tak, Hong Kong's old airport.\n\nFollow the rings over Kowloon, turn right at the checkerboard and put the plane down on the runway. Flying through rings in a row builds a score chain.\n\nEach flight is harder than the last:\n\n- Morning Arrival: a 747-400 in clear skies\n- Golden Hour: an A330 with a low sun and more wind\n- Neon Night: a 777 over the city lights\n- Black Rain: an A340, low cloud and a wet runway\n- Signal No. 8: a 747-400 in a typhoon\n\nYou only need a yoke and a throttle. Steer with the arrow keys, and use Shift and Z for more or less power. Ease the throttle back to land, then all the way back to stop.\n\nThe city, aircraft and radio calls come from Fly Kai Tak, my full flight simulator, which is still at https://flykaitak.com/\n\nIt is free to play, and it needs a computer with a keyboard and mouse.\n\nPlay it at https://malcade.malgordon.com/flykaitak",
+  "number": 63
+ },
+ {
+  "slug": "hornetbayarcade",
+  "name": "Hornet Bay Arcade",
+  "date": "2027-01-02",
+  "url": "https://malcade.malgordon.com/hornetbay",
+  "categories": [
+   "Games",
+   "Web"
+  ],
+  "pitch": "A five-stage jet shooter on a sit-in arcade machine: lock on, launch and steer clear.",
+  "description": "A free arcade shooter made for its own sit-in machine in Malcade. Fly an F/A-18 through five stages, from the open sea to a bomber stream above the clouds.",
+  "outcomes": [],
+  "skills": [],
+  "role": "2027 \u2014 Present \u00b7 Founder",
+  "screenshot": "assets/projects/hornetbayarcade.jpg",
+  "p30_day": null,
+  "post": "Hornet Bay Arcade is a new game made for its own sit-in machine in Malcade, my walk-in 3D arcade. It is a fast shooter in which you fly an F/A-18 through five stages.\n\nHornet Bay, the original, is a flight simulator with carrier launches and landings. This one is all action: lock on, launch and steer clear.\n\nThe five stages are:\n\n- Outside the Gate: fighters over the shipping lane\n- Downtown: low through the towers\n- Valley Sunset: Flankers in the sun\n- Night Shift: city lights, tracers and cruise missiles\n- Bear Hunt: bring down the bomber stream\n\nThe controls are a stick with two buttons. Steer with the arrow keys, fire the gun with Space and launch missiles with F. Speed looks after itself, until a missile locks on from behind. Then hold Shift for full throttle and outrun it.\n\nIt is free to play, and it needs a computer with a keyboard and mouse. The original simulator is still at https://www.hornetbay.com/\n\nPlay it at https://malcade.malgordon.com/hornetbay",
+  "number": 64
  }
 ]
