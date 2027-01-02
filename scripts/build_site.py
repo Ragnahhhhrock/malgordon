@@ -21,8 +21,12 @@ products = json.load(open(os.path.join(ROOT, 'data', 'products.json'), encoding=
 products.sort(key=lambda p: p['number'])
 newest = list(reversed(products))
 CLIPS = json.load(open(os.path.join(ROOT, 'data', 'launch-clips.json'), encoding='utf-8'))
+posts = json.load(open(os.path.join(ROOT, 'data', 'posts.json'), encoding='utf-8'))  # standalone posts, not tied to one launch
 ventures = json.load(open(os.path.join(ROOT, 'data', 'ventures.json'), encoding='utf-8'))
 TOTAL = len(products)
+# Everything on the blog, newest first; a standalone post leads the launches of its day
+blog_items = sorted([dict(x, standalone=True) for x in posts] + newest,
+                    key=lambda x: (x['date'], bool(x.get('standalone')), x.get('number', 0)), reverse=True)
 TODAY = dt.date.today()
 
 e = lambda s: html.escape(str(s), quote=True)
@@ -59,7 +63,7 @@ def tags_html(cats):
 def inline_md(s):
     s = e(s)
     s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
-    s = re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+)\)', lambda m: f'<a href="{m.group(2)}" rel="noopener">{m.group(1)}</a>', s)
+    s = re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+|/[^)\s]*)\)', lambda m: f'<a href="{m.group(2)}"' + ('' if m.group(2).startswith('/') else ' rel="noopener"') + f'>{m.group(1)}</a>', s)
     s = re.sub(r'(?<!["=>])(https?://[^\s<)]+[^\s<).,])', lambda m: f'<a href="{m.group(1)}" rel="noopener">{m.group(1).split("://", 1)[1].rstrip("/")}</a>', s)
     return s
 
@@ -296,6 +300,12 @@ def pager(n, pages):
 
 
 def post_card(p):
+    if p.get('standalone'):
+        return f'''<a class="card post-card" href="/blog/{p["slug"]}/">
+  <div class="post-card__meta"><span class="kicker">{e(p["kicker"])}</span><span>{fmt_long(p["date"])}</span></div>
+  <h3>{e(p["title"])}</h3>
+  <p>{e(p["summary"])}</p>
+</a>'''
     return f'''<a class="card post-card" href="/blog/{post_slug(p)}/">
   <div class="post-card__meta"><span class="kicker">LAUNCH</span><span>{fmt_long(p["date"])}</span></div>
   <h3>Launching {e(p["name"])}</h3>
@@ -336,6 +346,33 @@ ROTATING_WORDS = ['products', 'games', 'puzzles', 'productivity apps', 'creative
                   'finance apps', 'music apps', 'social apps', 'simulators', 'AI tools', 'browser toys']
 
 
+def video_html(v):
+    return (f'<div class="yir-player"><video class="yir-video" src="{v["src"]}" poster="{v["poster"]}" width="{v["width"]}" height="{v["height"]}" '
+            f'controls playsinline preload="none" aria-label="{e(v["label"])}"></video>'
+            f'<button class="yir-play" type="button" hidden aria-label="Play the video"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button></div>')
+
+
+def feature_block():
+    """Home page block for the newest standalone post that has a "home" entry."""
+    p = next((x for x in blog_items if x.get('standalone') and x.get('home')), None)
+    if not p:
+        return ''
+    h = p['home']
+    stats = ''.join(f'<li><b>{e(n)}</b> {e(l)}</li>' for n, l in h['stats'])
+    return f'''<section class="feature" aria-labelledby="feature-title">
+  <div class="feature__media">{video_html(p["video"])}</div>
+  <div class="feature__copy">
+    <span class="feature__label">{e(h["label"])}</span>
+    <h2 id="feature-title">{e(h["title"])}</h2>
+    <p>{e(h["text"])}</p>
+    <ul class="feature__stats">{stats}</ul>
+    <a class="btn btn--orange" href="/blog/{p["slug"]}/">Read the year in review →</a>
+    <p class="feature__note">{e(p["video"]["note"])}</p>
+  </div>
+</section>
+'''
+
+
 def build_home():
     pages = math.ceil(TOTAL / PER_PAGE)
     first_month = d(products[0]['date']).strftime('%B %Y')
@@ -373,7 +410,7 @@ def build_home():
     <button class="reel__sound" type="button" aria-pressed="false">Sound on</button>
   </figure>
 </section>
-<section class="banner" aria-label="Announcement">
+{feature_block()}<section class="banner" aria-label="Announcement">
   <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
     <span class="banner__label">THAT'S A WRAP</span>
     <span class="banner__title">30 Products 30 Days</span>
@@ -385,7 +422,7 @@ def build_home():
             tail = f'''
 <section class="section">
   <div class="section-head"><h2>Latest on the blog</h2><a class="pill" href="/blog/">All posts →</a></div>
-  <div class="grid">{''.join(post_card(p) for p in newest[:3])}</div>
+  <div class="grid">{''.join(post_card(p) for p in blog_items[:3])}</div>
 </section>
 <section class="cta">
   <div class="cta__copy"><h2>Want one of these for your business?</h2><p>Tools, dashboards and microsites, built fast.</p></div>
@@ -612,7 +649,65 @@ def launch_img(p):
     return f'/assets/og/products/{p["slug"]}.png'
 
 
+def standalone_entry(p):
+    url = f'/blog/{p["slug"]}/'
+    return f'''<article class="card entry reveal typed">
+  <div class="entry__head">
+    <div class="entry__meta">
+      <div class="tags"><span class="tag tag--plain">{e(p["kicker"].capitalize())}</span></div>
+      <time class="entry__date" datetime="{p["date"]}">{fmt_long(p["date"]).upper()}</time>
+      <h2 class="entry__title"><a href="{url}">{typed(p["title"])}</a></h2>
+    </div>
+  </div>
+  <a class="shot" href="{url}" tabindex="-1" aria-hidden="true"><span class="og-frame"><img class="og-img" src="{p["image"]}" alt="" width="1200" height="630" loading="lazy" decoding="async"></span></a>
+  <p class="entry__text">{e(p["summary"])}</p>
+  <a class="btn btn--orange" href="{url}">Read the post →</a>
+</article>'''
+
+
+def products_by_month(year):
+    out = []
+    for m in sorted({p['date'][:7] for p in products if p['date'].startswith(str(year))}):
+        ps = sorted((p for p in products if p['date'].startswith(m)), key=lambda p: (p['date'], p['number']))
+        out.append(f'<h3>{d(m + "-01").strftime("%B")} <span class="month-count">{len(ps)}</span></h3><ul class="month-list">'
+                   + ''.join(f'<li><a href="/products/{p["slug"]}/"><img src="/assets/icons/{p["slug"]}.png" alt="" width="32" height="32" loading="lazy">{e(p["name"])}</a></li>' for p in ps) + '</ul>')
+    return ''.join(out)
+
+
+def build_standalone_post(p):
+    path = f'/blog/{p["slug"]}/'
+    text = md(p['body'])
+    if p.get('photos'):
+        text = text.replace('<p>{{photos}}</p>', '<div class="post-photos">' + ''.join(
+            f'<figure><img src="{src}" alt="{e(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async"><figcaption>{e(cap)}</figcaption></figure>'
+            for src, w, h, alt, cap in p['photos']) + '</div>')
+    if p.get('products_year'):
+        text = text.replace('<p>{{products}}</p>', products_by_month(p['products_year']))
+    v = p.get('video')
+    vid = f'<figure class="yir-figure">{video_html(v)}<figcaption>{e(v["note"])}</figcaption></figure>' if v else ''
+    body = f'''<article class="card article">
+  <div class="article__meta"><span class="kicker">{e(p["kicker"])}</span><time datetime="{p["date"]}">{fmt_long(p["date"])}</time></div>
+  <h1 style="font-size:clamp(32px,5vw,46px);margin-bottom:10px">{e(p["title"])}</h1>
+  <p style="font-size:18px;margin:0 0 24px">{e(p["summary"])}</p>
+  {vid}
+  <div class="prose post">{text}</div>
+  <div class="product-hero__actions">
+    <a class="btn btn--orange" href="/products/">See every product →</a>
+    <a class="btn btn--white" href="/blog/">More posts</a>
+  </div>
+  <div class="byline"><img src="/assets/malcolm-gordon-160.jpg" alt="" width="52" height="52"><div><strong>Mal Gordon</strong><br><span style="font-size:14px">Growth marketer and builder, Perth WA</span></div></div>
+</article>'''
+    ld = [{'@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': p['title'], 'datePublished': p['date'], 'description': p['summary'],
+           'image': SITE + p['image'], 'url': SITE + path, 'author': {'@type': 'Person', 'name': 'Malcolm Gordon', 'url': SITE + '/'}}]
+    if v:
+        ld.append({'@context': 'https://schema.org', '@type': 'VideoObject', 'name': p['title'], 'description': p['summary'], 'thumbnailUrl': SITE + v['poster'],
+                   'uploadDate': p['date'] + 'T12:00:00+08:00', 'duration': v['duration'], 'contentUrl': SITE + v['src']})
+    page(path, f'{p["title"]} — Mal Gordon', p['summary'], body, active='/blog/', og=p['image'], jsonld=ld)
+
+
 def blog_entry(p):
+    if p.get('standalone'):
+        return standalone_entry(p)
     url = f'/blog/{post_slug(p)}/'
     meta = ''.join(f'<span class="tag tag--{slugify_cat(c)}">{e(c)}</span>' for c in p['categories'])
     return f'''<article class="card entry reveal typed">
@@ -631,12 +726,12 @@ def blog_entry(p):
 
 
 def build_blog():
-    pages = math.ceil(TOTAL / PER_PAGE)
+    pages = math.ceil(len(blog_items) / PER_PAGE)
 
     def href(i):
         return '/blog/' if i == 1 else f'/blog/page/{i}/'
     for n in range(1, pages + 1):
-        items = newest[(n - 1) * PER_PAGE: n * PER_PAGE]
+        items = blog_items[(n - 1) * PER_PAGE: n * PER_PAGE]
         links = []
         if n > 1:
             links.append(f'<a href="{href(n - 1)}" rel="prev">← Newer</a>')
@@ -650,13 +745,16 @@ def build_blog():
   <p>A launch post for every product, plus notes on building and marketing. Subscribe with <a href="/feed.xml">RSS</a>.</p>
 </section>'''
         body = f'''{hero}
-<p class="list-info">Showing {len(items)} of {TOTAL} posts, newest first. Page {n} of {pages}.</p>
+<p class="list-info">Showing {len(items)} of {len(blog_items)} posts, newest first. Page {n} of {pages}.</p>
 <div class="entries">{"".join(blog_entry(p) for p in items)}</div>
 {pg}'''
         page(href(n), 'Blog — Mal Gordon' if n == 1 else f'Blog, page {n} — Mal Gordon',
              'Launch posts for every product Mal Gordon has shipped, plus notes on building and marketing.' if n == 1 else f'Blog posts by Mal Gordon, page {n} of {pages}.',
              body, active='/blog/')
-    for p in newest:
+    for p in blog_items:
+        if p.get('standalone'):
+            build_standalone_post(p)
+            continue
         title = f'Launching {p["name"]}'
         body = f'''<article class="card article" data-launch-icon="/assets/icons/{p["slug"]}.png">
   <div class="article__meta"><span class="kicker">LAUNCH</span><time datetime="{p["date"]}">{fmt_long(p["date"])}</time><span>· Product #{p["number"]}</span></div>
@@ -842,15 +940,16 @@ def build_feeds():
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
     open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
     items = ''
-    for p in newest:
+    for p in blog_items:
+        own = p.get('standalone')
         pub = dt.datetime.combine(d(p['date']), dt.time(18, 0), tzinfo=dt.timezone(dt.timedelta(hours=8))).strftime('%a, %d %b %Y %H:%M:%S %z')
-        link = f'{SITE}/blog/{post_slug(p)}/'
+        link = f'{SITE}/blog/{p["slug"] if own else post_slug(p)}/'
         items += f'''  <item>
-    <title>{e("Launching " + p["name"])}</title>
+    <title>{e(p["title"] if own else "Launching " + p["name"])}</title>
     <link>{link}</link>
     <guid>{link}</guid>
     <pubDate>{pub}</pubDate>
-    <description>{e(p["pitch"])}</description>
+    <description>{e(p["summary"] if own else p["pitch"])}</description>
   </item>
 '''
     open(os.path.join(ROOT, 'feed.xml'), 'w', encoding='utf-8').write(f'''<?xml version="1.0" encoding="UTF-8"?>

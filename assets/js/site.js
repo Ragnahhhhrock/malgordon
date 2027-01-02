@@ -189,6 +189,22 @@
     });
   }
 
+  // Year in review video: count the first play, and mute the showreel if it is playing with sound
+  document.querySelectorAll('.yir-video').forEach(function (v) {
+    var play = v.parentNode.querySelector('.yir-play');
+    if (play) {
+      var begin = function () { if (play.hidden) return; play.hidden = true; v.controls = true; v.play(); v.focus(); };
+      v.controls = false; play.hidden = false;
+      play.addEventListener('click', begin);
+      v.addEventListener('click', begin);
+    }
+    v.addEventListener('play', function once() { ga('year_in_review_play'); v.removeEventListener('play', once); });
+    v.addEventListener('play', function () {
+      var r = document.querySelector('.reel__video'), b = document.querySelector('.reel__sound');
+      if (r && !r.muted && b) b.click();
+    });
+  });
+
   // Showreel: muted autoplay while on screen (unless reduced motion), sound toggle
   var reel = document.querySelector('.reel__video');
   if (reel) {

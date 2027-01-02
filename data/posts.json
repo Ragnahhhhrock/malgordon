@@ -1,0 +1,31 @@
+[
+  {
+    "slug": "2026-year-in-review",
+    "title": "2026 in review: 60 products launched",
+    "date": "2027-01-02",
+    "kicker": "YEAR IN REVIEW",
+    "summary": "I launched 60 products in 2026, from a food judge in July to a 3D arcade in December. Here they all are in 60 seconds.",
+    "image": "/assets/og/posts/2026-year-in-review.jpg",
+    "video": {
+      "src": "/assets/video/mal-gordon-2026-in-review.mp4",
+      "poster": "/assets/video/mal-gordon-2026-in-review-poster.jpg",
+      "width": 1280,
+      "height": 720,
+      "duration": "PT60S",
+      "label": "Mal Gordon's 2026 in review: short clips of all 60 products, plus photos from two mentoring events, set to trance music",
+      "note": "One minute, with music. Contains flashing images."
+    },
+    "home": {
+      "label": "2026 IN REVIEW",
+      "title": "60 products in 60 seconds",
+      "text": "Everything I launched in 2026, from flight simulators to an Arabic teacher, in a one-minute video.",
+      "stats": [["60", "products"], ["36", "games"], ["30", "in 30 days"]]
+    },
+    "products_year": 2026,
+    "body": "In 2026 I built and launched 60 products. The first, [WouldPietEat](/products/wouldpieteat/), went live on 8 July. The last, [Malcade](/products/malcade/), went live on 29 December.\n\n## The numbers\n\n- **60** products launched in just under six months\n- **36** of them are games\n- **30** came from one 30-day challenge\n- **32** went live in December alone\n- **2** mentoring events\n\n## Flight simulators, party games and one very slow queue\n\nGames took up more than half the year. [Hornet Bay](/products/hornetbay/) came first, with carrier launches and night landings. [Fly Kai Tak](/products/flykaitak/) recreates the checkerboard approach into Hong Kong as it was in 1998. [Ran Air Wing](/products/ranairwing/) puts an A-4G Skyhawk on the deck of HMAS Melbourne, and [Project X-15](/products/projectx15/) climbs to the edge of space.\n\nOn the ground, there was [Outback Run](/products/outbackrun/) across the Nullarbor, [LAN Party '98](/products/lanparty1998/) in a basement full of beige PCs, and [Stuck in Line](/products/stuckinline/), a game about waiting in one global queue.\n\n## Tools for real jobs\n\nThe rest are mostly tools and websites. [Propcheq](/products/propcheq/) makes property inspection reports people want to read. [Offsetcheck](/products/offsetcheck/) checks your bank's mortgage offset calculations. [Tareeq](/products/tareeq/) is a hands-free Arabic teacher for the daily commute, and [Excess Baggage Calculator](/products/excessbaggage/) compares what airlines charge for extra bags.\n\n## 30 products in 30 days\n\nOn 28 November I started [30 Products 30 Days](https://30products30days.com/), a challenge to launch one product a day for 30 days. It produced half of the year's launches, including [Freoport](/products/freoport/), a 3D model of Fremantle Port, [Tabla Hero](/products/tablahero/), which teaches you the Arabic goblet drum, and [Sugar Brick Road](/products/sugarbrickroad/), a game you play with your face.\n\nThe stats, highs and lows are in the [challenge wrap-up](https://30products30days.com/wrap-up/).\n\n## Mentoring\n\n{{photos}}\n\nI mentored at two events in 2026. The first was Student Startup Weekend at Curtin University in March, in my 12th year as a Startup Weekend mentor.\n\nThe second was the Perth AI Builders Micro-hackathon on 7 December, a West Tech Fest satellite event. Teams had 60 minutes to turn an idea into a working demo.\n\n## Every product, month by month\n\n{{products}}\n\n## Next\n\n2026 was a big year for me. 2027 is going to be bigger.",
+    "photos": [
+      ["/assets/blog/2026-year-in-review/student-startup-weekend.jpg", 1198, 898, "Mal Gordon taking a selfie with participants at Student Startup Weekend", "Student Startup Weekend, Curtin University"],
+      ["/assets/blog/2026-year-in-review/micro-hackathon-trophies.jpg", 1078, 808, "Three gold lizard trophies for best presentation, best execution and best idea", "The trophies at the Perth AI Builders Micro-hackathon"]
+    ]
+  }
+]
